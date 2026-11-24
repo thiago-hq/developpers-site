@@ -9,4 +9,5 @@ COPY bella-vip /usr/share/nginx/html/bella-vip
 COPY teste-router /usr/share/nginx/html/teste-router
 COPY floreser-wpp /usr/share/nginx/html/floreser-wpp
 COPY floreser-privacidade /usr/share/nginx/html/floreser-privacidade
+COPY radar /usr/share/nginx/html/radar
 EXPOSE 80
