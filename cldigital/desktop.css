@@ -15,9 +15,41 @@
 @media(max-width:650px){.partners{gap:12px}.founders-card{padding:18px}.partner-photo{height:180px}.partner h3{font-size:1rem}.partner p{font-size:.72rem}.partner-pillars{gap:6px}.partner-pillars span{font-size:.7rem}.audience .chip{padding:24px}}
 
 /* Marca na abertura e composição abstrata sem lettering. */
-html{scroll-padding-top:24px}.hero-brand{display:inline-flex;margin-bottom:32px;opacity:.8}.hero-brand .brand-name{font-size:1.2rem}.floating-wa span{font-size:1.8rem;line-height:1}.faq details p{text-align:left}
+html{scroll-padding-top:24px}.hero-brand{display:inline-flex;margin-bottom:32px;opacity:.8}.hero-brand .brand-name{font-size:1.2rem}.faq details p{text-align:left}
 @media(min-width:1024px){
  .hero-brand{margin-bottom:0}.hero-art{height:480px;width:100%;isolation:isolate}.hero-art::before{content:"";position:absolute;inset:60px -10px;border-radius:50%;background:radial-gradient(ellipse,#d4ec6625,transparent 68%);filter:blur(18px);z-index:-1}.glass-plane{width:74%;height:330px;top:70px;left:12%;background:linear-gradient(130deg,#ffffff20 0%,#8eb6a911 35%,#d4ec6608 70%,#ffffff12);box-shadow:inset 1px 1px 0 #ffffff55,inset -1px -1px 0 #d4ec6630,0 30px 80px #0005,0 0 45px #d4ec6618}.plane-back{top:48px;left:20%;transform:rotate(18deg);border-radius:42px}.plane-front{padding:38px 28px;overflow:hidden}.plane-front::after{content:"";position:absolute;inset:-50% 35% -50% -25%;background:linear-gradient(90deg,transparent,#ffffff18,transparent);transform:rotate(30deg);pointer-events:none}.art-core{position:relative;height:135px;display:grid;place-items:center}.art-core span{position:absolute;width:100px;height:100px;border:1px solid #d4ec6699;transform:rotate(45deg);border-radius:22px;box-shadow:0 0 22px #d4ec6622,inset 0 0 20px #d4ec6615}.art-core span:nth-child(2){width:70px;height:70px;transform:rotate(60deg);border-color:#8eb6a9cc}.art-core span:nth-child(3){width:32px;height:32px;transform:rotate(75deg);background:linear-gradient(135deg,#d4ec66aa,#8eb6a922)}.art-bars{justify-content:center;margin-top:22px;height:90px;gap:15px}.art-bars i{width:27px;box-shadow:0 0 18px #d4ec6620}.orbit-one{inset:25px -12px;border-color:#8eb6a955}.orbit-two{inset:115px -25px;border-color:#d4ec6644}.plane-detail{width:84px;height:84px;top:330px;left:2%;border-radius:22px;transform:rotate(15deg);background:linear-gradient(135deg,#ffffff20,#8eb6a915);z-index:2}.plane-detail::after{content:"";position:absolute;inset:22px;border:1px solid var(--accent);border-radius:50%;box-shadow:0 0 18px #d4ec6655}.art-dot{right:2%;top:83px;width:20px;height:20px}.art-satellite{position:absolute;border:1px solid #d4ec6699;box-shadow:0 0 24px #d4ec6633}.satellite-one{width:35px;height:35px;top:32px;left:5%;transform:rotate(30deg);border-radius:8px}.satellite-two{width:14px;height:14px;right:6%;bottom:36px;border-radius:50%;background:#8eb6a966}.art-spark{position:absolute;right:0;top:260px;width:28px;height:28px;background:linear-gradient(var(--accent),var(--secondary));clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
 }
 
 @media(min-width:1024px){.hero-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.hero h1 .headline-line{white-space:nowrap}.hero h1{font-size:clamp(1.9rem,3vw,3rem)}}
+
+/* Ícones e ajustes das seções de jornada e entregas. */
+.journey-icon,.deliverable-icon{display:block;width:56px;height:56px;margin:16px auto;color:var(--accent)}
+@media(min-width:1024px){
+ .section-head{max-width:100%}.section-head p{max-width:100%;text-wrap:balance}
+ #como-funciona .section-head>p:last-child,#entregas .section-head>p:last-child,.audience .section-head>p:last-child{font-size:clamp(.9rem,1.2vw,1rem);white-space:nowrap}
+ #como-funciona{padding-block:64px}#como-funciona .section-head{margin-bottom:36px}
+ .journey-stage,.journey-stage:nth-child(even){padding-bottom:24px}.journey-stage:last-child{padding-bottom:0}
+ .journey-step{min-height:0;padding:26px 30px}.journey-step p{margin-bottom:0;line-height:1.7}.journey-icon{width:60px;height:60px;margin:12px auto 18px}
+ .deliverable{padding:28px 20px;transition:border-color .25s,box-shadow .25s,translate .25s}
+ .deliverable-icon{width:58px;height:58px;margin:0 auto 20px}
+ .deliverable h3{font-size:1.22rem;min-height:3.2em;display:flex;align-items:center;justify-content:center;margin:0 0 20px;padding-bottom:20px;border-bottom:1px solid #8eb6a92b}
+ .deliverable ul{list-style:none;padding:0;text-align:left}.deliverable li{position:relative;padding-left:15px;margin-bottom:12px;font-size:clamp(.68rem,.94vw,.81rem);line-height:1.6;white-space:nowrap}
+ .deliverable li::before{display:block;content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 9px #d4ec6655}
+ .deliverable:hover{translate:0 -4px;box-shadow:inset 0 1px 0 #ffffff16,0 20px 50px #0004,0 0 28px #d4ec6612}
+ .hero-art .orbit{animation:orbit-ring 28s linear infinite}.hero-art .orbit-two{animation-duration:37s;animation-direction:reverse}
+ .art-core{animation:core-turn 24s linear infinite}
+ .hero-art .plane-detail,.hero-art .art-dot,.hero-art .art-satellite,.hero-art .art-spark{top:50%;left:50%;right:auto;bottom:auto;--radius:190px;--phase:0deg;animation:satellite-orbit 32s linear infinite}
+ .hero-art .plane-detail{--radius:174px;--phase:140deg;animation-duration:38s}
+ .hero-art .art-dot{--radius:192px;--phase:290deg;animation-duration:29s}
+ .hero-art .satellite-one{--radius:204px;--phase:220deg;animation-duration:43s}
+ .hero-art .satellite-two{--radius:181px;--phase:65deg;animation-duration:34s;animation-direction:reverse}
+ .hero-art .art-spark{--radius:195px;--phase:15deg;animation-duration:36s}
+}
+@keyframes core-turn{to{transform:rotate(360deg)}}
+@keyframes orbit-ring{from{transform:rotate(-35deg)}to{transform:rotate(325deg)}}
+@keyframes satellite-orbit{from{transform:translate(-50%,-50%) rotate(var(--phase)) translateX(var(--radius)) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(calc(var(--phase) + 360deg)) translateX(var(--radius)) rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){
+ .hero-art,.hero-art .orbit,.hero-art .art-core,.hero-art .plane-detail,.hero-art .art-dot,.hero-art .art-satellite,.hero-art .art-spark{animation:none!important}
+ .hero-art .plane-detail,.hero-art .art-dot,.hero-art .art-satellite,.hero-art .art-spark{transform:translate(-50%,-50%) rotate(var(--phase)) translateX(var(--radius))}
+ .deliverable:hover{translate:none}
+}
