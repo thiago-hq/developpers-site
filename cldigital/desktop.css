@@ -157,7 +157,7 @@ html{scroll-padding-top:24px}.hero-brand{display:inline-flex;margin-bottom:32px;
  .hero h1{font-size:min(5.7vw,2.2rem);letter-spacing:-.04em}
  .d-br{display:none}
  .m-line{display:block;white-space:nowrap}
- h2:has(.m-line){font-size:min(6.6vw,2.2rem)}
+ h2:has(.m-line),.h2-socias{font-size:min(6.6vw,2.2rem)}
  .faq-list{max-width:92%;margin-inline:auto}
 }
 @media(max-width:767px),(max-width:1023px) and (pointer:coarse) and (orientation:portrait){
@@ -168,3 +168,16 @@ html{scroll-padding-top:24px}.hero-brand{display:inline-flex;margin-bottom:32px;
  .hero-art .satellite-two{width:10px;height:10px;border-radius:50%;background:#8eb6a966;--radius:122px;--phase:65deg;animation-duration:34s;animation-direction:reverse}
  .hero-art .art-spark{width:18px;height:18px;background:linear-gradient(var(--accent),var(--secondary));clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);--radius:130px;--phase:15deg;animation-duration:36s}
 }
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) and (orientation:portrait){
+ .hero-art .plane-detail{-webkit-animation:m-plane-detail 38s linear infinite;animation:m-plane-detail 38s linear infinite}
+ .hero-art .art-dot{-webkit-animation:m-art-dot 29s linear infinite;animation:m-art-dot 29s linear infinite}
+ .hero-art .satellite-one{-webkit-animation:m-satellite-one 43s linear infinite;animation:m-satellite-one 43s linear infinite}
+ .hero-art .satellite-two{-webkit-animation:m-satellite-two 34s linear infinite reverse;animation:m-satellite-two 34s linear infinite reverse}
+ .hero-art .art-spark{-webkit-animation:m-art-spark 36s linear infinite;animation:m-art-spark 36s linear infinite}
+ .hero-art .orbit{-webkit-animation:orbit-ring 28s linear infinite;animation:orbit-ring 28s linear infinite}.hero-art .orbit-two{animation-duration:37s;animation-direction:reverse}
+}
+@-webkit-keyframes m-plane-detail{from{transform:translate(-50%,-50%) rotate(140deg) translateX(118px) rotate(-140deg)}to{transform:translate(-50%,-50%) rotate(500deg) translateX(118px) rotate(-500deg)}}@keyframes m-plane-detail{from{transform:translate(-50%,-50%) rotate(140deg) translateX(118px) rotate(-140deg)}to{transform:translate(-50%,-50%) rotate(500deg) translateX(118px) rotate(-500deg)}}
+@-webkit-keyframes m-art-dot{from{transform:translate(-50%,-50%) rotate(290deg) translateX(132px) rotate(-290deg)}to{transform:translate(-50%,-50%) rotate(650deg) translateX(132px) rotate(-650deg)}}@keyframes m-art-dot{from{transform:translate(-50%,-50%) rotate(290deg) translateX(132px) rotate(-290deg)}to{transform:translate(-50%,-50%) rotate(650deg) translateX(132px) rotate(-650deg)}}
+@-webkit-keyframes m-satellite-one{from{transform:translate(-50%,-50%) rotate(220deg) translateX(136px) rotate(-220deg)}to{transform:translate(-50%,-50%) rotate(580deg) translateX(136px) rotate(-580deg)}}@keyframes m-satellite-one{from{transform:translate(-50%,-50%) rotate(220deg) translateX(136px) rotate(-220deg)}to{transform:translate(-50%,-50%) rotate(580deg) translateX(136px) rotate(-580deg)}}
+@-webkit-keyframes m-satellite-two{from{transform:translate(-50%,-50%) rotate(65deg) translateX(122px) rotate(-65deg)}to{transform:translate(-50%,-50%) rotate(425deg) translateX(122px) rotate(-425deg)}}@keyframes m-satellite-two{from{transform:translate(-50%,-50%) rotate(65deg) translateX(122px) rotate(-65deg)}to{transform:translate(-50%,-50%) rotate(425deg) translateX(122px) rotate(-425deg)}}
+@-webkit-keyframes m-art-spark{from{transform:translate(-50%,-50%) rotate(15deg) translateX(130px) rotate(-15deg)}to{transform:translate(-50%,-50%) rotate(375deg) translateX(130px) rotate(-375deg)}}@keyframes m-art-spark{from{transform:translate(-50%,-50%) rotate(15deg) translateX(130px) rotate(-15deg)}to{transform:translate(-50%,-50%) rotate(375deg) translateX(130px) rotate(-375deg)}}
