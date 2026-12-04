@@ -121,7 +121,7 @@ html{scroll-padding-top:24px}.hero-brand{display:inline-flex;margin-bottom:32px;
  .hero-art{order:-1;margin:0 auto 28px}
  .hero-copy{order:0}
 }
-@media(max-width:380px){.hero-art{transform:scale(.86);margin:-16px auto 12px}}
+@media(max-width:380px){.hero-art{zoom:.86}}
 @media(min-width:768px) and (max-width:1023px){
  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:center}
  .hero h1{font-size:clamp(2.1rem,4vw,2.8rem)}.hero-art{margin:0}
@@ -159,4 +159,12 @@ html{scroll-padding-top:24px}.hero-brand{display:inline-flex;margin-bottom:32px;
  .m-line{display:block;white-space:nowrap}
  h2:has(.m-line){font-size:min(6.6vw,2.2rem)}
  .faq-list{max-width:92%;margin-inline:auto}
+}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) and (orientation:portrait){
+ .hero h1 .headline-line:first-child{font-size:1.25em}
+ .hero-art{animation:float 7s ease-in-out infinite}
+ .hero-art .art-satellite,.hero-art .art-spark{position:absolute;top:50%;left:50%;right:auto;bottom:auto;--phase:0deg;animation:satellite-orbit 32s linear infinite}
+ .hero-art .satellite-one{width:22px;height:22px;border:1px solid #d4ec6699;border-radius:6px;box-shadow:0 0 18px #d4ec6633;--radius:136px;--phase:220deg;animation-duration:43s}
+ .hero-art .satellite-two{width:10px;height:10px;border-radius:50%;background:#8eb6a966;--radius:122px;--phase:65deg;animation-duration:34s;animation-direction:reverse}
+ .hero-art .art-spark{width:18px;height:18px;background:linear-gradient(var(--accent),var(--secondary));clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);--radius:130px;--phase:15deg;animation-duration:36s}
 }
