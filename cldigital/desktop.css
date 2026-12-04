@@ -137,3 +137,19 @@ html{scroll-padding-top:24px}.hero-brand{display:inline-flex;margin-bottom:32px;
 }
 
 @media(min-width:1024px){.deliverable ul{width:fit-content;max-width:100%;margin-inline:auto}}
+
+@media(max-width:767px){
+ .hero-art .orbit{animation:orbit-ring 28s linear infinite}.hero-art .orbit-two{animation-duration:37s;animation-direction:reverse}
+ .art-core{animation:core-turn 24s linear infinite}
+ .hero-art .plane-detail,.hero-art .art-dot{top:50%;left:50%;right:auto;bottom:auto;--radius:128px;--phase:0deg;animation:satellite-orbit 32s linear infinite}
+ .hero-art .plane-detail{--radius:118px;--phase:140deg;animation-duration:38s}
+ .hero-art .art-dot{--radius:132px;--phase:290deg;animation-duration:29s}
+ .hero-copy,.hero .eyebrow,.hero h1,.hero-text,.section,.section-head,.about-copy,.shared-bio,.partner,.journey-step,.deliverable,.audience .chip,.value,.final-cta,.site-footer,.footer-grid,.copyright{text-align:center}
+ .hero-text,.section-head p,.about-copy>p,.shared-bio p{margin-inline:auto}
+ .hero .eyebrow{white-space:normal}
+ .hero-actions{justify-content:center}
+ .journey-icon,.deliverable-icon,.method-icon{margin-inline:auto}
+ .deliverable ul{width:fit-content;max-width:100%;margin-inline:auto}
+ .faq summary{text-align:left}
+}
+@media(max-width:767px) and (prefers-reduced-motion:reduce){.hero-art *{animation:none!important}}
