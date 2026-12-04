@@ -181,3 +181,14 @@ html{scroll-padding-top:24px}.hero-brand{display:inline-flex;margin-bottom:32px;
 @-webkit-keyframes m-satellite-one{from{transform:translate(-50%,-50%) rotate(220deg) translateX(136px) rotate(-220deg)}to{transform:translate(-50%,-50%) rotate(580deg) translateX(136px) rotate(-580deg)}}@keyframes m-satellite-one{from{transform:translate(-50%,-50%) rotate(220deg) translateX(136px) rotate(-220deg)}to{transform:translate(-50%,-50%) rotate(580deg) translateX(136px) rotate(-580deg)}}
 @-webkit-keyframes m-satellite-two{from{transform:translate(-50%,-50%) rotate(65deg) translateX(122px) rotate(-65deg)}to{transform:translate(-50%,-50%) rotate(425deg) translateX(122px) rotate(-425deg)}}@keyframes m-satellite-two{from{transform:translate(-50%,-50%) rotate(65deg) translateX(122px) rotate(-65deg)}to{transform:translate(-50%,-50%) rotate(425deg) translateX(122px) rotate(-425deg)}}
 @-webkit-keyframes m-art-spark{from{transform:translate(-50%,-50%) rotate(15deg) translateX(130px) rotate(-15deg)}to{transform:translate(-50%,-50%) rotate(375deg) translateX(130px) rotate(-375deg)}}@keyframes m-art-spark{from{transform:translate(-50%,-50%) rotate(15deg) translateX(130px) rotate(-15deg)}to{transform:translate(-50%,-50%) rotate(375deg) translateX(130px) rotate(-375deg)}}
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) and (orientation:portrait){
+ .journey{padding-left:30px}
+ .journey::before{display:block;left:8px;top:28px;bottom:38px;width:2px;opacity:.3}
+ .journey-progress{display:block;position:absolute;left:8px;top:28px;bottom:38px;width:2px;background:var(--accent);transform:scaleY(var(--progress,0));transform-origin:top;box-shadow:0 0 14px #d4ec6655;transition:none}
+ .journey-stage{position:relative}
+ .journey-stage::before,.journey-stage:nth-child(even)::before{display:block;left:-28px;right:auto;top:29px}
+ .journey-step{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+ .journey-step.visible{opacity:1;transform:none}
+ .deliverable li{text-align:left}
+ .journey-step p,.chip p,.value p{font-size:14px;text-wrap:pretty}
+}
