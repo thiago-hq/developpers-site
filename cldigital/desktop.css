@@ -127,3 +127,5 @@ html{scroll-padding-top:24px}.hero-brand{display:inline-flex;margin-bottom:32px;
  .partner h3{font-size:1rem}.partner p{text-wrap:balance}
  .journey-step,.audience .chip,.value{padding:22px}
 }
+
+@media(min-width:1024px){.deliverable ul{width:fit-content;max-width:100%;margin-inline:auto}}
