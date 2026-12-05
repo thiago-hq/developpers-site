@@ -575,6 +575,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .vs .bad p:before{content:"\2715";color:#D96A93}
   .vs .good p:before{content:"\2713";color:var(--ok);font-size:17px}
 }
+.vs p{align-items:center}
+@media (min-width:1081px){.vs{grid-template-columns:1fr}.vs>div{display:grid;grid-template-columns:1fr;row-gap:9px;padding:18px 22px}.vs h6{grid-column:1/-1;margin-bottom:2px}.vs p{font-size:14px;white-space:nowrap}}
+.vs p:before{width:auto;height:auto;border-radius:0;background:none!important;margin:0;font:800 15px/1 var(--b)}
+.vs .bad p:before{content:"\2715";color:#D96A93}
+.vs .good p:before{content:"\2713";color:var(--ok);font-size:17px}
 </style>
 </head>
 <body>
@@ -842,8 +847,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <div class="aud-r glass reveal">
         <div class="vs">
-          <div class="bad"><h6><span class="dx">Hoje</span><span class="mx">Atendimento normal</span></h6><p><span><span class="dx">Mensagem respondida horas depois</span><span class="mx">Resposta só horas depois</span></span></p><p><span><span class="dx">Equipe dividida entre atendimento e WhatsApp</span><span class="mx">Equipe presa no WhatsApp o dia todo</span></span></p><p><span><span class="dx">Contato pergunta o preço e some</span><span class="mx">Pergunta o preço e some</span></span></p><p><span><span class="dx">Ninguém sabe quantos contatos viraram venda</span><span class="mx">Ninguém sabe o que virou venda</span></span></p><p><span><span class="dx">Follow-up esquecido na correria do dia</span><span class="mx">Follow-up esquecido na correria</span></span></p><p><span><span class="dx">Atendimento parado à noite e no fim de semana</span><span class="mx">Ninguém atende à noite e no sábado</span></span></p></div>
-          <div class="good"><h6><span class="dx">Com o Xavier</span><span class="mx">Atendimento com Xavier</span></h6><p><span><span class="dx">Resposta em até 1 minuto, inclusive à noite</span><span class="mx">Resposta em até 1 minuto</span></span></p><p><span><span class="dx">Equipe focada em quem já está pronto</span><span class="mx">Equipe focada em quem vai fechar</span></span></p><p><span><span class="dx">Dúvida respondida e horário marcado</span><span class="mx">Horário marcado direto na agenda</span></span></p><p><span><span class="dx">Painel com contatos, reuniões e vendas por origem</span><span class="mx">Vendas por origem no painel</span></span></p><p><span><span class="dx">Follow-up automático no tempo certo</span><span class="mx">Follow-up automático no tempo certo</span></span></p><p><span><span class="dx">Atendimento 24 horas, todos os dias</span><span class="mx">Atendimento 24 horas, todo dia</span></span></p></div>
+          <div class="bad"><h6>Atendimento normal</h6><p><span>Resposta só horas depois</span></p><p><span>Equipe presa no WhatsApp o dia todo</span></p><p><span>Pergunta o preço e some</span></p><p><span>Ninguém sabe o que virou venda</span></p><p><span>Follow-up esquecido na correria</span></p><p><span>Ninguém atende à noite e no sábado</span></p></div>
+          <div class="good"><h6>Atendimento com Xavier</h6><p><span>Resposta em até 1 minuto</span></p><p><span>Equipe focada em quem vai fechar</span></p><p><span>Horário marcado direto na agenda</span></p><p><span>Vendas por origem no painel</span></p><p><span>Follow-up automático no tempo certo</span></p><p><span>Atendimento 24 horas, todo dia</span></p></div>
         </div>
         <div class="quote" style="text-align:center">Pare de discutir a qualidade do lead<br>e mostre o que aconteceu em cada conversa</div>
       </div>
