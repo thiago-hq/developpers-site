@@ -580,7 +580,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .vs p:before{width:auto;height:auto;border-radius:0;background:none!important;margin:0;font:800 15px/1 var(--b)}
 .vs .bad p:before{content:"\2715";color:#D96A93}
 .vs .good p:before{content:"\2713";color:var(--ok);font-size:17px}
-.fm-top{text-align:center;margin-bottom:30px}.fm-top h3{text-wrap:balance}.fm-top p{color:var(--tx2);font-size:16px;max-width:460px;margin:0 auto;text-wrap:balance}
+.fm-top{text-align:center;margin-bottom:30px}.fm-top h3{text-wrap:balance;margin-top:6px;padding:0 18px}.fm-top p{color:var(--tx2);font-size:16px;max-width:460px;margin:0 auto;text-wrap:balance}
+@media (max-width:760px){.fm-top{padding-top:22px}.fm-top h3{font-size:24px;padding:0}}
 </style>
 </head>
 <body>
@@ -929,9 +930,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="fm">
     <button class="x" type="button" aria-label="Fechar" data-close>&times;</button>
     <form id="fm" novalidate>
-      <div class="fm-top"><span class="eyebrow"><i></i>Teste grátis de 7 dias</span>
-      <h3 id="fm-t">Teste o Xavier no seu negócio por 7 dias</h3>
-      <p>Preencha em menos de 1 minuto. Nossa equipe fala com você pelo WhatsApp para configurar o seu teste grátis.</p></div>
+      <div class="fm-top"><h3 id="fm-t">Coloque o Xavier para atender os seus leads durante 7 dias grátis</h3>
+      <p>Preencha em menos de 1 minuto e a nossa equipe chama você no WhatsApp para deixar o seu teste pronto</p></div>
       <div class="fg">
         <div class="fd full"><label for="f-nome">Nome</label><input id="f-nome" name="nome" required autocomplete="name" maxlength="120"></div>
         <div class="fd"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" required autocomplete="email" maxlength="160"></div>
