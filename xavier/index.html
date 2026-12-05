@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xavier · Todo lead respondido em 1 minuto, toda conversa a caminho da agenda</title>
+<meta name="description" content="Xavier é o SDR de IA que responde seus leads no WhatsApp em até 1 minuto, conduz a conversa e agenda a consulta ou a reunião. Para clínicas e agências.">
+<meta property="og:title" content="Xavier · Seu lead respondido em 1 minuto">
+<meta property="og:description" content="SDR de IA no WhatsApp: responde, qualifica, agenda e faz follow-up. CRM e painel no mesmo lugar.">
+<meta name="theme-color" content="#090B10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090B10;--bg2:#0D1017;--surf:#141820;--surf2:#1A1F29;
+  --tx:#F5F3EE;--tx2:#ADB4C0;--tx3:#6F7785;
+  --gold:#E7BF78;--gold2:#F3D9A6;--wine:#682B46;--teal:#164B59;--teal2:#2A8FA6;
+  --ok:#63D8AC;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+  --glass:rgba(20,24,32,.72);
+  --r:20px;--max:1200px;
+  --h:'Plus Jakarta Sans',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--b);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--h);font-weight:800;letter-spacing:-.025em;line-height:1.06;text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{position:relative;padding:120px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding:8px 14px;border:1px solid rgba(231,191,120,.28);border-radius:99px;background:rgba(231,191,120,.06)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.h2{font-size:clamp(34px,4.6vw,56px);margin:20px 0 18px}
+.lead{color:var(--tx2);font-size:clamp(17px,1.6vw,20px);max-width:620px}
+.center{text-align:center}.center .lead{margin:0 auto}
+.gold{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:14px;font:700 16px/1 var(--h);transition:transform .2s,box-shadow .2s,background .2s}
+.btn-gold{background:linear-gradient(180deg,#F1CF92,#DDAE5E);color:#1A1307;box-shadow:0 0 0 1px rgba(255,230,180,.5) inset,0 10px 40px -10px rgba(231,191,120,.65)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,230,180,.6) inset,0 16px 50px -10px rgba(231,191,120,.85)}
+.btn-ghost{border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* luzes de fundo */
+.aura{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.aura b{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 65%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 65%);opacity:.5}
+
+/* nav */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.top.scrolled{background:rgba(9,11,16,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav .in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px/1 var(--h);letter-spacing:-.02em}
+.logo .mk{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:conic-gradient(from 200deg,var(--gold),var(--wine),var(--teal2),var(--gold));box-shadow:0 0 22px rgba(231,191,120,.4)}
+.logo .mk span{width:22px;height:22px;border-radius:7px;background:var(--bg);display:grid;place-items:center;font-size:13px;color:var(--gold)}
+nav ul{display:flex;gap:30px;list-style:none;font-size:15px;color:var(--tx2);font-weight:500}
+nav ul a:hover{color:var(--tx)}
+nav .btn{padding:11px 18px;font-size:14px}
+
+/* hero */
+.hero{padding:150px 0 90px;min-height:100vh;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(42px,5.6vw,76px);margin:24px 0 22px}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold2),var(--gold) 45%,#C98A5A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(18px,1.7vw,21px)}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin:34px 0 34px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:14px;color:var(--tx2);font-weight:500}
+.chip svg{width:16px;height:16px;color:var(--ok)}
+
+/* palco 3D */
+.stage{perspective:1200px;position:relative}
+.tilt{position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.phone{position:relative;width:min(380px,100%);margin:0 auto;border-radius:34px;padding:12px;background:linear-gradient(160deg,#232835,#0E1118);border:1px solid var(--line2);box-shadow:0 50px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03),0 0 80px -20px rgba(42,143,166,.35);transform:translateZ(0)}
+.phone .scr{border-radius:24px;overflow:hidden;background:#0B0E13;height:560px;display:flex;flex-direction:column}
+.wa-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#12161E;border-bottom:1px solid var(--line)}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 14px/1 var(--h);color:#111}
+.wa-head b{font:700 15px/1.2 var(--h);display:block}
+.wa-head small{font-size:12px;color:var(--ok)}
+.wa-body{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;background:radial-gradient(circle at 30% 10%,rgba(22,75,89,.25),transparent 60%),#0B0E13}
+.msg{max-width:84%;padding:9px 12px 7px;border-radius:14px;font-size:14px;line-height:1.45;animation:pop .35s cubic-bezier(.2,.9,.3,1.2) both;position:relative}
+.msg .t{display:block;text-align:right;font-size:10.5px;color:rgba(255,255,255,.45);margin-top:3px}
+.msg.in{align-self:flex-start;background:#1C222D;border-top-left-radius:4px}
+.msg.out{align-self:flex-end;background:linear-gradient(160deg,#1E5A54,#174640);border-top-right-radius:4px}
+.msg.sys{align-self:center;background:rgba(231,191,120,.1);border:1px solid rgba(231,191,120,.3);color:var(--gold2);font-size:12.5px;font-weight:600;border-radius:99px;padding:7px 14px}
+.typing{align-self:flex-start;background:#1C222D;border-radius:14px;padding:12px 14px;display:flex;gap:4px;animation:pop .3s both}
+.typing.me{align-self:flex-end;background:#174640}
+.typing span{width:6px;height:6px;border-radius:50%;background:var(--tx2);animation:dot 1.1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.float{position:absolute;padding:14px 16px;border-radius:16px;font-size:13px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.float b{font:800 22px/1 var(--h);display:block;margin-top:4px}
+.f1{left:-30px;top:70px;transform:translateZ(60px)}
+.f2{right:-24px;top:250px;transform:translateZ(90px)}
+.f3{left:-10px;bottom:40px;transform:translateZ(40px)}
+.f1 b{color:var(--ok)}.f2 b{color:var(--gold)}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(99,216,172,.6);animation:pl 2s infinite;margin-right:6px;vertical-align:middle}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(99,216,172,0)}100%{box-shadow:0 0 0 0 rgba(99,216,172,0)}}
+
+/* faixa de canais */
+.marq{padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg2)}
+.marq .row{display:flex;gap:56px;width:max-content;animation:mq 38s linear infinite;color:var(--tx3);font:700 17px/1 var(--h)}
+.marq .row span{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.marq .row span i{width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:.6}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* dor: relógio */
+.clock-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.ck{padding:28px 24px;position:relative;overflow:hidden}
+.ck .tm{font:800 clamp(36px,4vw,52px)/1 var(--h);letter-spacing:-.03em}
+.ck .bar{height:8px;border-radius:9px;background:rgba(255,255,255,.06);margin:20px 0 14px;overflow:hidden}
+.ck .bar i{display:block;height:100%;border-radius:9px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.ck.in .bar i{width:var(--w)}
+.ck p{color:var(--tx2);font-size:15.5px;line-height:1.5}
+.ck.hot{border-color:rgba(99,216,172,.35);background:linear-gradient(180deg,rgba(99,216,172,.08),var(--glass))}
+.ck.hot .tm{color:var(--ok)}
+.ck .tag{position:absolute;top:16px;right:16px;font:700 11px/1 var(--b);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:99px}
+.note{font-size:13px;color:var(--tx3);margin-top:18px;text-align:center}
+
+/* demo */
+.demo{margin-top:56px;padding:0;overflow:hidden;box-shadow:0 60px 140px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.02)}
+.demo-top{display:flex;align-items:center;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;background:#2A2F3A}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;font:600 14.5px/1 var(--b);color:var(--tx2);white-space:nowrap;transition:all .2s;border:1px solid transparent}
+.tab svg{width:17px;height:17px}
+.tab:hover{color:var(--tx);background:rgba(255,255,255,.04)}
+.tab.on{color:#1A1307;background:var(--gold);box-shadow:0 0 24px -4px rgba(231,191,120,.6)}
+.sim{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);padding:6px 10px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
+.panes{position:relative;min-height:600px}
+.pane{display:none;animation:fade .4s ease both}
+.pane.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* pane conversas */
+.cv{display:grid;grid-template-columns:290px 1fr 280px;height:600px}
+.cv-list{border-right:1px solid var(--line);overflow:auto}
+.cv-list .s{padding:14px;border-bottom:1px solid var(--line)}
+.cv-list .s div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--tx3)}
+.ci{display:flex;gap:11px;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s;position:relative;text-align:left;width:100%}
+.ci:hover{background:rgba(255,255,255,.03)}
+.ci.on{background:rgba(231,191,120,.07)}
+.ci.on:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--gold)}
+.ci .tx{flex:1;min-width:0}
+.ci b{font:700 14.5px/1.3 var(--h);display:flex;justify-content:space-between}
+.ci b small{font:500 11.5px var(--b);color:var(--tx3)}
+.ci p{font-size:13px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.ci .stg{display:inline-block;margin-top:7px;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;background:rgba(42,143,166,.15);color:#7FD3E6}
+.ci .play{position:absolute;right:14px;bottom:14px;font-size:11px;color:var(--gold);font-weight:700;opacity:0;transition:opacity .2s}
+.ci:hover .play,.ci.on .play{opacity:1}
+.cv-chat{display:flex;flex-direction:column;min-width:0}
+.cv-chat .wa-head{background:transparent}
+.cv-chat .wa-body{overflow-y:auto;scroll-behavior:smooth;padding:20px 22px;background:radial-gradient(circle at 70% 0%,rgba(104,43,70,.18),transparent 55%),radial-gradient(circle at 10% 100%,rgba(22,75,89,.22),transparent 55%)}
+.cv-chat .msg{font-size:14.5px;max-width:72%}
+.cv-foot{display:flex;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.cv-foot .inp{flex:1;padding:11px 14px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:13.5px;color:var(--tx3)}
+.mini{padding:10px 14px;border-radius:10px;font:600 13px/1 var(--b);border:1px solid var(--line2);background:rgba(255,255,255,.04);white-space:nowrap}
+.mini.g{background:var(--gold);color:#1A1307;border-color:transparent}
+.cv-side{border-left:1px solid var(--line);padding:20px;overflow:auto}
+.cv-side h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);font-family:var(--b);font-weight:700;margin:0 0 12px}
+.score{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.07) 0);display:grid;place-items:center;transition:--p 1s}
+.ring span{width:50px;height:50px;border-radius:50%;background:var(--surf);display:grid;place-items:center;font:800 17px/1 var(--h)}
+.spin{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.spin div{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--tx3);transition:color .3s}
+.spin div i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-style:normal;font-size:11px;transition:all .3s}
+.spin div.done{color:var(--tx)}
+.spin div.done i{background:var(--ok);border-color:var(--ok);color:#06231A}
+.spin div.cur{color:var(--gold)}
+.spin div.cur i{border-color:var(--gold);box-shadow:0 0 12px rgba(231,191,120,.5)}
+.facts{display:flex;flex-direction:column;gap:8px}
+.facts div{font-size:13px;padding:9px 11px;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid var(--line);animation:pop .4s both}
+.facts div span{color:var(--tx3);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+
+/* pane pipeline */
+.pp{padding:24px;height:600px;display:flex;flex-direction:column}
+.pp-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.pp-sum div{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:12.5px;color:var(--tx3)}
+.pp-sum b{display:block;font:800 22px/1.2 var(--h);color:var(--tx);margin-top:4px}
+.kb{display:grid;grid-template-columns:repeat(5,minmax(180px,1fr));gap:12px;flex:1;overflow-x:auto}
+.col{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.col h5{font:700 13px/1 var(--b);color:var(--tx2);display:flex;justify-content:space-between;padding:4px 4px 6px}
+.col h5 em{font-style:normal;color:var(--tx3)}
+.card{padding:12px;border-radius:12px;background:var(--surf2);border:1px solid var(--line);font-size:13px}
+.card b{font:700 14px/1.3 var(--h);display:block}
+.card .v{color:var(--gold);font-weight:700;margin-top:4px}
+.card .who{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;color:var(--tx3)}
+.card .who i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.card .sb{height:4px;border-radius:4px;background:rgba(255,255,255,.06);margin-top:9px;overflow:hidden}
+.card .sb i{display:block;height:100%;background:linear-gradient(90deg,var(--teal2),var(--gold));border-radius:4px}
+.card.mv{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 30px -6px rgba(231,191,120,.6)}
+.pp-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;color:var(--tx3);gap:12px;flex-wrap:wrap}
+
+/* pane painel */
+.db{padding:24px;height:600px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto 1fr auto;gap:14px}
+.kpi{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.kpi span{font-size:12.5px;color:var(--tx3);font-weight:600}
+.kpi b{display:block;font:800 30px/1.15 var(--h);margin:4px 0}
+.kpi em{font-style:normal;font-size:12px;color:var(--ok);font-weight:700}
+.chart{grid-column:span 3;padding:18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);display:flex;flex-direction:column}
+.chart h6,.funnel h6,.heat h6{font:700 13px/1 var(--b);color:var(--tx2);margin-bottom:14px;display:flex;justify-content:space-between}
+.chart h6 small{color:var(--tx3);font-weight:500;display:flex;gap:14px}
+.chart h6 small i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.bars{flex:1;display:flex;align-items:flex-end;gap:8px;min-height:180px}
+.bars .d{flex:1;display:flex;gap:3px;align-items:flex-end;height:100%}
+.bars .d i{flex:1;border-radius:5px 5px 2px 2px;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.bars .d i:first-child{background:linear-gradient(180deg,#3FA9C2,#164B59)}
+.bars .d i:last-child{background:linear-gradient(180deg,var(--gold2),#B98A43)}
+.funnel{padding:18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.fn{display:flex;flex-direction:column;gap:8px}
+.fn div{height:30px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:12px;font-weight:600;background:linear-gradient(90deg,rgba(42,143,166,.35),rgba(42,143,166,.12));margin:0 auto;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);white-space:nowrap;overflow:hidden}
+.fn div:last-child{background:linear-gradient(90deg,rgba(231,191,120,.45),rgba(231,191,120,.15))}
+.heat{grid-column:span 4;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.hm{display:grid;grid-template-columns:repeat(24,1fr);gap:3px}
+.hm i{aspect-ratio:1/1;border-radius:3px;max-height:18px}
+
+/* pane follow-up */
+.fu{padding:28px;height:600px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.tl{position:relative;padding-left:30px;display:flex;flex-direction:column;gap:14px}
+.tl:before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--gold),var(--teal2),transparent)}
+.st{position:relative;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);transition:all .3s;cursor:pointer}
+.st:before{content:"";position:absolute;left:-26px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.st b{font:700 15px/1.3 var(--h)}
+.st small{color:var(--tx3);font-size:12.5px;display:block;margin-top:2px}
+.st .rate{float:right;font:800 18px/1 var(--h);color:var(--ok)}
+.st.on{border-color:rgba(231,191,120,.5);background:rgba(231,191,120,.06)}
+.fu-prev{padding:18px;border-radius:18px;background:#0B0E13;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.fu-prev h6{font:700 12px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;color:var(--tx3)}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.rules span{font-size:12px;padding:7px 10px;border-radius:8px;background:rgba(42,143,166,.12);color:#8FD5E5;font-weight:600}
+
+/* pane agente */
+.ag{padding:28px;height:600px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ag-card{padding:22px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.ag-card h6{font:700 12px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);margin-bottom:14px}
+.prs{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+.prs .av{width:56px;height:56px;font-size:20px}
+.prs b{font:800 20px/1.2 var(--h)}
+.sl{margin:14px 0}
+.sl label{font-size:13px;color:var(--tx2);display:flex;justify-content:space-between;margin-bottom:7px}
+.sl .tr{height:6px;border-radius:6px;background:rgba(255,255,255,.07);position:relative}
+.sl .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--teal2),var(--gold))}
+.sl .tr i:after{content:"";position:absolute;right:-8px;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--tx);box-shadow:0 0 12px rgba(231,191,120,.6)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;padding:7px 11px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.tags.no span{background:rgba(104,43,70,.25);border-color:rgba(200,90,130,.3);color:#F0B6CB}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tg{width:42px;height:24px;border-radius:99px;background:var(--ok);position:relative}
+.tg:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.tg.off{background:rgba(255,255,255,.12)}.tg.off:after{right:auto;left:3px}
+
+/* jornada */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px;position:relative}
+.flow:before{content:"";position:absolute;top:44px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--teal2),var(--gold),transparent);opacity:.5}
+.fl{text-align:center;padding:0 10px;position:relative}
+.fl .ic{width:88px;height:88px;margin:0 auto 22px;border-radius:26px;display:grid;place-items:center;background:var(--surf);border:1px solid var(--line2);position:relative;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.fl .ic:after{content:"";position:absolute;inset:-1px;border-radius:26px;padding:1px;background:linear-gradient(140deg,var(--gold),transparent 50%,var(--teal2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.fl .ic svg{width:34px;height:34px;color:var(--gold)}
+.fl .n{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1A1307;font:800 13px/26px var(--h)}
+.fl h3{font-size:21px;margin-bottom:8px}
+.fl p{color:var(--tx2);font-size:15.5px}
+
+/* para quem */
+.sw2{display:inline-flex;padding:6px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-top:34px;gap:4px}
+.sw2 button{padding:13px 24px;border-radius:12px;font:700 15.5px/1 var(--h);color:var(--tx2);display:flex;gap:9px;align-items:center;transition:all .25s}
+.sw2 button svg{width:18px;height:18px}
+.sw2 button.on{background:var(--tx);color:var(--bg)}
+.aud{display:none;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;align-items:stretch}
+.aud.on{display:grid;animation:fade .45s both}
+.aud-l{padding:38px;display:flex;flex-direction:column}
+.aud-l h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:14px}
+.aud-l>p{color:var(--tx2);margin-bottom:26px}
+.ben{display:flex;flex-direction:column;gap:14px}
+.ben div{display:flex;gap:14px;align-items:flex-start}
+.ben div i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(99,216,172,.1);border:1px solid rgba(99,216,172,.25)}
+.ben div i svg{width:17px;height:17px;color:var(--ok)}
+.ben b{font:700 16.5px/1.35 var(--h);display:block}
+.ben span{color:var(--tx2);font-size:15px;line-height:1.5}
+.aud-r{padding:28px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}
+.vs>div{border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.vs .bad{background:rgba(104,43,70,.18);border:1px solid rgba(200,90,130,.22)}
+.vs .good{background:rgba(99,216,172,.06);border:1px solid rgba(99,216,172,.28)}
+.vs h6{font:800 13px/1 var(--b);letter-spacing:.07em;text-transform:uppercase}
+.vs .bad h6{color:#F0A3C0}.vs .good h6{color:var(--ok)}
+.vs p{font-size:14.5px;line-height:1.45;display:flex;gap:9px;color:var(--tx2)}
+.vs p:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;margin-top:8px}
+.vs .bad p:before{background:#D96A93}.vs .good p:before{background:var(--ok)}
+.quote{padding:18px 20px;border-radius:14px;background:rgba(231,191,120,.06);border:1px solid rgba(231,191,120,.22);font:600 16px/1.45 var(--h);color:var(--gold2)}
+
+/* benefícios */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
+.bx{padding:28px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.bx:hover{transform:translateY(-4px);border-color:var(--line2)}
+.bx.s2{grid-column:span 2}.bx.s3{grid-column:span 3}.bx.s4{grid-column:span 4}
+.bx .ic2{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(231,191,120,.2),rgba(42,143,166,.12));border:1px solid rgba(231,191,120,.25);margin-bottom:20px}
+.bx .ic2 svg{width:22px;height:22px;color:var(--gold)}
+.bx h3{font-size:21px;margin-bottom:8px}
+.bx p{color:var(--tx2);font-size:15.5px}
+.bx .glow{position:absolute;width:220px;height:220px;border-radius:50%;filter:blur(70px);opacity:.25;right:-60px;bottom:-80px;pointer-events:none}
+.bx .vis{margin-top:22px}
+.mini-cal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.mini-cal span{padding:10px 0;text-align:center;border-radius:9px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--tx3)}
+.mini-cal span.ok{background:rgba(231,191,120,.14);border-color:rgba(231,191,120,.4);color:var(--gold2)}
+.shield{display:flex;gap:10px;flex-wrap:wrap}
+.shield span{font-size:12.5px;padding:8px 11px;border-radius:9px;background:rgba(42,143,166,.12);border:1px solid rgba(42,143,166,.3);color:#9BDCEB;font-weight:600}
+.int{display:flex;flex-wrap:wrap;gap:10px}
+.int span{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;padding:10px 13px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.int span i{width:9px;height:9px;border-radius:3px}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;counter-reset:s}
+.sp{padding:32px;position:relative}
+.sp:before{counter-increment:s;content:"0" counter(s);font:800 64px/1 var(--h);color:transparent;-webkit-text-stroke:1.5px rgba(231,191,120,.45);display:block;margin-bottom:18px}
+.sp h3{font-size:22px;margin-bottom:8px}
+.sp p{color:var(--tx2);font-size:15.5px}
+
+/* faq */
+.faq{max-width:820px;margin:48px auto 0;display:flex;flex-direction:column;gap:12px}
+.q{padding:0;overflow:hidden}
+.q button{width:100%;text-align:left;padding:22px 26px;font:700 17.5px/1.35 var(--h);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.q button i{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:transform .3s;font-style:normal;color:var(--gold)}
+.q.on button i{transform:rotate(45deg)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.q .a p{padding:0 26px 22px;color:var(--tx2);font-size:16px}
+
+/* cta final */
+.final{padding:130px 0 140px}
+.final-box{padding:80px 40px;text-align:center;position:relative;overflow:hidden;border-radius:32px;border:1px solid rgba(231,191,120,.25);background:radial-gradient(ellipse at 50% 120%,rgba(231,191,120,.18),transparent 60%),radial-gradient(ellipse at 0% 0%,rgba(104,43,70,.35),transparent 50%),radial-gradient(ellipse at 100% 0%,rgba(22,75,89,.45),transparent 50%),var(--surf)}
+.final-box h2{font-size:clamp(36px,5vw,64px);max-width:860px;margin:22px auto 18px}
+.final-box .lead{margin:0 auto 36px}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--tx3);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* responsivo */
+@media (max-width:1080px){
+  .hero .wrap{grid-template-columns:1fr;text-align:center}
+  .hero .lead{margin:0 auto}.hero .ctas,.chips{justify-content:center}
+  .stage{margin-top:20px}
+  .cv{grid-template-columns:250px 1fr}.cv-side{display:none}
+  .clock-grid{grid-template-columns:repeat(2,1fr)}
+  .bento{grid-template-columns:repeat(2,1fr)}.bx.s2,.bx.s3,.bx.s4{grid-column:span 1}
+  .aud,.aud.on{grid-template-columns:1fr}
+  .db{grid-template-columns:repeat(2,1fr);height:auto}.chart{grid-column:span 2}.heat{grid-column:span 2}
+  .fu,.ag{grid-template-columns:1fr;height:auto}
+}
+@media (max-width:760px){
+  body{font-size:17px}
+  section{padding:84px 0}
+  nav ul{display:none}
+  .hero{padding:118px 0 60px}
+  .f1{left:-6px;top:40px}.f2{right:-6px;top:220px}.f3{display:none}
+  .phone .scr{height:500px}
+  .float{padding:10px 12px;font-size:12px}.float b{font-size:18px}
+  .clock-grid{grid-template-columns:1fr 1fr;gap:10px}.ck{padding:20px 16px}
+  .demo-top{flex-wrap:wrap;padding:12px}.dots{display:none}.sim{order:-1}
+  .tab{padding:10px 12px;font-size:13.5px}
+  .panes{min-height:0}
+  .cv{grid-template-columns:1fr;height:auto}
+  .cv-list{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .cv-list::-webkit-scrollbar{display:none}
+  .cv-list .s{display:none}
+  .ci{min-width:220px;border-bottom:0;border-right:1px solid var(--line)}
+  .ci p{display:none}
+  .cv-chat{height:520px}
+  .cv-chat .msg{max-width:86%}
+  .pp{height:auto}.pp-sum{grid-template-columns:1fr 1fr}.kb{grid-template-columns:repeat(5,200px);min-height:380px}
+  .db{grid-template-columns:1fr 1fr;padding:16px}.kpi b{font-size:24px}
+  .fu,.ag{padding:18px}
+  .flow{grid-template-columns:1fr 1fr;gap:36px 14px}.flow:before{display:none}
+  .bento{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .vs{grid-template-columns:1fr}
+  .aud-l{padding:26px}
+  .sw2{width:100%}.sw2 button{flex:1;justify-content:center;padding:13px 10px}
+  .final-box{padding:56px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-kanban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3v6a5 5 0 0 0 10 0V3M10 14v2a5 5 0 0 0 10 0v-3"/><circle cx="20" cy="11" r="2"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10v4h4l7 5V5L7 10z"/><path d="M18 9a4 4 0 0 1 0 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></symbol>
+</svg>
+
+<nav class="top" id="nav">
+  <div class="wrap in">
+    <a href="#" class="logo"><span class="mk"><span>X</span></span>Xavier</a>
+    <ul>
+      <li><a href="#demo">Veja funcionando</a></li>
+      <li><a href="#para-quem">Para quem</a></li>
+      <li><a href="#beneficios">Benefícios</a></li>
+      <li><a href="#faq">Dúvidas</a></li>
+    </ul>
+    <a href="#" class="btn btn-gold js-cta">Quero o Xavier</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="aura">
+    <div class="grid-bg"></div>
+    <b style="width:620px;height:620px;background:var(--teal);left:-180px;top:-120px"></b>
+    <b style="width:520px;height:520px;background:var(--wine);right:-140px;top:120px"></b>
+    <b style="width:360px;height:360px;background:#7A5A22;left:40%;bottom:-160px;opacity:.35"></b>
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i>SDR de IA no WhatsApp</span>
+      <h1>Todo lead respondido em&nbsp;1&nbsp;minuto. <em>Toda conversa a caminho da&nbsp;agenda.</em></h1>
+      <p class="lead">O Xavier atende cada contato na hora, conversa como gente, entende o que a pessoa precisa e marca a consulta ou a reunião. Você só aparece para fechar.</p>
+      <div class="ctas">
+        <a href="#" class="btn btn-gold js-cta">Quero o Xavier no meu negócio <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+        <a href="#demo" class="btn btn-ghost">Ver uma conversa real</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><svg><use href="#i-chk"/></svg>Responde 24 horas</span>
+        <span class="chip"><svg><use href="#i-chk"/></svg>Agenda sozinho</span>
+        <span class="chip"><svg><use href="#i-chk"/></svg>CRM incluso</span>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="tilt" id="tilt">
+        <div class="phone">
+          <div class="scr">
+            <div class="wa-head">
+              <div class="av" style="background:linear-gradient(140deg,var(--gold2),var(--gold))">X</div>
+              <div><b>Clínica Vida Plena</b><small id="hero-status">online</small></div>
+            </div>
+            <div class="wa-body" id="hero-chat"></div>
+          </div>
+        </div>
+        <div class="float glass f1"><span class="pulse"></span>Primeira resposta<b>48 s</b></div>
+        <div class="float glass f2">Consulta marcada<b>Qui, 14h30</b></div>
+        <div class="float glass f3" style="color:var(--tx2)">Etapa da conversa<b style="color:var(--tx);font-size:16px">Necessidade identificada</b></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true">
+  <div class="row" id="marq"></div>
+</div>
+
+<!-- DOR -->
+<section id="dor">
+  <div class="wrap center">
+    <span class="eyebrow reveal"><i></i>O que acontece hoje</span>
+    <h2 class="h2 reveal">O lead não some. Ele esfria enquanto espera&nbsp;resposta.</h2>
+    <p class="lead reveal">Quem chama no WhatsApp está pronto agora. Cada minuto sem resposta é um minuto que ele usa para chamar o concorrente.</p>
+    <div class="clock-grid">
+      <div class="ck glass hot reveal" style="--w:96%"><span class="tag" style="background:rgba(99,216,172,.15);color:var(--ok)">Xavier</span><div class="tm">1 min</div><div class="bar"><i style="background:var(--ok)"></i></div><p>Interesse no pico. A conversa começa enquanto a pessoa ainda está com o celular na mão.</p></div>
+      <div class="ck glass reveal" style="--w:58%"><div class="tm">30 min</div><div class="bar"><i style="background:var(--gold)"></i></div><p>Ela já abriu outro app. A resposta chega, mas a atenção não está mais ali.</p></div>
+      <div class="ck glass reveal" style="--w:28%"><div class="tm">3 h</div><div class="bar"><i style="background:#D9874F"></i></div><p>Já falou com outra clínica ou outra empresa. Você virou segunda opção.</p></div>
+      <div class="ck glass reveal" style="--w:8%"><div class="tm">1 dia</div><div class="bar"><i style="background:#D96A93"></i></div><p>"Quem é você mesmo?" O anúncio foi pago e o lead foi perdido.</p></div>
+    </div>
+    <p class="note reveal">Barras ilustrativas da temperatura do interesse ao longo do tempo.</p>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" style="padding-top:40px">
+  <div class="aura"><b style="width:700px;height:500px;background:var(--teal);left:50%;top:30%;transform:translateX(-50%);opacity:.3"></b></div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="center">
+      <span class="eyebrow reveal"><i></i>Veja funcionando</span>
+      <h2 class="h2 reveal">Clique e veja o Xavier trabalhando.</h2>
+      <p class="lead reveal">Escolha uma conversa e acompanhe do primeiro "oi" até a agenda marcada. Depois navegue pelo pipeline, pelo painel e pelos follow-ups.</p>
+    </div>
+
+    <div class="demo glass reveal">
+      <div class="demo-top">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="tabs" role="tablist">
+          <button class="tab on" data-p="conversas"><svg><use href="#i-chat"/></svg>Conversas</button>
+          <button class="tab" data-p="pipeline"><svg><use href="#i-kanban"/></svg>Pipeline</button>
+          <button class="tab" data-p="painel"><svg><use href="#i-chart"/></svg>Painel</button>
+          <button class="tab" data-p="followup"><svg><use href="#i-repeat"/></svg>Follow-up</button>
+          <button class="tab" data-p="agente"><svg><use href="#i-bot"/></svg>Agente</button>
+        </div>
+        <span class="sim">Simulação</span>
+      </div>
+
+      <div class="panes">
+        <!-- CONVERSAS -->
+        <div class="pane on" id="p-conversas">
+          <div class="cv">
+            <div class="cv-list" id="cv-list">
+              <div class="s"><div>Buscar conversa...</div></div>
+            </div>
+            <div class="cv-chat">
+              <div class="wa-head">
+                <div class="av" id="cv-av" style="background:#E7BF78">M</div>
+                <div style="flex:1"><b id="cv-name">Mariana</b><small id="cv-status">Xavier está conduzindo</small></div>
+                <button class="mini" id="cv-replay">Repetir</button>
+              </div>
+              <div class="wa-body" id="cv-body"></div>
+              <div class="cv-foot"><div class="inp">O Xavier está respondendo. Assuma quando quiser.</div><button class="mini g">Assumir conversa</button></div>
+            </div>
+            <div class="cv-side">
+              <h4>Ficha do lead</h4>
+              <div class="score"><div class="ring" id="cv-ring"><span id="cv-score">0</span></div><div><b style="font:700 15px var(--h)">Nota do lead</b><div style="font-size:13px;color:var(--tx3)">sobe a cada resposta</div></div></div>
+              <h4>Condução</h4>
+              <div class="spin" id="cv-spin">
+                <div><i>1</i>Situação</div><div><i>2</i>Problema</div><div><i>3</i>Impacto</div><div><i>4</i>Necessidade</div><div><i>5</i>Agendamento</div>
+              </div>
+              <h4>O que ele já sabe</h4>
+              <div class="facts" id="cv-facts"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PIPELINE -->
+        <div class="pane" id="p-pipeline">
+          <div class="pp">
+            <div class="pp-sum">
+              <div>Em aberto<b>R$ 84.200</b></div>
+              <div>Previsão ponderada<b>R$ 31.650</b></div>
+              <div>Ciclo médio<b>4,2 dias</b></div>
+              <div>Lead para reunião<b>27%</b></div>
+            </div>
+            <div class="kb" id="kb"></div>
+            <div class="pp-foot"><span>O Xavier move o card sozinho a cada avanço. Você arrasta quando quiser.</span><button class="mini g" id="kb-go">Ver o Xavier mover um card</button></div>
+          </div>
+        </div>
+
+        <!-- PAINEL -->
+        <div class="pane" id="p-painel">
+          <div class="db">
+            <div class="kpi"><span>Reuniões marcadas</span><b data-c="64">0</b><em>+38% no período</em></div>
+            <div class="kpi"><span>Leads atendidos</span><b data-c="412">0</b><em>100% abordados</em></div>
+            <div class="kpi"><span>1ª resposta (média)</span><b data-c="52" data-s=" s">0</b><em>24 h por dia</em></div>
+            <div class="kpi"><span>Taxa de resposta</span><b data-c="71" data-s="%">0</b><em>+12 pontos</em></div>
+            <div class="chart">
+              <h6>Leads e reuniões por dia <small><span><i style="background:#3FA9C2"></i>Leads</span><span><i style="background:var(--gold)"></i>Reuniões</span></small></h6>
+              <div class="bars" id="bars"></div>
+            </div>
+            <div class="funnel">
+              <h6>Funil</h6>
+              <div class="fn" id="fn"></div>
+            </div>
+            <div class="heat">
+              <h6>Melhor horário de resposta <small style="color:var(--tx3);font-weight:500">0h a 23h</small></h6>
+              <div class="hm" id="hm"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOLLOW-UP -->
+        <div class="pane" id="p-followup">
+          <div class="fu">
+            <div>
+              <h3 style="font-size:22px;margin-bottom:6px">Ninguém fica esquecido.</h3>
+              <p style="color:var(--tx2);font-size:15px;margin-bottom:22px">Quem parou de responder recebe uma nova mensagem, escrita a partir da conversa, no tempo certo.</p>
+              <div class="tl" id="tl"></div>
+            </div>
+            <div class="fu-prev">
+              <h6>Mensagem que o Xavier vai enviar</h6>
+              <div class="wa-body" id="fu-body" style="padding:6px 0;background:none"></div>
+              <div class="rules"><span>Só em horário comercial</span><span>Para se a pessoa responder</span><span>Nunca repete a mesma frase</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AGENTE -->
+        <div class="pane" id="p-agente">
+          <div class="ag">
+            <div class="ag-card">
+              <h6>Persona</h6>
+              <div class="prs"><div class="av" style="background:linear-gradient(140deg,var(--gold2),var(--gold))">C</div><div><b>Camila</b><div style="font-size:13.5px;color:var(--tx3)">Atendimento da Clínica Vida Plena</div></div></div>
+              <div class="sl"><label>Formalidade <span>equilibrada</span></label><div class="tr"><i style="width:55%"></i></div></div>
+              <div class="sl"><label>Tamanho das mensagens <span>curtas</span></label><div class="tr"><i style="width:28%"></i></div></div>
+              <div class="sl"><label>Emojis <span>raramente</span></label><div class="tr"><i style="width:18%"></i></div></div>
+              <h6 style="margin-top:22px">Conhece do seu negócio</h6>
+              <div class="tags"><span>Serviços e valores</span><span>Convênios</span><span>Objeções e respostas</span><span>Provas</span><span>Tom de voz</span></div>
+            </div>
+            <div class="ag-card">
+              <h6>Limites que você define</h6>
+              <div class="tags no" style="margin-bottom:22px"><span>Nunca promete resultado</span><span>Nunca inventa preço</span><span>Nunca dá diagnóstico</span></div>
+              <h6>Quando chama um humano</h6>
+              <div class="sw"><span>Pedido de falar com pessoa</span><div class="tg"></div></div>
+              <div class="sw"><span>Pergunta fora da ficha</span><div class="tg"></div></div>
+              <div class="sw"><span>Reclamação ou urgência</span><div class="tg"></div></div>
+              <div class="sw" style="border:0"><span>Proposta acima de R$ 20 mil</span><div class="tg off"></div></div>
+              <a href="#" class="btn btn-gold js-cta" style="margin-top:20px;width:100%;justify-content:center">Quero um agente assim</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Dados e nomes fictícios, para demonstração.</p>
+  </div>
+</section>
+
+<!-- JORNADA -->
+<section id="jornada">
+  <div class="wrap center">
+    <span class="eyebrow reveal"><i></i>Do clique à agenda</span>
+    <h2 class="h2 reveal">Quatro passos. Nenhum depende de alguém lembrar.</h2>
+    <div class="flow">
+      <div class="fl reveal"><div class="ic"><span class="n">1</span><svg><use href="#i-bolt"/></svg></div><h3>Chega o lead</h3><p>Do anúncio, do formulário, do site ou direto no WhatsApp.</p></div>
+      <div class="fl reveal"><div class="ic"><span class="n">2</span><svg><use href="#i-chat"/></svg></div><h3>Xavier conversa</h3><p>Em até 1 minuto, com o contexto do seu negócio e sem cara de robô.</p></div>
+      <div class="fl reveal"><div class="ic"><span class="n">3</span><svg><use href="#i-target"/></svg></div><h3>Entende e qualifica</h3><p>Descobre a necessidade, separa curioso de interessado e anota tudo.</p></div>
+      <div class="fl reveal"><div class="ic"><span class="n">4</span><svg><use href="#i-cal"/></svg></div><h3>Marca na agenda</h3><p>Oferece horários livres reais e avisa o seu time na hora.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section id="para-quem">
+  <div class="aura"><b style="width:520px;height:520px;background:var(--wine);left:-160px;top:20%;opacity:.35"></b></div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="center">
+      <span class="eyebrow reveal"><i></i>Para quem</span>
+      <h2 class="h2 reveal">Feito para quem vive de agenda cheia.</h2>
+      <div class="sw2 reveal" id="aud-sw">
+        <button class="on" data-a="med"><svg><use href="#i-steth"/></svg>Médicos e clínicas</button>
+        <button data-a="ag"><svg><use href="#i-mega"/></svg>Agências</button>
+      </div>
+    </div>
+
+    <div class="aud on" id="a-med">
+      <div class="aud-l glass">
+        <h3>Sua recepção nunca mais deixa paciente esperando.</h3>
+        <p>O paciente chama às 22h, no sábado ou no meio do atendimento. O Xavier responde, tira dúvidas da ficha da clínica e já deixa a consulta marcada.</p>
+        <div class="ben">
+          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Mais consultas com o mesmo anúncio</b><span>Quem chama é atendido na hora, antes de procurar outro médico.</span></p></div>
+          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Secretária livre para quem está na clínica</b><span>As perguntas repetidas e a marcação ficam com o Xavier.</span></p></div>
+          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Menos faltas</b><span>Lembretes antes da consulta e follow-up de quem sumiu.</span></p></div>
+          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Seguro para a sua reputação</b><span>Não dá diagnóstico, não promete resultado e chama a equipe quando precisa.</span></p></div>
+        </div>
+      </div>
+      <div class="aud-r glass">
+        <div class="vs">
+          <div class="bad"><h6>Hoje</h6><p>Mensagem lida às 19h, respondida no dia seguinte</p><p>Secretária dividida entre telefone, balcão e WhatsApp</p><p>Paciente pergunta o valor e some</p><p>Ninguém sabe quantos contatos viraram consulta</p></div>
+          <div class="good"><h6>Com o Xavier</h6><p>Resposta em até 1 minuto, inclusive à noite</p><p>Secretária cuida de quem está na sala de espera</p><p>Valor explicado com contexto, e a consulta marcada</p><p>Painel mostra contatos, consultas e de onde vieram</p></div>
+        </div>
+        <div class="quote">"A consulta começa no primeiro minuto da conversa, não quando alguém tem tempo de responder."</div>
+      </div>
+    </div>
+
+    <div class="aud" id="a-ag">
+      <div class="aud-l glass">
+        <h3>Prove que o seu tráfego gera reunião, não só lead.</h3>
+        <p>O cliente diz que o lead é ruim. Você não sabe o que aconteceu depois do clique. Com o Xavier, o lead é atendido na hora e cada conversa fica registrada, do anúncio até a reunião.</p>
+        <div class="ben">
+          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Clareza do que acontece depois do clique</b><span>Cada lead com campanha, anúncio, conversa e etapa. Sem achismo.</span></p></div>
+          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Mais conversão para o seu cliente</b><span>Lead respondido em 1 minuto vira reunião. O resultado aparece e a verba sobe.</span></p></div>
+          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Otimização pelo que vende</b><span>Custo por reunião por anúncio. Você corta o que só gera curioso.</span></p></div>
+          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Cliente que fica</b><span>Quando o resultado é visível, a conversa de cancelamento não acontece.</span></p></div>
+        </div>
+      </div>
+      <div class="aud-r glass">
+        <div class="vs">
+          <div class="bad"><h6>Hoje</h6><p>"Os leads de vocês não prestam"</p><p>Lead entregue na planilha e esquecido pelo comercial do cliente</p><p>Relatório mostra custo por lead, mas não venda</p><p>Cliente cancela no terceiro mês</p></div>
+          <div class="good"><h6>Com o Xavier</h6><p>Conversa real de cada lead, aberta para os dois lados</p><p>Todo lead abordado, com follow-up automático</p><p>Custo por reunião e por venda, por campanha</p><p>Resultado visível e contrato renovado</p></div>
+        </div>
+        <div class="quote">"Pare de discutir a qualidade do lead. Mostre a conversa."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section id="beneficios">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow reveal"><i></i>O que muda no seu dia</span>
+      <h2 class="h2 reveal">Menos tarefa repetida. Mais gente sentada na sua frente.</h2>
+    </div>
+    <div class="bento">
+      <div class="bx glass s4 reveal">
+        <div class="glow" style="background:var(--gold)"></div>
+        <div class="ic2"><svg><use href="#i-cal"/></svg></div>
+        <h3>A agenda se enche sozinha</h3>
+        <p>O Xavier consulta o Google Agenda e oferece dois horários livres reais. A pessoa escolhe, e o time recebe o aviso no WhatsApp.</p>
+        <div class="vis mini-cal"><span>Seg 9h</span><span class="ok">Ter 10h</span><span>Qua 15h</span><span class="ok">Qui 14h30</span><span>Sex 11h</span></div>
+      </div>
+      <div class="bx glass s2 reveal">
+        <div class="glow" style="background:var(--teal2)"></div>
+        <div class="ic2"><svg><use href="#i-eye"/></svg></div>
+        <h3>Tudo à vista</h3>
+        <p>Cada conversa em tempo real, com a etapa e o próximo passo.</p>
+      </div>
+      <div class="bx glass s2 reveal">
+        <div class="ic2"><svg><use href="#i-hand"/></svg></div>
+        <h3>Você assume quando quiser</h3>
+        <p>Um clique e a conversa é sua. Outro clique e volta para o Xavier.</p>
+      </div>
+      <div class="bx glass s2 reveal">
+        <div class="ic2"><svg><use href="#i-inbox"/></svg></div>
+        <h3>Entende áudio e foto</h3>
+        <p>Transcreve áudio, lê imagem e junta mensagens seguidas antes de responder.</p>
+      </div>
+      <div class="bx glass s2 reveal">
+        <div class="ic2"><svg><use href="#i-kanban"/></svg></div>
+        <h3>CRM que se atualiza</h3>
+        <p>O card anda sozinho no pipeline. Ninguém precisa preencher nada.</p>
+      </div>
+      <div class="bx glass s3 reveal">
+        <div class="glow" style="background:var(--teal2)"></div>
+        <div class="ic2"><svg><use href="#i-shield"/></svg></div>
+        <h3>Seu número protegido</h3>
+        <p>Ritmo de envio humano, limites por hora e aquecimento de número novo. Pausa sozinho se algo sair do normal.</p>
+        <div class="vis shield"><span>Limite por hora</span><span>Aquecimento em 14 dias</span><span>Tempo de digitação real</span><span>Pausa automática</span></div>
+      </div>
+      <div class="bx glass s3 reveal">
+        <div class="glow" style="background:var(--wine)"></div>
+        <div class="ic2"><svg><use href="#i-plug"/></svg></div>
+        <h3>Conecta no que você já usa</h3>
+        <p>Recebe leads do Meta, do site e de qualquer sistema. Conversa com o Claude e o ChatGPT.</p>
+        <div class="vis int"><span><i style="background:#3B82F6"></i>Meta Lead Ads</span><span><i style="background:#25D366"></i>WhatsApp</span><span><i style="background:#EA4335"></i>Google Agenda</span><span><i style="background:#EA4B71"></i>n8n</span><span><i style="background:var(--gold)"></i>Webhook</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PASSOS -->
+<section id="comecar" style="padding-top:40px">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow reveal"><i></i>Como começar</span>
+      <h2 class="h2 reveal">No ar em poucos dias, com o seu jeito de atender.</h2>
+    </div>
+    <div class="steps">
+      <div class="sp glass reveal"><h3>Conversa de diagnóstico</h3><p>Entendemos a sua oferta, o seu público e como você atende hoje.</p></div>
+      <div class="sp glass reveal"><h3>Montamos o seu Xavier</h3><p>Ficha do negócio, tom de voz, limites, agenda e WhatsApp conectados. Você testa antes de ligar.</p></div>
+      <div class="sp glass reveal"><h3>Liga e acompanha</h3><p>Os leads começam a ser atendidos e você vê tudo pelo painel, no computador ou no celular.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow reveal"><i></i>Dúvidas</span>
+      <h2 class="h2 reveal">Perguntas que todo mundo faz.</h2>
+    </div>
+    <div class="faq" id="faq-list">
+      <div class="q glass"><button>A pessoa percebe que é uma IA?<i>+</i></button><div class="a"><p>O Xavier escreve mensagens curtas, no tom que você define, espera o tempo de digitação e nunca repete frase. Se a pessoa pedir para falar com alguém, ele chama o seu time.</p></div></div>
+      <div class="q glass"><button>E se ele não souber responder?<i>+</i></button><div class="a"><p>Ele não inventa. Quando a pergunta foge do que está na ficha do seu negócio, ele passa a conversa para um humano e avisa a equipe no WhatsApp.</p></div></div>
+      <div class="q glass"><button>Meu número corre risco de ser bloqueado?<i>+</i></button><div class="a"><p>O Xavier usa um número dedicado, nunca o principal, com limite de envios, horário de funcionamento, aquecimento gradual e pausa automática se algo sair do padrão.</p></div></div>
+      <div class="q glass"><button>Serve para clínica com convênio e particular?<i>+</i></button><div class="a"><p>Sim. Você cadastra o que atende, valores, convênios e regras. O Xavier explica e conduz para a consulta certa, sem dar diagnóstico.</p></div></div>
+      <div class="q glass"><button>Sou agência. Posso usar com vários clientes?<i>+</i></button><div class="a"><p>Sim. Cada cliente tem a própria empresa no painel, com número, agente, pipeline e métricas separados. Um nunca vê o outro.</p></div></div>
+      <div class="q glass"><button>Preciso trocar meu CRM?<i>+</i></button><div class="a"><p>Não. O Xavier tem pipeline próprio e também envia os dados para outros sistemas por webhook ou n8n.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <div class="final-box reveal">
+      <span class="eyebrow"><i></i>Próximo passo</span>
+      <h2>O próximo lead chega hoje. Quem vai responder em&nbsp;1&nbsp;minuto?</h2>
+      <p class="lead">Mostramos o Xavier rodando com o seu tipo de negócio e o caminho para colocar no ar.</p>
+      <a href="#" class="btn btn-gold js-cta" style="font-size:17px;padding:19px 30px">Quero ver o Xavier no meu negócio <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span class="logo" style="font-size:17px"><span class="mk" style="width:26px;height:26px"><span style="width:18px;height:18px;font-size:11px">X</span></span>Xavier</span><span>SDR de IA para WhatsApp · <a href="/privacidade/">Privacidade</a></span></div>
+</footer>
+
+<script>
+/* Link do botão principal: trocar pelo WhatsApp comercial do Xavier */
+const CTA_URL = 'https://wa.me/?text=' + encodeURIComponent('Oi! Vi a página do Xavier e quero saber como funciona no meu negócio.');
+document.querySelectorAll('.js-cta').forEach(a=>{a.href=CTA_URL;a.target='_blank';a.rel='noopener'});
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r=>setTimeout(r, RM ? 0 : ms));
+const $ = s => document.querySelector(s);
+const now = () => {const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+
+/* nav */
+addEventListener('scroll',()=>$('#nav').classList.toggle('scrolled',scrollY>20),{passive:true});
+
+/* reveal */
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal,.ck').forEach(el=>io.observe(el));
+
+/* faixa */
+const mq = ['Meta Lead Ads','WhatsApp','Google Agenda','Formulário do site','Clínicas','Consultórios','Agências de tráfego','Infoprodutos','Serviços B2B','n8n','Webhook'];
+$('#marq').innerHTML = [...mq,...mq].map(t=>`<span><i></i>${t}</span>`).join('');
+
+/* tilt 3D */
+const stage=$('#stage'), tilt=$('#tilt');
+if(!RM && matchMedia('(pointer:fine)').matches){
+  let raf;
+  stage.addEventListener('pointermove',e=>{
+    const r=stage.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(()=>tilt.style.transform=`rotateY(${x*7}deg) rotateX(${-y*7}deg)`);
+  });
+  stage.addEventListener('pointerleave',()=>tilt.style.transform='');
+}
+
+/* motor de conversa */
+function bubble(box, m){
+  const d=document.createElement('div');
+  d.className='msg '+m.w;
+  d.innerHTML = m.w==='sys' ? m.t : `${m.t}<span class="t">${now()}${m.w==='out'?' ✓✓':''}</span>`;
+  box.appendChild(d); box.scrollTop=box.scrollHeight;
+  return d;
+}
+async function typing(box, me, ms){
+  const t=document.createElement('div'); t.className='typing'+(me?' me':''); t.innerHTML='<span></span><span></span><span></span>';
+  box.appendChild(t); box.scrollTop=box.scrollHeight; await sleep(ms); t.remove();
+}
+async function play(box, script, token, hooks={}){
+  for(const m of script){
+    if(token.dead) return;
+    if(m.w==='sys'){await sleep(500); if(token.dead)return; bubble(box,m); hooks.on&&hooks.on(m); continue;}
+    await sleep(m.w==='in'?900:500);
+    if(token.dead) return;
+    await typing(box, m.w==='out', Math.min(2200, 500 + m.t.length*18));
+    if(token.dead) return;
+    bubble(box,m); hooks.on&&hooks.on(m);
+  }
+  hooks.end&&hooks.end();
+}
+
+/* hero: conversa curta em loop */
+const heroScript=[
+ {w:'in',t:'Oi, vi o anúncio. Vocês atendem dermatologia?'},
+ {w:'out',t:'Oi, Juliana! Atendemos sim 😊 Eu sou a Camila, da Vida Plena. O que você está querendo cuidar?'},
+ {w:'in',t:'Manchas no rosto, já tentei vários cremes e nada'},
+ {w:'out',t:'Entendo, deve ser frustrante investir e não ver resultado. Há quanto tempo elas aparecem?'},
+ {w:'in',t:'Uns 2 anos. Piora no verão'},
+ {w:'out',t:'A Dra. Paula avalia exatamente isso na primeira consulta. Tenho quinta às 14h30 ou sexta às 9h. Qual fica melhor?'},
+ {w:'in',t:'Quinta!'},
+ {w:'sys',t:'Consulta marcada · Qui, 14h30'}
+];
+(async function heroLoop(){
+  const box=$('#hero-chat'), st=$('#hero-status');
+  const tk={dead:false};
+  while(true){
+    box.innerHTML='';
+    await play(box,heroScript,tk,{on:m=>{st.textContent=m.w==='out'?'online':'digitando...'}});
+    st.textContent='online';
+    await sleep(RM?100000:4200);
+  }
+})();
+
+/* conversas da demo */
+const convs=[
+ {n:'Mariana Souza',c:'#E7BF78',src:'Anúncio · Botox',stg:'Agendada',prev:'Perfeito, quinta às 10h então!',head:'Clínica Vida Plena',
+  facts:[['Interesse','Toxina botulínica'],['Já fez antes','Não, primeira vez'],['Preocupação','Ficar artificial'],['Disponibilidade','Manhãs'],['Origem','Instagram · Campanha Botox Nov']],
+  s:[
+   {w:'in',t:'Oi! Quanto custa o botox?'},
+   {w:'out',t:'Oi, Mariana! Tudo bem? Aqui é a Camila, da Clínica Vida Plena 😊',k:1},
+   {w:'out',t:'O valor depende das áreas que você quer tratar. Você já fez alguma vez ou seria a primeira?'},
+   {w:'in',t:'Primeira vez. Tenho medo de ficar com cara congelada kkk'},
+   {w:'out',t:'Esse é o medo mais comum, e faz sentido! O que mais te incomoda hoje quando se olha no espelho?',k:2},
+   {w:'in',t:'As linhas da testa, pareço sempre cansada'},
+   {w:'out',t:'Entendi. E isso pesa no dia a dia, tipo em foto ou no trabalho?',k:3},
+   {w:'in',t:'Em foto demais, evito até aparecer'},
+   {w:'out',t:'A Dra. Paula trabalha com dose para manter a expressão natural, justamente para quem tem esse receio. Na avaliação ela mostra o valor certinho para a sua testa.',k:4},
+   {w:'out',t:'Tenho quinta às 10h ou sexta às 9h30. Qual fica melhor pra você?'},
+   {w:'in',t:'Quinta às 10h'},
+   {w:'out',t:'Perfeito, quinta às 10h então! Vou te mandar a localização e um lembrete no dia anterior 💛',k:5},
+   {w:'sys',t:'Consulta marcada · Qui, 10h · Dra. Paula'}
+  ]},
+ {n:'Rafael Lima',c:'#2A8FA6',src:'Formulário · Tráfego',stg:'Reunião',prev:'Fechado, terça às 15h.',head:'Agência Norte',
+  facts:[['Empresa','Loja de móveis planejados'],['Investe hoje','R$ 6 mil por mês'],['Problema','Lead caro e frio'],['Decisor','Ele e o sócio'],['Origem','Meta · Formulário Diagnóstico']],
+  s:[
+   {w:'out',t:'Oi, Rafael! Aqui é o Lucas, da Agência Norte. Vi que você pediu o diagnóstico de tráfego agora há pouco 👋',k:1},
+   {w:'out',t:'Me conta: vocês já anunciam hoje ou seria o começo?'},
+   {w:'in',t:'Já anunciamos, uns 6 mil por mês. Mas o lead chega caro e frio'},
+   {w:'out',t:'Entendi. Quando você diz frio, é que a pessoa não responde ou que responde mas não fecha?',k:2},
+   {w:'in',t:'Responde, pede preço e some'},
+   {w:'out',t:'E quanto disso você acha que está ficando na mesa por mês, em projetos que não fecham?',k:3},
+   {w:'in',t:'Fácil uns 3 ou 4 projetos. Cada um é 25, 30 mil'},
+   {w:'out',t:'Isso é muito dinheiro parado. No diagnóstico a gente mostra onde o lead está esfriando e o que muda na campanha.',k:4},
+   {w:'out',t:'O seu sócio participa também? Tenho terça às 15h ou quarta às 11h.'},
+   {w:'in',t:'Participa sim. Terça às 15h'},
+   {w:'out',t:'Fechado, terça às 15h. Mando o convite para os dois agora.',k:5},
+   {w:'sys',t:'Reunião marcada · Ter, 15h · Closer: Ana'}
+  ]},
+ {n:'Dona Helena',c:'#C86A8E',src:'WhatsApp direto',stg:'Humano',prev:'Vou chamar a Bia para te ajudar.',head:'Clínica Vida Plena',
+  facts:[['Assunto','Remarcação e exame'],['Paciente','Já é paciente'],['Ação','Passado para a recepção'],['Motivo','Pedido de resultado de exame']],
+  s:[
+   {w:'in',t:'Bom dia. Preciso remarcar minha consulta de amanhã'},
+   {w:'out',t:'Bom dia, Dona Helena! Claro, eu te ajudo. Tenho segunda às 8h30 ou terça às 14h. Algum serve?',k:1},
+   {w:'in',t:'Terça. E o resultado do meu exame já saiu?'},
+   {w:'out',t:'Remarquei para terça às 14h ✅',k:2},
+   {w:'out',t:'Sobre o resultado do exame, quem confere é a nossa equipe. Vou chamar a Bia para te ajudar, tá bom?',k:3},
+   {w:'sys',t:'Conversa passada para Bia (recepção)'}
+  ]}
+];
+const cvList=$('#cv-list'); let cvTok={dead:true}, cvIdx=0;
+convs.forEach((c,i)=>{
+  const b=document.createElement('button'); b.className='ci'+(i===0?' on':'');
+  b.innerHTML=`<div class="av" style="background:${c.c}">${c.n[0]}</div><div class="tx"><b>${c.n}<small>${c.src.split(' · ')[0]}</small></b><p>${c.prev}</p><span class="stg">${c.stg}</span></div><span class="play">▶ ver conversa</span>`;
+  b.onclick=()=>{document.querySelectorAll('.ci').forEach(x=>x.classList.remove('on'));b.classList.add('on');runConv(i)};
+  cvList.appendChild(b);
+});
+function setSpin(k){
+  [...$('#cv-spin').children].forEach((d,i)=>{d.className=i<k?'done':(i===k?'cur':'')});
+  const sc=Math.round(k*19+ (k?5:0)); $('#cv-score').textContent=sc; $('#cv-ring').style.setProperty('--p',sc);
+}
+async function runConv(i){
+  cvTok.dead=true; const tk={dead:false}; cvTok=tk; cvIdx=i;
+  const c=convs[i], box=$('#cv-body'), facts=$('#cv-facts');
+  box.innerHTML=''; facts.innerHTML=''; setSpin(0);
+  $('#cv-name').textContent=c.n; $('#cv-av').textContent=c.n[0]; $('#cv-av').style.background=c.c;
+  $('#cv-status').textContent='Xavier está conduzindo';
+  let fi=0;
+  await play(box,c.s,tk,{on:m=>{
+    if(tk.dead)return;
+    if(m.k){setSpin(m.k); while(fi<Math.min(c.facts.length,m.k+ (m.k>=4?1:0))){const f=c.facts[fi++];const d=document.createElement('div');d.innerHTML=`<span>${f[0]}</span>${f[1]}`;facts.appendChild(d)}}
+    if(m.w==='sys'){$('#cv-status').textContent=m.t; setSpin(c.stg==='Humano'?3:5); while(fi<c.facts.length){const f=c.facts[fi++];const d=document.createElement('div');d.innerHTML=`<span>${f[0]}</span>${f[1]}`;facts.appendChild(d)}}
+  }});
+}
+$('#cv-replay').onclick=()=>runConv(cvIdx);
+
+/* abas */
+const started={};
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on')); t.classList.add('on');
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  const id=t.dataset.p; $('#p-'+id).classList.add('on');
+  if(id==='painel') animDash();
+  if(id==='followup' && !started.fu){started.fu=1; selStep(0)}
+  if(id!=='conversas') cvTok.dead=true; else runConv(cvIdx);
+});
+/* inicia a conversa quando a demo aparece */
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){runConv(0);o.disconnect()}},{threshold:.3}).observe($('.demo'));
+
+/* pipeline */
+const cols=[['Novo lead',[['Carla M.','R$ 3.200',10,'Xavier'],['Pedro A.','R$ 1.800',5,'Xavier']]],['Em qualificação',[['Juliana R.','R$ 4.500',45,'Xavier'],['Bruno T.','R$ 12.000',55,'Xavier'],['Lívia C.','R$ 2.700',35,'Xavier']]],['Reunião agendada',[['Rafael L.','R$ 28.000',100,'Ana (closer)'],['Mariana S.','R$ 1.900',100,'Dra. Paula']]],['Proposta enviada',[['Grupo Sol','R$ 18.500',100,'Ana (closer)']]],['Ganho',[['Clínica Ortus','R$ 9.600',100,'Ana (closer)']]]];
+function cardHTML(c){return `<b>${c[0]}</b><div class="v">${c[1]}</div><div class="sb"><i style="width:${c[2]}%"></i></div><div class="who"><i style="background:${c[3]==='Xavier'?'var(--ok)':'var(--gold)'}"></i>${c[3]}</div>`}
+function renderKB(){
+  $('#kb').innerHTML=cols.map((c,ci)=>`<div class="col" data-c="${ci}"><h5>${c[0]}<em>${c[1].length}</em></h5>${c[1].map(x=>`<div class="card">${cardHTML(x)}</div>`).join('')}</div>`).join('');
+}
+renderKB();
+let kbStep=0;
+$('#kb-go').onclick=()=>{
+  const from=kbStep%2===0?1:0, to=from+1;
+  const colF=$(`.col[data-c="${from}"]`), colT=$(`.col[data-c="${to}"]`);
+  const card=colF.querySelector('.card'); if(!card) {renderKB();kbStep=0;return}
+  const r1=card.getBoundingClientRect();
+  colT.insertBefore(card,colT.children[1]||null);
+  const r2=card.getBoundingClientRect();
+  card.classList.add('mv');
+  if(to===2){card.querySelector('.sb i').style.width='100%';card.querySelector('.who').innerHTML='<i style="background:var(--gold)"></i>Ana (closer)'}
+  else card.querySelector('.sb i').style.width='45%';
+  card.animate([{transform:`translate(${r1.left-r2.left}px,${r1.top-r2.top}px) scale(1.04)`},{transform:'none'}],{duration:RM?1:650,easing:'cubic-bezier(.2,.8,.2,1)'});
+  setTimeout(()=>card.classList.remove('mv'),1600);
+  document.querySelectorAll('.col').forEach(c=>c.querySelector('h5 em').textContent=c.querySelectorAll('.card').length);
+  kbStep++;
+};
+
+/* painel */
+const days=[[18,4],[22,5],[15,3],[26,7],[30,9],[12,2],[9,2],[24,6],[28,8],[21,5],[33,10],[29,8],[14,3],[11,2]];
+$('#bars').innerHTML=days.map(d=>`<div class="d"><i data-h="${d[0]/33*100}"></i><i data-h="${d[1]/33*100}"></i></div>`).join('');
+const fnD=[['Leads','412',100],['Responderam','293',80],['Qualificados','148',60],['Reuniões','64',40]];
+$('#fn').innerHTML=fnD.map(f=>`<div data-w="${f[2]}"><span>${f[0]}</span><span>${f[1]}</span></div>`).join('');
+$('#hm').innerHTML=Array.from({length:72},(_,i)=>{const h=i%24;const v=Math.max(0,Math.sin((h-6)/24*Math.PI*1.1))*(h>=8&&h<=21?1:.25)*(1-.2*Math.floor(i/24))+ (h===12||h===19?.15:0);return `<i style="background:rgba(231,191,120,${(.06+v*.8).toFixed(2)})"></i>`}).join('');
+let dashDone=false;
+function animDash(){
+  if(dashDone)return; dashDone=true;
+  requestAnimationFrame(()=>{
+    document.querySelectorAll('#bars i').forEach((b,i)=>setTimeout(()=>b.style.height=b.dataset.h+'%',i*25));
+    document.querySelectorAll('#fn div').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',i*120));
+    document.querySelectorAll('.kpi b').forEach(el=>{
+      const to=+el.dataset.c, s=el.dataset.s||''; const t0=performance.now();
+      (function f(t){const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)})(t0);
+    });
+  });
+}
+
+/* follow-up */
+const steps=[
+ ['2 horas depois','Retoma o ponto onde a conversa parou','34%','Oi, Carla! Fiquei pensando no que você comentou sobre as manchas piorarem no verão. Quer que eu veja um horário para a avaliação ainda esta semana?'],
+ ['Dia seguinte','Traz um novo motivo, sem cobrar resposta','21%','Bom dia, Carla! A Dra. Paula separou dois horários de avaliação para sexta. Se fizer sentido, é só me dizer qual prefere 🙂'],
+ ['3 dias depois','Responde a objeção que ficou no ar','12%','Carla, uma dúvida comum é sobre o valor. Na avaliação a Dra. Paula monta o plano e você decide com calma, sem compromisso.'],
+ ['7 dias depois','Despedida leve, porta aberta','8%','Oi, Carla! Não quero te encher de mensagem. Se em algum momento quiser cuidar disso, estou por aqui.']
+];
+$('#tl').innerHTML=steps.map((s,i)=>`<div class="st" data-i="${i}"><span class="rate">${s[2]}</span><b>${s[0]}</b><small>${s[1]} · recupera ${s[2]}</small></div>`).join('');
+let fuTok={dead:true};
+async function selStep(i){
+  document.querySelectorAll('.st').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));
+  fuTok.dead=true; const tk={dead:false}; fuTok=tk;
+  const box=$('#fu-body'); box.innerHTML='';
+  await play(box,[{w:'out',t:steps[i][3]}],tk);
+}
+document.querySelectorAll('.st').forEach(x=>x.onclick=()=>selStep(+x.dataset.i));
+
+/* público */
+document.querySelectorAll('#aud-sw button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#aud-sw button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  $('#a-med').classList.toggle('on',b.dataset.a==='med'); $('#a-ag').classList.toggle('on',b.dataset.a==='ag');
+});
+
+/* faq */
+document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>{
+  const q=b.parentElement, a=q.querySelector('.a'), open=q.classList.toggle('on');
+  a.style.maxHeight=open?a.scrollHeight+'px':0;
+});
+</script>
+</body>
+</html>
