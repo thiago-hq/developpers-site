@@ -541,9 +541,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .vs p{max-width:230px}
   .final-box .btn{font-size:15.5px;padding:17px 22px;white-space:nowrap}
 }
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
+
+/* rodada 2 do celular */
+.mtake{display:none}
+@media (max-width:760px){
+  .stage{order:1;margin-bottom:28px}.hero h1{order:2}.hero .lead{order:3;margin-bottom:0}.hero .ctas{order:4;margin-top:26px}
+  .h2.fit{font-size:var(--fs,28px)}
+  .ck{padding-top:40px}.ck .tag{top:12px;right:12px;font-size:10px}
+  .note{max-width:300px;margin-left:auto;margin-right:auto;text-wrap:balance}
+  .tabs{scroll-snap-type:none}.tab{scroll-snap-align:none}
+  .cv>.mhint.pad,.cv-list{display:none}
+  .cv-foot .mini{display:none}
+  .mtake{display:inline-flex;margin-left:6px}
+  #cv-replay{display:none}
+  .cv-chat .wa-head small{white-space:nowrap}
+  .wa-head .mini{min-height:34px;padding:7px 10px;font-size:12px}
+  .cv-side{text-align:center}
+  .cv-side .score{justify-content:center;text-align:left}
+  .cv-side .spin{align-items:center}.cv-side .spin div{width:170px}
+  .cv-side .facts div{text-align:center}
+  .vs>div{text-align:center;align-items:center}
+  .vs p{display:flex;gap:9px;text-align:left;width:250px;max-width:100%;margin:0 auto}
+  .vs p:before{display:block;margin:8px 0 0}
 }
 </style>
 </head>
@@ -616,7 +635,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="dor">
   <div class="wrap center">
     <span class="eyebrow reveal">O que acontece hoje</span>
-    <h2 class="h2 reveal">O lead não some, ele esfria enquanto espera a sua resposta</h2>
+    <h2 class="h2 reveal">O lead não some, ele esfria<br class="m"> enquanto espera<br class="m"> a sua resposta</h2>
     <p class="lead reveal">Quem chama no WhatsApp está pronto agora, e cada minuto sem resposta é tempo que ele usa para procurar o concorrente.</p>
     <div class="clock-grid">
       <div class="ck glass hot reveal" style="--w:96%"><span class="tag" style="background:rgba(99,216,172,.15);color:var(--ok)">Xavier</span><div class="tm">1 min</div><div class="bar"><i style="background:var(--ok)"></i></div><p>O interesse está no auge e a conversa começa com o celular ainda na mão</p></div>
@@ -634,7 +653,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap" style="position:relative;z-index:1">
     <div class="center">
       <span class="eyebrow reveal">Veja funcionando</span>
-      <h2 class="h2 reveal">Clique e veja o Xavier trabalhando</h2>
+      <h2 class="h2 reveal">Clique e veja o Xavier<br class="m"> trabalhando</h2>
       <p class="lead reveal">Escolha uma conversa e acompanhe do primeiro oi até a agenda marcada, depois navegue pelo pipeline, pelo painel e pelos follow-ups</p>
     </div>
 
@@ -649,7 +668,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <button class="tab" data-p="agente"><svg><use href="#i-bot"/></svg>Agente</button>
         </div>
         <span class="sim">Simulação</span>
-        <span class="mhint">Toque em uma aba · deslize para ver mais</span>
+        <span class="mhint">Toque em uma opção para ver as funcionalidades</span>
       </div>
 
       <div class="panes">
@@ -664,7 +683,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
               <div class="wa-head">
                 <div class="av" id="cv-av" style="background:#E7BF78">M</div>
                 <div style="flex:1"><b id="cv-name">Mariana</b><small id="cv-status">Xavier está conduzindo</small></div>
-                <button class="mini" id="cv-replay">Repetir</button>
+                <button class="mini" id="cv-replay">Repetir</button><button class="mini g mtake">Assumir</button>
               </div>
               <div class="wa-body" id="cv-body"></div>
               <div class="cv-foot"><div class="inp">O Xavier está respondendo. Assuma quando quiser.</div><button class="mini g">Assumir conversa</button></div>
@@ -779,7 +798,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="jornada">
   <div class="wrap center">
     <span class="eyebrow reveal">Do clique à agenda</span>
-    <h2 class="h2 reveal">Quatro passos que acontecem sem ninguém precisar lembrar</h2>
+    <h2 class="h2 reveal">Quatro passos que acontecem<br class="m"> sem ninguém precisar<br class="m"> lembrar</h2>
     <div class="flow" id="flow">
       <div class="fl"><div class="ic"><span class="n">1</span><svg><use href="#i-bolt"/></svg></div><h3>Chega o lead</h3><p>Vem do anúncio, do site, do formulário ou direto no WhatsApp</p></div>
       <div class="fl"><div class="ic"><span class="n">2</span><svg><use href="#i-chat"/></svg></div><h3>Xavier conversa</h3><p>Responde em até 1 minuto com o contexto do seu negócio</p></div>
@@ -954,7 +973,7 @@ fm.addEventListener('submit',async e=>{
   }finally{btn.disabled=false; btn.firstChild.textContent='Enviar aplicação '}
 });
 
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM = false;
 const sleep = ms => new Promise(r=>setTimeout(r, RM ? 0 : ms));
 const $ = s => document.querySelector(s);
 const now = () => {const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
@@ -1187,6 +1206,16 @@ const kbBox=$('#kb');
 kbBox.addEventListener('scroll',()=>{const c=kbBox.querySelector('.col');if(!c)return;$('#kb-n').textContent=Math.min(5,Math.round(kbBox.scrollLeft/(c.offsetWidth+12))+1)+'/5'},{passive:true});
 $('#kb-go').addEventListener('click',()=>{if(!MOB.matches)return;setTimeout(()=>{const mv=kbBox.querySelector('.card.mv');if(mv){const col=mv.closest('.col');kbBox.scrollTo({left:col.offsetLeft-kbBox.offsetLeft,behavior:'smooth'})}},60)});
 
+
+/* menu da demo rolando sozinho no celular */
+(function(){if(!MOB.matches)return;const tb=document.querySelector('.tabs');const orig=[...tb.children];
+orig.forEach(t=>{const c=t.cloneNode(true);c.classList.remove('on');c.dataset.clone=1;c.addEventListener('click',()=>{t.click()});tb.appendChild(c)});
+let pause=0,x=0;const stop=()=>{pause=Date.now()+4000};['touchstart','pointerdown','wheel'].forEach(e=>tb.addEventListener(e,stop,{passive:true}));
+new MutationObserver(()=>{orig.forEach((t,i)=>tb.children[i+orig.length].classList.toggle('on',t.classList.contains('on')))}).observe(tb,{subtree:true,attributes:true,attributeFilter:['class']});
+function step(){const half=tb.scrollWidth/2;if(Date.now()>pause){x+=0.4;if(x>=half)x-=half;tb.scrollLeft=x}else{if(tb.scrollLeft>=half)tb.scrollLeft-=half;x=tb.scrollLeft}requestAnimationFrame(step)}requestAnimationFrame(step)})();
+/* títulos do celular: cada linha cabe inteira */
+function fitH(){if(!MOB.matches)return;document.querySelectorAll('.h2').forEach(h=>{if(!h.querySelector('br.m'))return;h.classList.add('fit');h.style.removeProperty('--fs');let fs=28;h.style.setProperty('--fs',fs+'px');const lines=h.querySelectorAll('br.m').length+1;while(fs>20&&h.getClientRects()[0]&&Math.round(h.getBoundingClientRect().height/(fs*1.12))>lines){fs-=.5;h.style.setProperty('--fs',fs+'px')}})}
+fitH();document.fonts&&document.fonts.ready.then(fitH);
 /* faq */
 document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>{
   const q=b.parentElement, a=q.querySelector('.a'), open=q.classList.toggle('on');
