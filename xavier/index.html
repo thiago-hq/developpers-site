@@ -65,6 +65,8 @@ nav .btn{padding:11px 18px;font-size:14px}
 
 /* hero */
 .hero{padding:96px 0 64px;min-height:min(100vh,900px);display:flex;align-items:center}
+.hero h1 .ln{display:block;white-space:nowrap}
+.stage{transform:translateX(28px)}
 .hero-logo{position:absolute;top:28px;left:max(24px,calc((100vw - var(--max))/2 + 24px));z-index:2}
 .hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center;position:relative;z-index:1}
 .hero h1{font-size:clamp(32px,4vw,56px);line-height:1.08;margin:0 0 20px;max-width:600px}
@@ -405,7 +407,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .hero{padding:84px 0 48px;min-height:0}
   .hero .wrap{grid-template-columns:1fr;text-align:center;gap:32px}
   .hero h1,.hero .lead{margin-left:auto;margin-right:auto}.hero .ctas{justify-content:center;margin-top:24px}
-  .phone{width:min(330px,100%)}.phone .scr{height:400px}
+  .stage{transform:none}.phone{width:min(330px,100%)}.phone .scr{height:400px}
   .cv{grid-template-columns:250px 1fr}.cv-side{display:none}
   .clock-grid{grid-template-columns:repeat(2,1fr)}
   .bento{grid-template-columns:repeat(2,1fr)}
@@ -417,7 +419,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   body{font-size:17px}
   section{padding:84px 0}
   nav ul{display:none}
-  .hero{padding:80px 0 40px}.hero-logo{top:22px;left:20px}
+  .hero h1{font-size:6.6vw}.hero{padding:80px 0 40px}.hero-logo{top:22px;left:20px}
   .f1{left:-6px;top:40px}.f2{right:-6px;top:220px}.f3{display:none}
   .phone .scr{height:360px}
   .float{padding:10px 12px;font-size:12px}.float b{font-size:18px}
@@ -486,7 +488,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
   <div class="wrap">
     <div class="hero-txt">
-      <h1>Cada lead atendido em 1&nbsp;minuto e levado direto para a <em>sua&nbsp;agenda</em></h1>
+      <h1><span class="ln">Cada lead atendido</span> <span class="ln">em 1&nbsp;minuto e levado</span> <span class="ln">direto para a <em>sua&nbsp;agenda</em></span></h1>
       <p class="lead">O Xavier conversa com cada contato no WhatsApp, entende o que a pessoa precisa e marca a consulta ou a reunião com o seu time.</p>
       <div class="ctas">
         <a href="#" class="btn btn-gold js-cta">Aplicar para ter o Xavier <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
