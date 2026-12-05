@@ -543,7 +543,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 }
 
 /* rodada 2 do celular */
-.mtake{display:none}
+.mtake{display:none}.mx{display:none}
 @media (max-width:760px){
   .stage .phone,.stage .wa-body{text-align:left}
   .stage{order:1;margin-bottom:28px}.hero h1{order:2}.hero .lead{order:3;margin-bottom:0}.hero .ctas{order:4;margin-top:26px}
@@ -562,8 +562,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .cv-side .spin{align-items:center}.cv-side .spin div{width:170px}
   .cv-side .facts div{text-align:center}
   .vs>div{text-align:center;align-items:center}
-  .vs p{display:flex;gap:9px;text-align:left;width:250px;max-width:100%;margin:0 auto}
-  .vs p:before{display:block;margin:8px 0 0}
+  .vs>div{padding:22px 18px}
+  .vs p{display:flex;align-items:center;gap:12px;text-align:left;width:100%;max-width:100%;margin:0;text-wrap:pretty}
+  .vs p:before{display:block;margin:0}
+  .mx{display:inline}
 }
 </style>
 </head>
@@ -832,8 +834,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
       <div class="aud-r glass reveal">
         <div class="vs">
-          <div class="bad"><h6>Hoje</h6><p>Mensagem respondida horas depois</p><p>Equipe dividida entre atendimento e WhatsApp</p><p>Contato pergunta o preço e some</p><p>Ninguém sabe quantos contatos viraram venda</p><p>Follow-up esquecido na correria do dia</p><p>Atendimento parado à noite e no fim de semana</p></div>
-          <div class="good"><h6>Com o Xavier</h6><p>Resposta em até 1 minuto, inclusive à noite</p><p>Equipe focada em quem já está pronto</p><p>Dúvida respondida e horário marcado</p><p>Painel com contatos, reuniões e vendas por origem</p><p>Follow-up automático no tempo certo</p><p>Atendimento 24 horas, todos os dias</p></div>
+          <div class="bad"><h6>Hoje</h6><p><span>Mensagem respondida horas depois<span class="mx">, com o lead já frio</span></span></p><p><span>Equipe dividida entre atendimento e WhatsApp<span class="mx"> o dia inteiro</span></span></p><p><span>Contato pergunta o preço e some<span class="mx"> sem deixar retorno</span></span></p><p><span>Ninguém sabe quantos contatos viraram venda<span class="mx"> no fim do mês</span></span></p><p><span>Follow-up esquecido na correria do dia<span class="mx"> a dia</span></span></p><p><span>Atendimento parado à noite e no fim de semana<span class="mx">, quando o lead chama</span></span></p></div>
+          <div class="good"><h6>Com o Xavier</h6><p><span>Resposta em até 1 minuto, inclusive à noite<span class="mx"> e no fim de semana</span></span></p><p><span>Equipe focada em quem já está pronto<span class="mx"> para fechar</span></span></p><p><span>Dúvida respondida e horário marcado<span class="mx"> direto na sua agenda</span></span></p><p><span>Painel com contatos, reuniões e vendas por origem<span class="mx"> de cada anúncio</span></span></p><p><span>Follow-up automático no tempo certo<span class="mx"> até a pessoa responder</span></span></p><p><span>Atendimento 24 horas, todos os dias<span class="mx">, sem pausa e sem folga</span></span></p></div>
         </div>
         <div class="quote" style="text-align:center">Pare de discutir a qualidade do lead<br>e mostre o que aconteceu em cada conversa</div>
       </div>
