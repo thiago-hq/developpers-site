@@ -31,10 +31,11 @@ h1,h2,h3,h4{font-family:var(--h);font-weight:800;letter-spacing:-.025em;line-hei
 p{text-wrap:pretty}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 section{position:relative;padding:120px 0}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);padding:8px 14px;border:1px solid rgba(231,191,120,.28);border-radius:99px;background:rgba(231,191,120,.06)}
-.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.eyebrow{display:inline-block;font:800 15px/1.2 var(--h);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);text-shadow:0 0 24px rgba(231,191,120,.35)}
+.eyebrow i{display:none}
+.eyebrow.big{font-size:18px}
 .h2{font-size:clamp(34px,4.6vw,56px);margin:20px 0 18px}
-.lead{color:var(--tx2);font-size:clamp(17px,1.6vw,20px);max-width:620px}
+.lead{color:var(--tx2);font-size:clamp(17px,1.6vw,20px);max-width:760px}
 .center{text-align:center}.center .lead{margin:0 auto}
 .gold{color:var(--gold)}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:14px;font:700 16px/1 var(--h);transition:transform .2s,box-shadow .2s,background .2s}
@@ -200,27 +201,49 @@ nav .btn{padding:11px 18px;font-size:14px}
 .pp-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;color:var(--tx3);gap:12px;flex-wrap:wrap}
 
 /* pane painel */
-.db{padding:24px;height:600px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto 1fr auto;gap:14px}
-.kpi{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.db{padding:22px;display:flex;flex-direction:column;gap:14px}
+.kpis{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:12px}
+.kpi{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
 .kpi span{font-size:12.5px;color:var(--tx3);font-weight:600}
-.kpi b{display:block;font:800 30px/1.15 var(--h);margin:4px 0}
-.kpi em{font-style:normal;font-size:12px;color:var(--ok);font-weight:700}
-.chart{grid-column:span 3;padding:18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);display:flex;flex-direction:column}
-.chart h6,.funnel h6,.heat h6{font:700 13px/1 var(--b);color:var(--tx2);margin-bottom:14px;display:flex;justify-content:space-between}
-.chart h6 small{color:var(--tx3);font-weight:500;display:flex;gap:14px}
-.chart h6 small i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.bars{flex:1;display:flex;align-items:flex-end;gap:8px;min-height:180px}
+.kpi b{display:flex;align-items:baseline;gap:8px;font:800 28px/1.1 var(--h)}
+.kpi b em{font:700 12px var(--b);color:var(--ok);font-style:normal}
+.kpi small{font-size:12px;color:var(--tx3)}
+.kpi.top{background:linear-gradient(160deg,rgba(231,191,120,.14),rgba(255,255,255,.02));border-color:rgba(231,191,120,.3)}
+.kpi.top b{font-size:34px;color:var(--gold2)}
+.kpi svg{width:100%;height:26px;margin-top:6px}
+.drow{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+.box{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.box h6{font:700 13px/1 var(--b);color:var(--tx2);margin-bottom:14px;display:flex;justify-content:space-between;gap:10px}
+.box h6 small{color:var(--tx3);font-weight:500;display:flex;gap:12px}
+.box h6 small i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px}
 .bars .d{flex:1;display:flex;gap:3px;align-items:flex-end;height:100%}
 .bars .d i{flex:1;border-radius:5px 5px 2px 2px;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
-.bars .d i:first-child{background:linear-gradient(180deg,#3FA9C2,#164B59)}
-.bars .d i:last-child{background:linear-gradient(180deg,var(--gold2),#B98A43)}
-.funnel{padding:18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
-.fn{display:flex;flex-direction:column;gap:8px}
-.fn div{height:30px;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:12px;font-weight:600;background:linear-gradient(90deg,rgba(42,143,166,.35),rgba(42,143,166,.12));margin:0 auto;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);white-space:nowrap;overflow:hidden}
-.fn div:last-child{background:linear-gradient(90deg,rgba(231,191,120,.45),rgba(231,191,120,.15))}
-.heat{grid-column:span 4;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
-.hm{display:grid;grid-template-columns:repeat(24,1fr);gap:3px}
-.hm i{aspect-ratio:1/1;border-radius:3px;max-height:18px}
+.bars .d i:first-child{background:linear-gradient(180deg,#9DCBB6,#3E7563)}
+.bars .d i:last-child{background:linear-gradient(180deg,#E9DFB8,#B39E5E)}
+.fn{display:flex;flex-direction:column;gap:6px}
+.fn div{display:grid;grid-template-columns:92px 1fr 34px;align-items:center;gap:8px;font-size:12px;color:var(--tx2)}
+.fn div i{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--teal2),rgba(42,143,166,.35));width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.fn div:nth-last-child(-n+3) i{background:linear-gradient(90deg,var(--gold),rgba(231,191,120,.35))}
+.fn div b{font-weight:700;color:var(--tx);text-align:right}
+.drow2{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:14px}
+.tb{width:100%;border-collapse:collapse;font-size:12.5px}
+.tb th{color:var(--tx3);font-weight:600;text-align:right;padding:0 0 8px 12px;white-space:nowrap}
+.tb th:first-child,.tb td:first-child{text-align:left}
+.tb td{padding:8px 0 8px 12px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+.tb td:first-child{white-space:normal;color:var(--tx)}
+.tb td.g{color:var(--gold);font-weight:700}
+.need{display:flex;flex-direction:column;gap:8px}
+.need div{font-size:12.5px;padding:10px 11px;border-radius:10px;background:rgba(104,43,70,.18);border:1px solid rgba(200,90,130,.25);line-height:1.4}
+.need div b{display:block;font:700 13px var(--h);color:var(--tx)}
+.need div small{color:var(--tx3);font-size:11px}
+.need .mini{padding:7px 10px;font-size:11.5px;margin-top:6px;display:inline-block}
+.health{display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:var(--tx2)}
+.health .hr{display:flex;justify-content:space-between}
+.health .hr b{color:var(--tx)}
+.health .gauge{height:8px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden}
+.health .gauge i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--ok),#9DCBB6)}
+.health .st2{display:flex;align-items:center;gap:8px;color:var(--ok);font-weight:700}
 
 /* pane follow-up */
 .fu{padding:28px;height:600px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
@@ -249,8 +272,8 @@ nav .btn{padding:11px 18px;font-size:14px}
 .sl .tr{height:6px;border-radius:6px;background:rgba(255,255,255,.07);position:relative}
 .sl .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--teal2),var(--gold))}
 .sl .tr i:after{content:"";position:absolute;right:-8px;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--tx);box-shadow:0 0 12px rgba(231,191,120,.6)}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{font-size:12.5px;padding:7px 11px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tags span{font-size:12.5px;padding:8px 9px;text-align:center;white-space:nowrap;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
 .tags.no span{background:rgba(104,43,70,.25);border-color:rgba(200,90,130,.3);color:#F0B6CB}
 .sw{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
 .tg{width:42px;height:24px;border-radius:99px;background:var(--ok);position:relative}
@@ -259,22 +282,28 @@ nav .btn{padding:11px 18px;font-size:14px}
 
 /* jornada */
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px;position:relative}
-.flow:before{content:"";position:absolute;top:44px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--teal2),var(--gold),transparent);opacity:.5}
-.fl{text-align:center;padding:0 10px;position:relative}
+.flow:before{content:"";position:absolute;top:44px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--teal2),var(--gold),transparent);opacity:.5;transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.flow.in:before{transform:scaleX(1)}
+.fl{text-align:center;padding:0 10px;position:relative;opacity:0;transform:translateY(34px) scale(.94);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.flow.in .fl{opacity:1;transform:none}
+.flow.in .fl:nth-child(2){transition-delay:.35s}.flow.in .fl:nth-child(3){transition-delay:.7s}.flow.in .fl:nth-child(4){transition-delay:1.05s}
+.flow.in .fl .ic{animation:glowin 1s ease both;animation-delay:inherit}
+@keyframes glowin{0%{box-shadow:0 0 0 0 rgba(231,191,120,0)}50%{box-shadow:0 0 40px 4px rgba(231,191,120,.45)}100%{box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}}
 .fl .ic{width:88px;height:88px;margin:0 auto 22px;border-radius:26px;display:grid;place-items:center;background:var(--surf);border:1px solid var(--line2);position:relative;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
 .fl .ic:after{content:"";position:absolute;inset:-1px;border-radius:26px;padding:1px;background:linear-gradient(140deg,var(--gold),transparent 50%,var(--teal2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .fl .ic svg{width:34px;height:34px;color:var(--gold)}
 .fl .n{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1A1307;font:800 13px/26px var(--h)}
 .fl h3{font-size:21px;margin-bottom:8px}
-.fl p{color:var(--tx2);font-size:15.5px}
+.fl p{color:var(--tx2);font-size:15.5px;max-width:250px;margin:0 auto}
 
 /* para quem */
 .sw2{display:inline-flex;padding:6px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-top:34px;gap:4px}
 .sw2 button{padding:13px 24px;border-radius:12px;font:700 15.5px/1 var(--h);color:var(--tx2);display:flex;gap:9px;align-items:center;transition:all .25s}
 .sw2 button svg{width:18px;height:18px}
 .sw2 button.on{background:var(--tx);color:var(--bg)}
-.aud{display:none;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;align-items:stretch}
-.aud.on{display:grid;animation:fade .45s both}
+.aud{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px;align-items:stretch}
+.segs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+.segs span{font:600 14.5px/1 var(--b);padding:11px 16px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--line2);color:var(--tx)}
 .aud-l{padding:38px;display:flex;flex-direction:column}
 .aud-l h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:14px}
 .aud-l>p{color:var(--tx2);margin-bottom:26px}
@@ -297,16 +326,19 @@ nav .btn{padding:11px 18px;font-size:14px}
 .quote{padding:18px 20px;border-radius:14px;background:rgba(231,191,120,.06);border:1px solid rgba(231,191,120,.22);font:600 16px/1.45 var(--h);color:var(--gold2)}
 
 /* benefícios */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
-.bx{padding:28px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.bx{padding:28px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s;display:flex;flex-direction:column}
 .bx:hover{transform:translateY(-4px);border-color:var(--line2)}
 .bx.s2{grid-column:span 2}.bx.s3{grid-column:span 3}.bx.s4{grid-column:span 4}
 .bx .ic2{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(231,191,120,.2),rgba(42,143,166,.12));border:1px solid rgba(231,191,120,.25);margin-bottom:20px}
 .bx .ic2 svg{width:22px;height:22px;color:var(--gold)}
 .bx h3{font-size:21px;margin-bottom:8px}
-.bx p{color:var(--tx2);font-size:15.5px}
+.bx p{color:var(--tx2);font-size:15.5px;min-height:3.2em}
 .bx .glow{position:absolute;width:220px;height:220px;border-radius:50%;filter:blur(70px);opacity:.25;right:-60px;bottom:-80px;pointer-events:none}
-.bx .vis{margin-top:22px}
+.bx .vis{margin-top:auto;padding-top:22px;display:flex;gap:8px}
+.bx .vis span{flex:1;text-align:center;white-space:nowrap;font-size:12.5px;font-weight:600;padding:9px 6px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--tx2)}
+.bx .vis span.ok{background:rgba(231,191,120,.14);border-color:rgba(231,191,120,.4);color:var(--gold2)}
+.bx .vis span.t{background:rgba(42,143,166,.12);border-color:rgba(42,143,166,.3);color:#9BDCEB}
 .mini-cal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .mini-cal span{padding:10px 0;text-align:center;border-radius:9px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--tx3)}
 .mini-cal span.ok{background:rgba(231,191,120,.14);border-color:rgba(231,191,120,.4);color:var(--gold2)}
@@ -321,7 +353,7 @@ nav .btn{padding:11px 18px;font-size:14px}
 .sp{padding:32px;position:relative}
 .sp:before{counter-increment:s;content:"0" counter(s);font:800 64px/1 var(--h);color:transparent;-webkit-text-stroke:1.5px rgba(231,191,120,.45);display:block;margin-bottom:18px}
 .sp h3{font-size:22px;margin-bottom:8px}
-.sp p{color:var(--tx2);font-size:15.5px}
+.sp p{color:var(--tx2);font-size:15.5px;min-height:3.2em}
 
 /* faq */
 .faq{max-width:820px;margin:48px auto 0;display:flex;flex-direction:column;gap:12px}
@@ -335,7 +367,7 @@ nav .btn{padding:11px 18px;font-size:14px}
 /* cta final */
 .final{padding:130px 0 140px}
 .final-box{padding:80px 40px;text-align:center;position:relative;overflow:hidden;border-radius:32px;border:1px solid rgba(231,191,120,.25);background:radial-gradient(ellipse at 50% 120%,rgba(231,191,120,.18),transparent 60%),radial-gradient(ellipse at 0% 0%,rgba(104,43,70,.35),transparent 50%),radial-gradient(ellipse at 100% 0%,rgba(22,75,89,.45),transparent 50%),var(--surf)}
-.final-box h2{font-size:clamp(36px,5vw,64px);max-width:860px;margin:22px auto 18px}
+.final-box h2{font-size:clamp(30px,3.6vw,46px);max-width:760px;margin:18px auto 16px}
 .final-box .lead{margin:0 auto 36px}
 footer{border-top:1px solid var(--line);padding:36px 0;color:var(--tx3);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
@@ -376,9 +408,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .phone{width:min(330px,100%)}.phone .scr{height:400px}
   .cv{grid-template-columns:250px 1fr}.cv-side{display:none}
   .clock-grid{grid-template-columns:repeat(2,1fr)}
-  .bento{grid-template-columns:repeat(2,1fr)}.bx.s2,.bx.s3,.bx.s4{grid-column:span 1}
+  .bento{grid-template-columns:repeat(2,1fr)}
   .aud,.aud.on{grid-template-columns:1fr}
-  .db{grid-template-columns:repeat(2,1fr);height:auto}.chart{grid-column:span 2}.heat{grid-column:span 2}
+  .kpis{grid-template-columns:repeat(3,1fr)}.drow,.drow2{grid-template-columns:1fr}
   .fu,.ag{grid-template-columns:1fr;height:auto}
 }
 @media (max-width:760px){
@@ -402,7 +434,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .cv-chat{height:520px}
   .cv-chat .msg{max-width:86%}
   .pp{height:auto}.pp-sum{grid-template-columns:1fr 1fr}.kb{grid-template-columns:repeat(5,200px);min-height:380px}
-  .db{grid-template-columns:1fr 1fr;padding:16px}.kpi b{font-size:24px}
+  .db{padding:14px}.kpis{grid-template-columns:1fr 1fr}.kpi.top{grid-column:span 2}.kpi b{font-size:24px}
+  .tags{grid-template-columns:repeat(2,1fr)}
   .fu,.ag{padding:18px}
   .flow{grid-template-columns:1fr 1fr;gap:36px 14px}.flow:before{display:none}
   .bento{grid-template-columns:1fr}
@@ -486,16 +519,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <!-- DOR -->
 <section id="dor">
   <div class="wrap center">
-    <span class="eyebrow reveal"><i></i>O que acontece hoje</span>
-    <h2 class="h2 reveal">O lead não some. Ele esfria enquanto espera&nbsp;resposta.</h2>
-    <p class="lead reveal">Quem chama no WhatsApp está pronto agora. Cada minuto sem resposta é um minuto que ele usa para chamar o concorrente.</p>
+    <span class="eyebrow reveal">O que acontece hoje</span>
+    <h2 class="h2 reveal">O lead não some, ele esfria enquanto espera a sua resposta</h2>
+    <p class="lead reveal">Quem chama no WhatsApp está pronto agora, e cada minuto sem resposta é tempo que ele usa para procurar o concorrente.</p>
     <div class="clock-grid">
-      <div class="ck glass hot reveal" style="--w:96%"><span class="tag" style="background:rgba(99,216,172,.15);color:var(--ok)">Xavier</span><div class="tm">1 min</div><div class="bar"><i style="background:var(--ok)"></i></div><p>Interesse no pico. A conversa começa enquanto a pessoa ainda está com o celular na mão.</p></div>
-      <div class="ck glass reveal" style="--w:58%"><div class="tm">30 min</div><div class="bar"><i style="background:var(--gold)"></i></div><p>Ela já abriu outro app. A resposta chega, mas a atenção não está mais ali.</p></div>
-      <div class="ck glass reveal" style="--w:28%"><div class="tm">3 h</div><div class="bar"><i style="background:#D9874F"></i></div><p>Já falou com outra clínica ou outra empresa. Você virou segunda opção.</p></div>
-      <div class="ck glass reveal" style="--w:8%"><div class="tm">1 dia</div><div class="bar"><i style="background:#D96A93"></i></div><p>"Quem é você mesmo?" O anúncio foi pago e o lead foi perdido.</p></div>
+      <div class="ck glass hot reveal" style="--w:96%"><span class="tag" style="background:rgba(99,216,172,.15);color:var(--ok)">Xavier</span><div class="tm">1 min</div><div class="bar"><i style="background:var(--ok)"></i></div><p>O interesse está no auge e a conversa começa com o celular ainda na mão</p></div>
+      <div class="ck glass reveal" style="--w:58%"><div class="tm">30 min</div><div class="bar"><i style="background:var(--gold)"></i></div><p>A pessoa já abriu outro app e a sua resposta chega sem a mesma atenção</p></div>
+      <div class="ck glass reveal" style="--w:28%"><div class="tm">3 h</div><div class="bar"><i style="background:#D9874F"></i></div><p>Ela já falou com outra empresa e você virou a segunda opção da lista</p></div>
+      <div class="ck glass reveal" style="--w:8%"><div class="tm">1 dia</div><div class="bar"><i style="background:#D96A93"></i></div><p>O contato nem lembra de quem é a mensagem e o anúncio pago se perdeu</p></div>
     </div>
-    <p class="note reveal">Barras ilustrativas da temperatura do interesse ao longo do tempo.</p>
+    <p class="note reveal">Barras ilustrativas da temperatura do interesse ao longo do tempo</p>
   </div>
 </section>
 
@@ -504,9 +537,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="aura"><b style="width:700px;height:500px;background:var(--teal);left:50%;top:30%;transform:translateX(-50%);opacity:.3"></b></div>
   <div class="wrap" style="position:relative;z-index:1">
     <div class="center">
-      <span class="eyebrow reveal"><i></i>Veja funcionando</span>
-      <h2 class="h2 reveal">Clique e veja o Xavier trabalhando.</h2>
-      <p class="lead reveal">Escolha uma conversa e acompanhe do primeiro "oi" até a agenda marcada. Depois navegue pelo pipeline, pelo painel e pelos follow-ups.</p>
+      <span class="eyebrow reveal">Veja funcionando</span>
+      <h2 class="h2 reveal">Clique e veja o Xavier trabalhando</h2>
+      <p class="lead reveal">Escolha uma conversa e acompanhe do primeiro oi até a agenda marcada, depois navegue pelo pipeline, pelo painel e pelos follow-ups</p>
     </div>
 
     <div class="demo glass reveal">
@@ -568,21 +601,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <!-- PAINEL -->
         <div class="pane" id="p-painel">
           <div class="db">
-            <div class="kpi"><span>Reuniões marcadas</span><b data-c="64">0</b><em>+38% no período</em></div>
-            <div class="kpi"><span>Leads atendidos</span><b data-c="412">0</b><em>100% abordados</em></div>
-            <div class="kpi"><span>1ª resposta (média)</span><b data-c="52" data-s=" s">0</b><em>24 h por dia</em></div>
-            <div class="kpi"><span>Taxa de resposta</span><b data-c="71" data-s="%">0</b><em>+12 pontos</em></div>
-            <div class="chart">
-              <h6>Leads e reuniões por dia <small><span><i style="background:#3FA9C2"></i>Leads</span><span><i style="background:var(--gold)"></i>Reuniões</span></small></h6>
-              <div class="bars" id="bars"></div>
+            <div class="kpis">
+              <div class="kpi top"><span>Reuniões agendadas</span><b data-c="64">0<em>+38%</em></b><small>16% dos leads viraram reunião</small><svg viewBox="0 0 120 26" preserveAspectRatio="none"><polyline fill="none" stroke="#E7BF78" stroke-width="2" points="0,22 15,19 30,20 45,14 60,15 75,10 90,11 105,6 120,3"/></svg></div>
+              <div class="kpi"><span>Leads novos</span><b data-c="412">0<em>+21%</em></b><small>13,7 por dia</small></div>
+              <div class="kpi"><span>1ª mensagem</span><b data-c="52" data-s=" s">0</b><small>tempo médio de resposta</small></div>
+              <div class="kpi"><span>Taxa de resposta</span><b data-c="71" data-s="%">0<em>+12 pp</em></b><small>293 leads responderam</small></div>
+              <div class="kpi"><span>Vendas</span><b data-c="19">0<em>+6</em></b><small>R$ 46.300 em contratos</small></div>
             </div>
-            <div class="funnel">
-              <h6>Funil</h6>
-              <div class="fn" id="fn"></div>
+            <div class="drow">
+              <div class="box"><h6>Como o agente está performando <small><span><i style="background:#9DCBB6"></i>Responderam</span><span><i style="background:#D2C8A1"></i>Reuniões</span></small></h6><div class="bars" id="bars"></div></div>
+              <div class="box"><h6>Funil do agente</h6><div class="fn" id="fn"></div></div>
             </div>
-            <div class="heat">
-              <h6>Melhor horário de resposta <small style="color:var(--tx3);font-weight:500">0h a 23h</small></h6>
-              <div class="hm" id="hm"></div>
+            <div class="drow2">
+              <div class="box"><h6>Por campanha e anúncio <small>30 dias</small></h6>
+                <table class="tb"><tr><th>Anúncio</th><th>Leads</th><th>Resposta</th><th>Agendados</th><th>Custo/reun.</th></tr>
+                <tr><td>Avaliação gratuita · Vídeo 02</td><td>148</td><td>76%</td><td>29</td><td class="g">R$ 41</td></tr>
+                <tr><td>Depoimento paciente · Carrossel</td><td>121</td><td>69%</td><td>18</td><td class="g">R$ 58</td></tr>
+                <tr><td>Formulário · Diagnóstico</td><td>143</td><td>67%</td><td>17</td><td class="g">R$ 63</td></tr></table>
+              </div>
+              <div class="box"><h6>Precisa de você</h6>
+                <div class="need"><div><b>Dona Helena</b>Pediu o resultado de um exame<small> · há 4 min</small><br><span class="mini g">Assumir</span></div><div><b>Grupo Sol</b>Quer negociar condição especial<small> · há 22 min</small></div></div>
+              </div>
+              <div class="box"><h6>Saúde do WhatsApp</h6>
+                <div class="health"><div class="st2"><span class="pulse"></span>Conectado · número dedicado</div><div class="hr"><span>Envios hoje</span><b>86 de 250</b></div><div class="gauge"><i style="width:34%"></i></div><div class="hr"><span>Aquecimento</span><b>concluído</b></div><div class="hr"><span>Bloqueios hoje</span><b>0</b></div></div>
+              </div>
             </div>
           </div>
         </div>
@@ -613,11 +655,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
               <div class="sl"><label>Tamanho das mensagens <span>curtas</span></label><div class="tr"><i style="width:28%"></i></div></div>
               <div class="sl"><label>Emojis <span>raramente</span></label><div class="tr"><i style="width:18%"></i></div></div>
               <h6 style="margin-top:22px">Conhece do seu negócio</h6>
-              <div class="tags"><span>Serviços e valores</span><span>Convênios</span><span>Objeções e respostas</span><span>Provas</span><span>Tom de voz</span></div>
+              <div class="tags"><span>Serviços e valores</span><span>Convênios</span><span>Tom de voz</span><span>Objeções</span><span>Provas e casos</span><span>Público ideal</span><span>Diferenciais</span><span>Formas de pagamento</span><span>Perguntas comuns</span></div>
             </div>
             <div class="ag-card">
               <h6>Limites que você define</h6>
-              <div class="tags no" style="margin-bottom:22px"><span>Nunca promete resultado</span><span>Nunca inventa preço</span><span>Nunca dá diagnóstico</span></div>
+              <div class="tags no" style="margin-bottom:22px"><span>Não promete resultado</span><span>Não inventa preço</span><span>Não dá diagnóstico</span></div>
               <h6>Quando chama um humano</h6>
               <div class="sw"><span>Pedido de falar com pessoa</span><div class="tg"></div></div>
               <div class="sw"><span>Pergunta fora da ficha</span><div class="tg"></div></div>
@@ -636,13 +678,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <!-- JORNADA -->
 <section id="jornada">
   <div class="wrap center">
-    <span class="eyebrow reveal"><i></i>Do clique à agenda</span>
-    <h2 class="h2 reveal">Quatro passos. Nenhum depende de alguém lembrar.</h2>
-    <div class="flow">
-      <div class="fl reveal"><div class="ic"><span class="n">1</span><svg><use href="#i-bolt"/></svg></div><h3>Chega o lead</h3><p>Do anúncio, do formulário, do site ou direto no WhatsApp.</p></div>
-      <div class="fl reveal"><div class="ic"><span class="n">2</span><svg><use href="#i-chat"/></svg></div><h3>Xavier conversa</h3><p>Em até 1 minuto, com o contexto do seu negócio e sem cara de robô.</p></div>
-      <div class="fl reveal"><div class="ic"><span class="n">3</span><svg><use href="#i-target"/></svg></div><h3>Entende e qualifica</h3><p>Descobre a necessidade, separa curioso de interessado e anota tudo.</p></div>
-      <div class="fl reveal"><div class="ic"><span class="n">4</span><svg><use href="#i-cal"/></svg></div><h3>Marca na agenda</h3><p>Oferece horários livres reais e avisa o seu time na hora.</p></div>
+    <span class="eyebrow reveal">Do clique à agenda</span>
+    <h2 class="h2 reveal">Quatro passos que acontecem sem ninguém precisar lembrar</h2>
+    <div class="flow" id="flow">
+      <div class="fl"><div class="ic"><span class="n">1</span><svg><use href="#i-bolt"/></svg></div><h3>Chega o lead</h3><p>Vem do anúncio, do site, do formulário ou direto no WhatsApp</p></div>
+      <div class="fl"><div class="ic"><span class="n">2</span><svg><use href="#i-chat"/></svg></div><h3>Xavier conversa</h3><p>Responde em até 1 minuto com o contexto do seu negócio</p></div>
+      <div class="fl"><div class="ic"><span class="n">3</span><svg><use href="#i-target"/></svg></div><h3>Entende e qualifica</h3><p>Descobre a necessidade e separa curioso de interessado</p></div>
+      <div class="fl"><div class="ic"><span class="n">4</span><svg><use href="#i-cal"/></svg></div><h3>Marca na agenda</h3><p>Oferece horários livres e avisa o seu time na hora</p></div>
     </div>
   </div>
 </section>
@@ -652,51 +694,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="aura"><b style="width:520px;height:520px;background:var(--wine);left:-160px;top:20%;opacity:.35"></b></div>
   <div class="wrap" style="position:relative;z-index:1">
     <div class="center">
-      <span class="eyebrow reveal"><i></i>Para quem</span>
-      <h2 class="h2 reveal">Feito para quem vive de agenda cheia.</h2>
-      <div class="sw2 reveal" id="aud-sw">
-        <button class="on" data-a="med"><svg><use href="#i-steth"/></svg>Médicos e clínicas</button>
-        <button data-a="ag"><svg><use href="#i-mega"/></svg>Agências</button>
-      </div>
+      <span class="eyebrow reveal">Para quem é o Xavier</span>
+      <h2 class="h2 reveal">Feito para quem vive de agenda cheia</h2>
+      <p class="lead reveal">Para todo negócio que recebe contatos pelo WhatsApp e precisa transformar conversa em horário marcado, venda ou reunião.</p>
+      <div class="segs reveal"><span>Clínicas e consultórios</span><span>Agências e seus clientes</span><span>Infoprodutos e mentorias</span><span>Imobiliárias</span><span>Escritórios</span><span>Serviços para empresas</span></div>
     </div>
-
-    <div class="aud on" id="a-med">
-      <div class="aud-l glass">
-        <h3>Sua recepção nunca mais deixa paciente esperando.</h3>
-        <p>O paciente chama às 22h, no sábado ou no meio do atendimento. O Xavier responde, tira dúvidas da ficha da clínica e já deixa a consulta marcada.</p>
+    <div class="aud">
+      <div class="aud-l glass reveal">
+        <h3>Atendimento rápido, organizado e medido do primeiro oi até a venda</h3>
+        <p>Enquanto o Xavier conversa, qualifica e agenda, você e o seu time ficam com o que só vocês sabem fazer.</p>
         <div class="ben">
-          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Mais consultas com o mesmo anúncio</b><span>Quem chama é atendido na hora, antes de procurar outro médico.</span></p></div>
-          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Secretária livre para quem está na clínica</b><span>As perguntas repetidas e a marcação ficam com o Xavier.</span></p></div>
-          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Menos faltas</b><span>Lembretes antes da consulta e follow-up de quem sumiu.</span></p></div>
-          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Seguro para a sua reputação</b><span>Não dá diagnóstico, não promete resultado e chama a equipe quando precisa.</span></p></div>
+          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Mais agendamentos com o mesmo investimento</b><span>Quem chama é atendido na hora, antes de procurar outra opção</span></p></div>
+          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Time livre para o que importa</b><span>Perguntas repetidas e marcação de horário ficam com o Xavier</span></p></div>
+          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Clareza de ponta a ponta</b><span>Cada contato com origem, conversa, etapa e resultado registrados</span></p></div>
+          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Seguro para a sua marca</b><span>Não inventa preço, não promete resultado e chama o time quando precisa</span></p></div>
         </div>
       </div>
-      <div class="aud-r glass">
+      <div class="aud-r glass reveal">
         <div class="vs">
-          <div class="bad"><h6>Hoje</h6><p>Mensagem lida às 19h, respondida no dia seguinte</p><p>Secretária dividida entre telefone, balcão e WhatsApp</p><p>Paciente pergunta o valor e some</p><p>Ninguém sabe quantos contatos viraram consulta</p></div>
-          <div class="good"><h6>Com o Xavier</h6><p>Resposta em até 1 minuto, inclusive à noite</p><p>Secretária cuida de quem está na sala de espera</p><p>Valor explicado com contexto, e a consulta marcada</p><p>Painel mostra contatos, consultas e de onde vieram</p></div>
+          <div class="bad"><h6>Hoje</h6><p>Mensagem respondida horas depois</p><p>Equipe dividida entre atendimento e WhatsApp</p><p>Contato pergunta o preço e some</p><p>Ninguém sabe quantos contatos viraram venda</p></div>
+          <div class="good"><h6>Com o Xavier</h6><p>Resposta em até 1 minuto, inclusive à noite</p><p>Equipe focada em quem já está pronto</p><p>Dúvida respondida e horário marcado</p><p>Painel com contatos, reuniões e vendas por origem</p></div>
         </div>
-        <div class="quote">"A consulta começa no primeiro minuto da conversa, não quando alguém tem tempo de responder."</div>
-      </div>
-    </div>
-
-    <div class="aud" id="a-ag">
-      <div class="aud-l glass">
-        <h3>Prove que o seu tráfego gera reunião, não só lead.</h3>
-        <p>O cliente diz que o lead é ruim. Você não sabe o que aconteceu depois do clique. Com o Xavier, o lead é atendido na hora e cada conversa fica registrada, do anúncio até a reunião.</p>
-        <div class="ben">
-          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Clareza do que acontece depois do clique</b><span>Cada lead com campanha, anúncio, conversa e etapa. Sem achismo.</span></p></div>
-          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Mais conversão para o seu cliente</b><span>Lead respondido em 1 minuto vira reunião. O resultado aparece e a verba sobe.</span></p></div>
-          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Otimização pelo que vende</b><span>Custo por reunião por anúncio. Você corta o que só gera curioso.</span></p></div>
-          <div><i><svg><use href="#i-chk"/></svg></i><p><b>Cliente que fica</b><span>Quando o resultado é visível, a conversa de cancelamento não acontece.</span></p></div>
-        </div>
-      </div>
-      <div class="aud-r glass">
-        <div class="vs">
-          <div class="bad"><h6>Hoje</h6><p>"Os leads de vocês não prestam"</p><p>Lead entregue na planilha e esquecido pelo comercial do cliente</p><p>Relatório mostra custo por lead, mas não venda</p><p>Cliente cancela no terceiro mês</p></div>
-          <div class="good"><h6>Com o Xavier</h6><p>Conversa real de cada lead, aberta para os dois lados</p><p>Todo lead abordado, com follow-up automático</p><p>Custo por reunião e por venda, por campanha</p><p>Resultado visível e contrato renovado</p></div>
-        </div>
-        <div class="quote">"Pare de discutir a qualidade do lead. Mostre a conversa."</div>
+        <div class="quote">Pare de discutir a qualidade do lead e mostre o que aconteceu em cada conversa</div>
       </div>
     </div>
   </div>
@@ -706,52 +725,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="beneficios">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow reveal"><i></i>O que muda no seu dia</span>
-      <h2 class="h2 reveal">Menos tarefa repetida. Mais gente sentada na sua frente.</h2>
+      <span class="eyebrow reveal">O que muda no seu dia</span>
+      <h2 class="h2 reveal">Menos tarefa repetida e mais gente sentada na sua frente</h2>
     </div>
     <div class="bento">
-      <div class="bx glass s4 reveal">
-        <div class="glow" style="background:var(--gold)"></div>
-        <div class="ic2"><svg><use href="#i-cal"/></svg></div>
-        <h3>A agenda se enche sozinha</h3>
-        <p>O Xavier consulta o Google Agenda e oferece dois horários livres reais. A pessoa escolhe, e o time recebe o aviso no WhatsApp.</p>
-        <div class="vis mini-cal"><span>Seg 9h</span><span class="ok">Ter 10h</span><span>Qua 15h</span><span class="ok">Qui 14h30</span><span>Sex 11h</span></div>
-      </div>
-      <div class="bx glass s2 reveal">
-        <div class="glow" style="background:var(--teal2)"></div>
-        <div class="ic2"><svg><use href="#i-eye"/></svg></div>
-        <h3>Tudo à vista</h3>
-        <p>Cada conversa em tempo real, com a etapa e o próximo passo.</p>
-      </div>
-      <div class="bx glass s2 reveal">
-        <div class="ic2"><svg><use href="#i-hand"/></svg></div>
-        <h3>Você assume quando quiser</h3>
-        <p>Um clique e a conversa é sua. Outro clique e volta para o Xavier.</p>
-      </div>
-      <div class="bx glass s2 reveal">
-        <div class="ic2"><svg><use href="#i-inbox"/></svg></div>
-        <h3>Entende áudio e foto</h3>
-        <p>Transcreve áudio, lê imagem e junta mensagens seguidas antes de responder.</p>
-      </div>
-      <div class="bx glass s2 reveal">
-        <div class="ic2"><svg><use href="#i-kanban"/></svg></div>
-        <h3>CRM que se atualiza</h3>
-        <p>O card anda sozinho no pipeline. Ninguém precisa preencher nada.</p>
-      </div>
-      <div class="bx glass s3 reveal">
-        <div class="glow" style="background:var(--teal2)"></div>
-        <div class="ic2"><svg><use href="#i-shield"/></svg></div>
-        <h3>Seu número protegido</h3>
-        <p>Ritmo de envio humano, limites por hora e aquecimento de número novo. Pausa sozinho se algo sair do normal.</p>
-        <div class="vis shield"><span>Limite por hora</span><span>Aquecimento em 14 dias</span><span>Tempo de digitação real</span><span>Pausa automática</span></div>
-      </div>
-      <div class="bx glass s3 reveal">
-        <div class="glow" style="background:var(--wine)"></div>
-        <div class="ic2"><svg><use href="#i-plug"/></svg></div>
-        <h3>Conecta no que você já usa</h3>
-        <p>Recebe leads do Meta, do site e de qualquer sistema. Conversa com o Claude e o ChatGPT.</p>
-        <div class="vis int"><span><i style="background:#3B82F6"></i>Meta Lead Ads</span><span><i style="background:#25D366"></i>WhatsApp</span><span><i style="background:#EA4335"></i>Google Agenda</span><span><i style="background:#EA4B71"></i>n8n</span><span><i style="background:var(--gold)"></i>Webhook</span></div>
-      </div>
+      <div class="bx glass reveal"><div class="glow" style="background:var(--gold)"></div><div class="ic2"><svg><use href="#i-cal"/></svg></div><h3>Agenda que se enche sozinha</h3><p>Consulta o Google Agenda e oferece horários livres para a pessoa escolher</p><div class="vis"><span>Ter 10h</span><span class="ok">Qui 14h30</span><span>Sex 11h</span></div></div>
+      <div class="bx glass reveal"><div class="glow" style="background:var(--teal2)"></div><div class="ic2"><svg><use href="#i-eye"/></svg></div><h3>Tudo à vista e na sua mão</h3><p>Acompanhe cada conversa ao vivo e assuma com um clique quando quiser</p><div class="vis"><span class="t">Ao vivo</span><span class="ok">Assumir</span><span>Devolver</span></div></div>
+      <div class="bx glass reveal"><div class="glow" style="background:var(--wine)"></div><div class="ic2"><svg><use href="#i-inbox"/></svg></div><h3>Entende áudio e imagem</h3><p>Transcreve áudio, lê foto e junta mensagens seguidas antes de responder</p><div class="vis"><span>Áudio</span><span>Imagem</span><span>Texto</span></div></div>
+      <div class="bx glass reveal"><div class="glow" style="background:var(--wine)"></div><div class="ic2"><svg><use href="#i-kanban"/></svg></div><h3>CRM que se atualiza sozinho</h3><p>O card anda no pipeline a cada avanço e ninguém precisa preencher nada</p><div class="vis"><span>Novo</span><span>Qualificado</span><span class="ok">Agendado</span></div></div>
+      <div class="bx glass reveal"><div class="glow" style="background:var(--teal2)"></div><div class="ic2"><svg><use href="#i-shield"/></svg></div><h3>Seu número protegido</h3><p>Ritmo humano de envio e pausa automática se algo sair do normal</p><div class="vis"><span class="t">Limite</span><span class="t">Aquecimento</span><span class="t">Pausa</span></div></div>
+      <div class="bx glass reveal"><div class="glow" style="background:var(--gold)"></div><div class="ic2"><svg><use href="#i-plug"/></svg></div><h3>Conecta no que você já usa</h3><p>Recebe leads do Meta, do site e de qualquer outro sistema que você usa</p><div class="vis"><span>Meta</span><span>Agenda</span><span>n8n</span></div></div>
     </div>
   </div>
 </section>
@@ -760,13 +743,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="comecar" style="padding-top:40px">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow reveal"><i></i>Como começar</span>
-      <h2 class="h2 reveal">No ar em poucos dias, com o seu jeito de atender.</h2>
+      <span class="eyebrow big reveal">Como começar</span>
+      <h2 class="h2 reveal">No ar em poucos dias e com o seu jeito de atender</h2>
     </div>
     <div class="steps">
-      <div class="sp glass reveal"><h3>Conversa de diagnóstico</h3><p>Entendemos a sua oferta, o seu público e como você atende hoje.</p></div>
-      <div class="sp glass reveal"><h3>Montamos o seu Xavier</h3><p>Ficha do negócio, tom de voz, limites, agenda e WhatsApp conectados. Você testa antes de ligar.</p></div>
-      <div class="sp glass reveal"><h3>Liga e acompanha</h3><p>Os leads começam a ser atendidos e você vê tudo pelo painel, no computador ou no celular.</p></div>
+      <div class="sp glass reveal"><h3>Conversa de diagnóstico</h3><p>Entendemos a sua oferta, o seu público e como o atendimento funciona hoje</p></div>
+      <div class="sp glass reveal"><h3>Montamos o seu Xavier</h3><p>Ficha do negócio, tom de voz, agenda e WhatsApp prontos para você testar</p></div>
+      <div class="sp glass reveal"><h3>Liga e acompanha</h3><p>Os contatos passam a ser atendidos e você acompanha tudo pelo painel</p></div>
     </div>
   </div>
 </section>
@@ -775,16 +758,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="faq" style="padding-top:40px">
   <div class="wrap">
     <div class="center">
-      <span class="eyebrow reveal"><i></i>Dúvidas</span>
+      <span class="eyebrow big reveal">Dúvidas frequentes</span>
       <h2 class="h2 reveal">Perguntas que todo mundo faz.</h2>
     </div>
     <div class="faq" id="faq-list">
-      <div class="q glass"><button>A pessoa percebe que é uma IA?<i>+</i></button><div class="a"><p>O Xavier escreve mensagens curtas, no tom que você define, espera o tempo de digitação e nunca repete frase. Se a pessoa pedir para falar com alguém, ele chama o seu time.</p></div></div>
-      <div class="q glass"><button>E se ele não souber responder?<i>+</i></button><div class="a"><p>Ele não inventa. Quando a pergunta foge do que está na ficha do seu negócio, ele passa a conversa para um humano e avisa a equipe no WhatsApp.</p></div></div>
+      <div class="q glass"><button>A pessoa percebe que está falando com uma IA?<i>+</i></button><div class="a"><p>O Xavier escreve mensagens curtas no tom que você define, respeita o tempo de digitação, nunca repete frase e chama o seu time sempre que a pessoa pede para falar com alguém.</p></div></div>
+      <div class="q glass"><button>E se ele não souber responder?<i>+</i></button><div class="a"><p>Ele não inventa, e quando a pergunta foge do que está na ficha do seu negócio passa a conversa para um humano e avisa a equipe no WhatsApp.</p></div></div>
       <div class="q glass"><button>Meu número corre risco de ser bloqueado?<i>+</i></button><div class="a"><p>O Xavier usa um número dedicado, nunca o principal, com limite de envios, horário de funcionamento, aquecimento gradual e pausa automática se algo sair do padrão.</p></div></div>
-      <div class="q glass"><button>Serve para clínica com convênio e particular?<i>+</i></button><div class="a"><p>Sim. Você cadastra o que atende, valores, convênios e regras. O Xavier explica e conduz para a consulta certa, sem dar diagnóstico.</p></div></div>
-      <div class="q glass"><button>Sou agência. Posso usar com vários clientes?<i>+</i></button><div class="a"><p>Sim. Cada cliente tem a própria empresa no painel, com número, agente, pipeline e métricas separados. Um nunca vê o outro.</p></div></div>
-      <div class="q glass"><button>Preciso trocar meu CRM?<i>+</i></button><div class="a"><p>Não. O Xavier tem pipeline próprio e também envia os dados para outros sistemas por webhook ou n8n.</p></div></div>
+      <div class="q glass"><button>Funciona para o meu segmento?<i>+</i></button><div class="a"><p>Funciona para qualquer negócio que atende pelo WhatsApp, porque você cadastra o que oferece, os valores e as regras, e o Xavier conduz cada conversa com esse contexto.</p></div></div>
+      <div class="q glass"><button>Posso usar com vários clientes ou unidades?<i>+</i></button><div class="a"><p>Pode, cada cliente ou unidade tem a própria empresa no painel, com número, agente, pipeline e métricas separados, e um nunca vê o outro.</p></div></div>
+      <div class="q glass"><button>Preciso trocar o meu CRM?<i>+</i></button><div class="a"><p>Não precisa, o Xavier tem pipeline próprio e também envia os dados para outros sistemas por webhook ou n8n.</p></div></div>
     </div>
   </div>
 </section>
@@ -793,9 +776,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="final">
   <div class="wrap">
     <div class="final-box reveal">
-      <span class="eyebrow"><i></i>Próximo passo</span>
-      <h2>O próximo lead chega hoje. Quem vai responder em&nbsp;1&nbsp;minuto?</h2>
-      <p class="lead">Preencha a aplicação. Analisamos o seu perfil e mostramos o Xavier rodando com o seu tipo de negócio.</p>
+      <span class="eyebrow big">Próximo passo</span>
+      <h2>O próximo lead chega hoje e o Xavier pode responder em 1 minuto</h2>
+      <p class="lead">Preencha a aplicação e mostramos o Xavier funcionando com o seu tipo de negócio.</p>
       <a href="#" class="btn btn-gold js-cta" style="font-size:17px;padding:19px 30px">Aplicar para ter o Xavier <svg width="18" height="18"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
@@ -881,7 +864,7 @@ const now = () => {const d=new Date();return d.getHours().toString().padStart(2,
 
 /* reveal */
 const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal,.ck').forEach(el=>io.observe(el));
+document.querySelectorAll('.reveal,.ck,.flow').forEach(el=>io.observe(el));
 
 /* faixa */
 const mq = ['Meta Lead Ads','WhatsApp','Google Agenda','Formulário do site','Clínicas','Consultórios','Agências de tráfego','Infoprodutos','Serviços B2B','n8n','Webhook'];
@@ -1056,20 +1039,19 @@ $('#kb-go').onclick=()=>{
 };
 
 /* painel */
-const days=[[18,4],[22,5],[15,3],[26,7],[30,9],[12,2],[9,2],[24,6],[28,8],[21,5],[33,10],[29,8],[14,3],[11,2]];
-$('#bars').innerHTML=days.map(d=>`<div class="d"><i data-h="${d[0]/33*100}"></i><i data-h="${d[1]/33*100}"></i></div>`).join('');
-const fnD=[['Leads','412',100],['Responderam','293',80],['Qualificados','148',60],['Reuniões','64',40]];
-$('#fn').innerHTML=fnD.map(f=>`<div data-w="${f[2]}"><span>${f[0]}</span><span>${f[1]}</span></div>`).join('');
-$('#hm').innerHTML=Array.from({length:72},(_,i)=>{const h=i%24;const v=Math.max(0,Math.sin((h-6)/24*Math.PI*1.1))*(h>=8&&h<=21?1:.25)*(1-.2*Math.floor(i/24))+ (h===12||h===19?.15:0);return `<i style="background:rgba(231,191,120,${(.06+v*.8).toFixed(2)})"></i>`}).join('');
+const days=[[14,3],[19,4],[12,2],[22,5],[25,7],[9,2],[7,1],[20,5],[24,6],[18,4],[27,8],[23,6],[11,2],[8,2]];
+$('#bars').innerHTML=days.map(d=>`<div class="d"><i data-h="${d[0]/27*100}"></i><i data-h="${d[1]/27*100}"></i></div>`).join('');
+const fnD=[['Novos',412],['Abordados',412],['Em conversa',293],['Qualificados',148],['Agendados',64],['Compareceram',51],['Compraram',19]];
+$('#fn').innerHTML=fnD.map(f=>`<div><span>${f[0]}</span><i data-w="${Math.max(4,f[1]/412*100)}"></i><b>${f[1]}</b></div>`).join('');
 let dashDone=false;
 function animDash(){
   if(dashDone)return; dashDone=true;
   requestAnimationFrame(()=>{
     document.querySelectorAll('#bars i').forEach((b,i)=>setTimeout(()=>b.style.height=b.dataset.h+'%',i*25));
-    document.querySelectorAll('#fn div').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',i*120));
-    document.querySelectorAll('.kpi b').forEach(el=>{
-      const to=+el.dataset.c, s=el.dataset.s||''; const t0=performance.now();
-      (function f(t){const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)})(t0);
+    document.querySelectorAll('#fn i').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',i*110));
+    document.querySelectorAll('.kpi b[data-c]').forEach(el=>{
+      const to=+el.dataset.c, s=el.dataset.s||'', em=el.querySelector('em'), t0=performance.now(), tn=el.firstChild;
+      (function f(t){const p=Math.min(1,(t-t0)/1200);tn.textContent=Math.round(to*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)})(t0);
     });
   });
 }
@@ -1090,12 +1072,6 @@ async function selStep(i){
   await play(box,[{w:'out',t:steps[i][3]}],tk);
 }
 document.querySelectorAll('.st').forEach(x=>x.onclick=()=>selStep(+x.dataset.i));
-
-/* público */
-document.querySelectorAll('#aud-sw button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#aud-sw button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
-  $('#a-med').classList.toggle('on',b.dataset.a==='med'); $('#a-ag').classList.toggle('on',b.dataset.a==='ag');
-});
 
 /* faq */
 document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>{
