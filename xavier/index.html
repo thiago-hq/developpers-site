@@ -66,6 +66,8 @@ nav .btn{padding:11px 18px;font-size:14px}
 /* hero */
 .hero{padding:96px 0 64px;min-height:min(100vh,900px);display:flex;align-items:center}
 .hero h1 .ln{display:block;white-space:nowrap}
+br.m{display:none}
+.mhint{display:none}
 .stage{transform:translateX(28px)}
 .hero-logo{position:absolute;top:28px;left:max(24px,calc((100vw - var(--max))/2 + 24px));z-index:2}
 .hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center;position:relative;z-index:1}
@@ -448,6 +450,97 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .sw2{width:100%}.sw2 button{flex:1;justify-content:center;padding:13px 10px}
   .final-box{padding:56px 22px}
 }
+
+/* ===== ajustes só do celular ===== */
+@media (max-width:760px){
+  .hero-txt{display:contents}
+  .hero .wrap{gap:0}
+  .hero h1{order:1}.hero .lead{order:2;margin-bottom:28px}.stage{order:3}.hero .ctas{order:4;margin-top:28px}
+  .h2{font-size:28px;line-height:1.12;max-width:100%}
+  .lead{font-size:16.5px;text-wrap:balance}
+  br.m{display:inline}
+  .eyebrow,.eyebrow.big{font-size:14px}
+  /* do clique à agenda: linha vertical e passos um a um */
+  .flow{grid-template-columns:1fr;gap:56px;margin-top:48px;padding:10px 0}
+  .flow:before{display:block;left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;margin-left:-1px;opacity:.6;background:linear-gradient(var(--gold),var(--teal2),var(--gold));transform:scaleY(var(--fp,0));transform-origin:top;transition:transform .15s linear}
+  .flow.in:before{transform:scaleY(var(--fp,0))}
+  .fl{background:var(--bg);padding:6px 0 10px}
+  .flow.in .fl{opacity:0;transform:translateY(34px) scale(.94);transition-delay:0s}
+  .flow .fl.in{opacity:1;transform:none;transition-delay:0s}
+  .fl p{max-width:260px}
+  /* para quem */
+  .segs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .segs span{font-size:13px;padding:11px 8px;text-align:center;border-radius:12px}
+  .aud-l{text-align:center;align-items:center}
+  .aud-l h3{font-size:25px;text-wrap:balance}
+  .aud-l>p{text-wrap:balance}
+  .ben{gap:20px;width:100%}
+  .ben div{flex-direction:column;align-items:center;gap:10px}
+  .ben b{font-size:16.5px}
+  .ben span{display:block;max-width:270px;margin:4px auto 0;text-wrap:balance}
+  .aud-r{padding:18px}
+  .vs>div{text-align:center;align-items:center;padding:22px 16px}
+  .vs h6{font-size:16px}
+  .vs p{display:block;font-size:15.5px;max-width:270px;text-wrap:balance}
+  .vs p:before{display:block;margin:0 auto 6px}
+  .quote{font-size:14.5px;padding:16px 14px;text-wrap:balance}
+  .quote br{display:none}
+  /* benefícios */
+  .bx{text-align:center;align-items:center}
+  .bx .ic2{margin-left:auto;margin-right:auto}
+  .bx p{min-height:0;max-width:290px;text-wrap:balance}
+  .bx .vis{width:100%}
+  /* como começar */
+  .sp{text-align:center}
+  .sp:before{text-align:left}
+  .sp p{min-height:0;text-wrap:balance}
+  /* faq */
+  .q button{font-size:16px}
+  .q .a p{text-wrap:pretty}
+  /* próximo passo */
+  .final-box h2{font-size:25px;line-height:1.15}
+  .final-box .lead{font-size:15.5px;max-width:290px}
+}
+
+/* demo no celular (direção do Codex) */
+@media (max-width:760px){
+  .mhint{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--tx2);font-weight:600}
+  .mhint b{color:var(--gold)}
+  .mhint.pad{padding:12px 12px 0}
+  .demo-top{flex-direction:column;align-items:stretch;gap:8px;padding:12px}
+  .sim{order:0;align-self:flex-start}
+  .tabs{order:1;flex:none;width:100%;min-width:0;padding-bottom:8px;scroll-snap-type:x proximity}
+  .demo-top .mhint{order:2}
+  .tab{flex:0 0 auto;min-height:44px;padding:12px 14px;border-color:var(--line2);scroll-snap-align:start}
+  .tabs,.cv-list,.kb{scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+  .tabs::-webkit-scrollbar,.cv-list::-webkit-scrollbar,.kb::-webkit-scrollbar{display:block;height:4px}
+  .tabs::-webkit-scrollbar-thumb,.cv-list::-webkit-scrollbar-thumb,.kb::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}
+  .cv-list{gap:8px;padding:12px;scroll-snap-type:x proximity;border-bottom:1px solid var(--line)}
+  .ci{flex:0 0 248px;min-width:0;border:1px solid var(--line2);border-radius:12px;scroll-snap-align:start;flex-wrap:wrap}
+  .ci.on:before{display:none}
+  .ci.on{border-color:var(--gold)}
+  .ci .play{position:static;display:block;opacity:1;margin-top:6px;flex-basis:100%;text-align:left}
+  .cv-chat{height:clamp(360px,60svh,480px)}
+  .cv-chat .wa-body{flex:1;min-height:0;padding:16px}
+  .cv-foot{flex-direction:column;align-items:stretch;padding:12px}
+  .cv-foot .inp{font-size:12px}
+  .mini{min-height:44px}
+  .cv-side{display:block;padding:16px;border-left:0;border-top:1px solid var(--line);overflow:visible}
+  .pp{padding:14px;gap:12px}
+  .pp-sum{gap:8px;margin-bottom:12px}
+  .pp-sum div{padding:12px;font-size:12px}
+  .kb{flex:none;grid-template-columns:repeat(5,240px);min-height:0;align-items:start;padding:10px 0;scroll-snap-type:x proximity}
+  .col{scroll-snap-align:start}
+  .pp-foot{margin-top:6px;gap:10px}
+  #kb-go{width:100%;white-space:normal;line-height:1.3}
+  .drow,.drow2,.fu,.ag{grid-template-columns:1fr;height:auto;gap:14px}
+  .box,.ag-card,.fu-prev{min-width:0}
+  .box h6{flex-wrap:wrap;line-height:1.4}
+  .tbw{overflow-x:auto}.tb{min-width:460px}
+  .st{min-height:64px;border-color:var(--line2)}
+  .vs p{max-width:230px}
+  .final-box .btn{font-size:15.5px;padding:17px 22px;white-space:nowrap}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
@@ -556,12 +649,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
           <button class="tab" data-p="agente"><svg><use href="#i-bot"/></svg>Agente</button>
         </div>
         <span class="sim">Simulação</span>
+        <span class="mhint">Toque em uma aba · deslize para ver mais</span>
       </div>
 
       <div class="panes">
         <!-- CONVERSAS -->
         <div class="pane on" id="p-conversas">
           <div class="cv">
+            <div class="mhint pad">Toque em uma conversa · deslize para ver outras</div>
             <div class="cv-list" id="cv-list">
               <div class="s"><div>Buscar conversa...</div></div>
             </div>
@@ -596,6 +691,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
               <div>Ciclo médio<b>4,2 dias</b></div>
               <div>Lead para reunião<b>27%</b></div>
             </div>
+            <div class="mhint">Deslize para acompanhar as etapas <b id="kb-n">1/5</b></div>
             <div class="kb" id="kb"></div>
             <div class="pp-foot"><span>O Xavier move o card sozinho a cada avanço. Você arrasta quando quiser.</span><button class="mini g" id="kb-go">Ver o Xavier mover um card</button></div>
           </div>
@@ -617,10 +713,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
             </div>
             <div class="drow2">
               <div class="box"><h6>Por campanha e anúncio <small>30 dias</small></h6>
-                <table class="tb"><tr><th>Anúncio</th><th>Leads</th><th>Resposta</th><th>Agendados</th><th>Custo/reun.</th></tr>
+                <div class="tbw"><table class="tb"><tr><th>Anúncio</th><th>Leads</th><th>Resposta</th><th>Agendados</th><th>Custo/reun.</th></tr>
                 <tr><td>Avaliação gratuita · Vídeo 02</td><td>148</td><td>76%</td><td>29</td><td class="g">R$ 41</td></tr>
                 <tr><td>Depoimento paciente · Carrossel</td><td>121</td><td>69%</td><td>18</td><td class="g">R$ 58</td></tr>
-                <tr><td>Formulário · Diagnóstico</td><td>143</td><td>67%</td><td>17</td><td class="g">R$ 63</td></tr></table>
+                <tr><td>Formulário · Diagnóstico</td><td>143</td><td>67%</td><td>17</td><td class="g">R$ 63</td></tr></table></div>
               </div>
               <div class="box"><h6>Precisa de você</h6>
                 <div class="need"><div><b>Dona Helena</b>Pediu o resultado de um exame<small> · há 4 min</small><br><span class="mini g">Assumir</span></div><div><b>Grupo Sol</b>Quer negociar condição especial<small> · há 22 min</small></div></div>
@@ -638,6 +734,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
             <div>
               <h3 style="font-size:22px;margin-bottom:6px">Ninguém fica esquecido.</h3>
               <p style="color:var(--tx2);font-size:15px;margin-bottom:22px">Quem parou de responder recebe uma nova mensagem, escrita a partir da conversa, no tempo certo.</p>
+              <div class="mhint" style="margin-bottom:12px">Toque em uma etapa para ver a mensagem</div>
               <div class="tl" id="tl"></div>
             </div>
             <div class="fu-prev">
@@ -729,7 +826,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="center">
       <span class="eyebrow reveal">O que muda no seu dia</span>
-      <h2 class="h2 reveal">Menos tarefa repetida e mais gente sentada na sua frente</h2>
+      <h2 class="h2 reveal">Menos tarefa repetida<br class="m"> e mais gente sentada<br class="m"> na sua frente</h2>
     </div>
     <div class="bento">
       <div class="bx glass reveal"><div class="glow" style="background:var(--gold)"></div><div class="ic2"><svg><use href="#i-cal"/></svg></div><h3>Agenda que se enche sozinha</h3><p>Consulta o Google Agenda e oferece horários livres para a pessoa escolher</p><div class="vis"><span>Ter 10h</span><span class="ok">Qui 14h30</span><span>Sex 11h</span></div></div>
@@ -867,7 +964,10 @@ const now = () => {const d=new Date();return d.getHours().toString().padStart(2,
 
 /* reveal */
 const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal,.ck,.flow').forEach(el=>io.observe(el));
+document.querySelectorAll('.reveal,.ck,.flow,.fl').forEach(el=>io.observe(el));
+const flowEl=document.getElementById('flow');
+function flowLine(){const r=flowEl.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height));flowEl.style.setProperty('--fp',p.toFixed(3))}
+addEventListener('scroll',flowLine,{passive:true});flowLine();
 
 /* faixa */
 const mq = ['Meta Lead Ads','WhatsApp','Google Agenda','Formulário do site','Clínicas','Consultórios','Agências de tráfego','Infoprodutos','Serviços B2B','n8n','Webhook'];
@@ -924,6 +1024,7 @@ const heroScript=[
 (async function heroLoop(){
   const box=$('#hero-chat'), st=$('#hero-status');
   const tk={dead:false};
+  if(RM){heroScript.forEach(m=>bubble(box,m));return}
   while(true){
     box.innerHTML='';
     await play(box,heroScript,tk,{on:m=>{st.textContent=m.w==='out'?'online':'digitando...'}});
@@ -1075,6 +1176,16 @@ async function selStep(i){
   await play(box,[{w:'out',t:steps[i][3]}],tk);
 }
 document.querySelectorAll('.st').forEach(x=>x.onclick=()=>selStep(+x.dataset.i));
+
+
+/* celular: centraliza aba e conversa tocadas e acompanha o pipeline */
+const MOB=matchMedia('(max-width:760px)');
+function centerIn(box,el){if(!MOB.matches)return;box.scrollTo({left:el.offsetLeft-(box.clientWidth-el.offsetWidth)/2,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>centerIn(t.parentElement,t)));
+document.querySelectorAll('.ci').forEach(c=>c.addEventListener('click',()=>centerIn(c.parentElement,c)));
+const kbBox=$('#kb');
+kbBox.addEventListener('scroll',()=>{const c=kbBox.querySelector('.col');if(!c)return;$('#kb-n').textContent=Math.min(5,Math.round(kbBox.scrollLeft/(c.offsetWidth+12))+1)+'/5'},{passive:true});
+$('#kb-go').addEventListener('click',()=>{if(!MOB.matches)return;setTimeout(()=>{const mv=kbBox.querySelector('.card.mv');if(mv){const col=mv.closest('.col');kbBox.scrollTo({left:col.offsetLeft-kbBox.offsetLeft,behavior:'smooth'})}},60)});
 
 /* faq */
 document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>{
