@@ -40,9 +40,7 @@ h2.h2 b.t{color:var(--teal2)}
 .lead{color:var(--tx2);font-size:18px;max-width:620px;text-wrap:pretty}
 .hd{text-align:center;max-width:820px;margin:0 auto 60px}
 .hd .lead{margin:18px auto 0}
-.pill{display:inline-flex;align-items:center;gap:8px;font:700 11.5px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);background:var(--tealbg);padding:8px 14px;border-radius:99px;margin-bottom:20px}
-.pill i{width:6px;height:6px;border-radius:50%;background:var(--teal2)}
-.pill.g{color:#8A6420;background:var(--goldbg)}.pill.g i{background:var(--gold)}
+.pill{display:inline-block;font:700 12px/1.3 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
 .btn{display:inline-flex;align-items:center;gap:10px;font:700 15.5px/1 var(--f);padding:16px 26px;border-radius:99px;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
 .btn-d{background:var(--tx);color:#fff;box-shadow:0 10px 24px -10px rgba(23,21,31,.5)}
 .btn-d:hover{transform:translateY(-2px);background:#2A2733}
@@ -85,7 +83,7 @@ h2.h2 b.t{color:var(--teal2)}
  radial-gradient(800px 520px at 88% 18%,rgba(44,138,158,.18),transparent 62%),
  radial-gradient(700px 400px at 50% 100%,rgba(251,243,227,.9),transparent 70%),
  linear-gradient(#FFFDF8,#FAF8F4)}
-.hero .in{text-align:center;max-width:900px;margin:0 auto}
+.hero .wrap>.in{text-align:center;max-width:900px;margin:0 auto}
 .hero h1{font-size:clamp(32px,5.6vw,68px);font-weight:600;letter-spacing:-.035em;margin-bottom:22px}
 .hero .lead{margin:0 auto;font-size:19px}
 .cmd{max-width:680px;margin:36px auto 0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px 14px 14px 22px;display:flex;align-items:center;gap:14px;box-shadow:0 20px 50px -24px rgba(23,21,31,.28),0 0 0 6px rgba(255,255,255,.6);cursor:text;text-align:left}
@@ -113,7 +111,7 @@ h2.h2 b.t{color:var(--teal2)}
 .phone .notch{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#17151F;border-radius:99px;z-index:2}
 .chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:7px;scrollbar-width:none;background:#EFE9DF}
 .chat::-webkit-scrollbar{display:none}
-.msg{max-width:84%;padding:8px 11px 6px;border-radius:12px;font-size:13.5px;line-height:1.42;animation:pop .3s cubic-bezier(.2,.9,.3,1.2) both;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.msg{text-align:left;max-width:84%;padding:8px 11px 6px;border-radius:12px;font-size:13.5px;line-height:1.42;animation:pop .3s cubic-bezier(.2,.9,.3,1.2) both;box-shadow:0 1px 1px rgba(0,0,0,.06)}
 .msg.in{background:#fff;align-self:flex-start;border-top-left-radius:4px}
 .msg.out{background:#D8F5C9;align-self:flex-end;border-top-right-radius:4px}
 .msg .t{display:block;text-align:right;font-size:10.5px;color:#7B8780;margin-top:2px}
@@ -529,7 +527,7 @@ section.sec:has(.orb){overflow:hidden}
 @media (max-width:760px){
   .hcta.m{white-space:nowrap;padding:6px 6px 6px 14px;font-size:13.5px;min-height:44px;gap:8px}
   .hcta.m em{font-size:9.5px;padding:6px 8px;white-space:nowrap}
-  .hero .pill{white-space:nowrap;font-size:10.5px;letter-spacing:.06em}
+  .hero .pill{font-size:10.5px;letter-spacing:.14em}
   .chip{min-height:40px}
   .hero .btn-d{min-height:44px}
   .float.f1{top:-24px;right:12px;max-width:calc(100% - 24px)}
@@ -544,38 +542,361 @@ section.sec:has(.orb){overflow:hidden}
   .fg4 a.logo{display:inline-flex}
 }
 @media (max-width:359px){.hcta.m em{display:none}}
+/* ===== v2.1: ícones, avatares, mockups do produto ===== */
+.av{overflow:hidden;display:inline-block;border-radius:50%;flex-shrink:0;background:#EEE}
+.av svg{width:100%;height:100%;display:block}
+.opp .av,.cv .av{display:block}
+/* quadradinhos de ícone discretos */
+.roles div i,.float i,.ai>button i,.sc .ico,.ft .ico,.prot i,.sg i,.cmd .ic,.chip i{background:#fff!important;border:1px solid var(--line);color:var(--teal)!important;border-radius:10px;display:grid;place-items:center}
+.roles div i{width:30px;height:30px;border-radius:9px}.roles div.on i{border-color:rgba(44,138,158,.3)}
+.float i{width:30px;height:30px;border-radius:9px;color:var(--ok)!important}.float.f2 i{color:var(--gold)!important}
+.ai.on>button i{border-color:var(--gold2);color:var(--gold)!important}
+.sc .ico,.ft .ico,.sg i,.prot i{width:44px;height:44px;border-radius:12px;background:var(--bg2)!important}
+.sc .ico svg,.ft .ico svg,.sg i svg,.prot i svg{width:21px;height:21px}
+.prot i{color:var(--ok)!important}
+.chip i{width:22px;height:22px;border-radius:7px;margin-left:-6px;color:var(--gold)!important}
+.chip i svg{width:13px;height:13px}
+.ai>button:after{content:"";width:8px;height:8px;border-right:1.75px solid var(--tx3);border-bottom:1.75px solid var(--tx3);transform:rotate(45deg);margin-right:4px;font-size:0}
+.ai.on>button:after{transform:rotate(-135deg)}
+.msg .t .ck{width:15px;height:15px;color:#4FA3D8;vertical-align:-3px;margin-left:3px}
+.msg.sys{text-align:center}
+/* áudio */
+.msg.aud{min-width:210px}
+.au{display:flex;align-items:center;gap:8px}
+.au i{width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center}
+.au i svg{width:12px;height:12px}
+.wv{display:flex;align-items:center;gap:2px;flex:1}.wv b{width:2.5px;border-radius:2px;background:#9AA39D}
+.au small{font-size:11px;color:#7B8780}
+.trs{margin-top:6px;padding-top:6px;border-top:1px solid rgba(0,0,0,.07);font-size:12.5px;color:var(--tx2)}
+.trs em{display:block;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3)}
+/* logos */
+.wl{color:var(--tx2);font-size:19px;font-weight:700;gap:10px}
+.wl svg{width:28px;height:28px}
+/* clientes */
+.csr{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cs{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
+.cs .ph{position:relative;aspect-ratio:4/3;background:linear-gradient(160deg,#F1ECE3,#E6DFD2);display:grid;place-items:center}
+.cs .ph .ini{font:800 34px/1 var(--f);color:#B5AC9C;letter-spacing:.02em}
+.cs .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cs .ph img[src=""]{display:none}
+.cs .cb{padding:22px 22px 24px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cs .num{font:800 44px/1 var(--f);color:var(--gold);letter-spacing:-.03em}
+.cs .cap{color:var(--tx2);font-size:14.5px;margin-bottom:16px}
+.cs .who{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.cs .who strong{display:block;font-size:16px}.cs .who small{color:var(--tx3);font-size:13.5px;font-weight:600}
+/* menu lateral do produto */
+.appx{display:grid;grid-template-columns:186px 1fr}
+.nv{background:var(--bg2);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.nvh{display:flex;align-items:center;gap:9px;padding:4px 8px 14px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.nvh .mk{width:28px;height:28px;font-size:13px;border-radius:8px}
+.nvh b{display:block;font-size:13.5px;line-height:1.2}.nvh small{display:block;font-size:11px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv>span{display:flex;align-items:center;gap:9px;padding:6.5px 9px;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--tx2);white-space:nowrap}
+.nv>span svg{width:15px;height:15px;color:var(--tx3)}
+.nv>span.on{background:#fff;color:var(--tx);box-shadow:0 1px 2px rgba(23,21,31,.06);border:1px solid var(--line)}
+.nv>span.on svg{color:var(--gold)}
+/* demo conversas */
+.op{grid-template-columns:270px 1fr 250px;min-width:0}
+.lsh{padding:12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:9px}
+.srch{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--tx3);background:#fff}
+.srch svg{width:15px;height:15px}
+.flt{display:flex;gap:6px;flex-wrap:wrap}
+.flt span{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:99px;border:1px solid var(--line);color:var(--tx2);background:#fff}
+.flt span.on{background:var(--tx);color:#fff;border-color:var(--tx)}
+.flt b{background:var(--gold);color:#fff;border-radius:99px;padding:1px 6px;font-size:10.5px}
+.flt svg{width:12px;height:12px}
+.cv b em{float:right;font-style:normal;font-size:11px;color:var(--tx3);font-weight:600}
+.cv{align-items:start}
+.op .mid .hh .hb{margin-left:auto;font-size:12px;font-weight:700;padding:8px 12px;border-radius:99px;background:var(--tx);color:#fff;white-space:nowrap}
+.op .mid .hh small{color:var(--tx3)}
+.op .side{gap:10px;overflow:auto}
+.spin{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
+.spin i{height:6px;border-radius:99px;background:var(--line);transition:background .4s}
+.spin i.on,.spin.s1 i:nth-child(-n+1),.spin.s2 i:nth-child(-n+2),.spin.s3 i:nth-child(-n+3),.spin.s4 i{background:var(--teal2)}
+.spl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}
+.spl em{font-style:normal;font-size:9.5px;color:var(--tx3);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dc{list-style:none;display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.dc li{font-size:12.5px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.dc li em{display:block;font-style:normal;font-size:10.5px;color:var(--tx3);font-weight:600}
+.kv.nx b{font-size:13.5px}
+/* personalização */
+.pz{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:start;margin-bottom:46px}
+.pz .nsteps{margin-top:6px}
+.agt{background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:var(--sh2);display:flex;flex-direction:column;gap:16px}
+.agh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.agh small,.ah small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3);font-weight:700}
+.agh b,.ah b{font-size:19px;letter-spacing:-.01em}
+.agh .ver{margin-left:auto;font-size:12px;font-weight:700;padding:7px 11px;border-radius:99px;border:1px solid var(--line2);background:#fff;color:var(--tx2)}
+.agh .mini-btn{padding:9px 14px}
+.agg{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.agc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:13px;min-width:0}
+.pr{display:flex;align-items:center;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.pr .av{width:46px;height:46px}
+.pr b{display:block;font-size:16px}.pr small{font-size:12.5px;color:var(--tx3);font-weight:600}
+.atv{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#11724F}
+.sw{width:32px;height:18px;border-radius:99px;background:var(--line2);position:relative;display:inline-block;flex-shrink:0}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:var(--ok)}.sw.on:after{left:16px}
+.fl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fl label{font-size:11.5px;font-weight:700;color:var(--tx3)}
+.fl .in{border:1px solid var(--line2);border-radius:10px;padding:9px 11px;font-size:13.5px;font-weight:600;background:#fff}
+.fl .in.tx{font-weight:500;color:var(--tx2);line-height:1.45}
+.chs{display:flex;flex-wrap:wrap;gap:6px}
+.chs span{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:6px 10px;border-radius:99px;border:1px solid var(--line2);color:var(--tx2);background:#fff}
+.chs span.on{background:var(--tealbg);border-color:rgba(44,138,158,.35);color:var(--teal)}
+.chs svg{width:12px;height:12px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sgm{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.sgm span{flex:1;text-align:center;font-size:11.5px;font-weight:700;padding:6px 4px;border-radius:7px;color:var(--tx3);white-space:nowrap}
+.sgm span.on{background:#fff;color:var(--tx);box-shadow:0 1px 2px rgba(23,21,31,.1)}
+.fh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fh b{font-size:15px}.fh span{font-size:12px;font-weight:700;color:var(--gold)}.fh span.ok{color:var(--ok)}
+.pg{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.pg i{display:block;height:100%;width:85%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:99px}
+.fr{padding:9px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.fr:last-child{border-bottom:0;padding-bottom:0}
+.fr small{font-size:11px;font-weight:700;color:var(--tx3);letter-spacing:.02em}
+.fr b{font-size:13.5px;font-weight:600}
+.fr em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--gold)}
+.rg{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ri{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:5px}
+.ri small{font-size:11.5px;font-weight:700;color:var(--tx3)}
+.ri b{font-size:13.5px}
+.ri.t{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+.rng{height:5px;border-radius:99px;background:var(--line);position:relative;margin-top:6px}
+.rng i{position:absolute;top:0;bottom:0;background:var(--teal2);border-radius:99px}
+/* dupla */
+.ft .mk2{gap:10px;padding:14px;background:#fff;border-radius:16px}
+.mh{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.mh b{font-size:14px;display:block;line-height:1.2}.mh small{font-size:12px;color:var(--tx3);font-weight:600}
+.mh>small{margin-left:auto}.mh .tag{margin-left:auto}
+.mh .av{width:34px;height:34px}
+.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st3 div{background:var(--bg2);border-radius:10px;padding:10px}
+.st3 b{display:block;font-size:22px;font-weight:800;line-height:1}.st3 b.w{color:#A3324F}
+.st3 small{font-size:11.5px;color:var(--tx3);font-weight:600}
+.ln{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+.ln small{color:var(--tx3);font-weight:600;font-size:12px}.ln b{font-size:13px;text-align:right}
+.qt{background:var(--bg2);border-radius:4px 12px 12px 12px;padding:10px 12px;font-size:13.5px;color:var(--tx2)}
+.ft .mk2 .mini-btn{align-self:flex-start;padding:8px 14px}
+/* pergunte (assistente genérico) */
+.ana .hh{background:#fff}
+.ana .hh b{display:block;font-size:15px;line-height:1.2}
+.ana .hh small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--tx3);font-weight:600}
+.ana .hh small i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.aic{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;color:var(--tx2);flex-shrink:0;background:#fff}
+.aic svg{width:17px;height:17px}
+.ana .a>div:last-child{background:none;padding:4px 0 0;border-radius:0;color:var(--tx)}
+.tl2{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--tx3);border:1px solid var(--line);border-radius:99px;padding:4px 9px;margin-bottom:8px}
+.tl2 svg{width:12px;height:12px}
+.ana .a li{display:flex;align-items:center;gap:10px}
+.ana .a li .av{width:30px;height:30px}
+.ana .a li b{display:block;font-size:13.5px;line-height:1.2}.ana .a li small{color:var(--tx3);font-size:12px}
+.ana .q{background:var(--bg2);color:var(--tx);border:1px solid var(--line)}
+.cin{margin:0 18px 18px;border:1px solid var(--line2);border-radius:14px;padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--tx3)}
+.cin span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cin i{width:30px;height:30px;border-radius:9px;background:var(--tx);color:#fff;display:grid;place-items:center}.cin i svg{width:15px;height:15px}
+/* celular */
+.mob{flex:1;background:var(--bg2);padding:40px 12px 12px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.mt{display:flex;align-items:center;gap:9px}
+.mt .mk{width:30px;height:30px;font-size:14px;border-radius:9px}
+.mt b{display:block;font-size:14px;line-height:1.2}.mt small{font-size:11px;color:var(--tx3)}
+.mt>svg{width:18px;height:18px;margin-left:auto;color:var(--tx2)}
+.mtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs span{flex-shrink:0;font-size:12px;font-weight:700;padding:7px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--tx2);transition:.3s}
+.mtabs span.on{background:var(--tx);color:#fff;border-color:var(--tx)}
+.mk4{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.mk4 div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.mk4 small{display:block;font-size:10.5px;color:var(--tx3);font-weight:600;line-height:1.25}
+.mk4 b{font-size:19px;font-weight:800}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.mcard.row{flex-direction:row;align-items:center;justify-content:space-between}
+.mcard b{font-size:13px;display:block;line-height:1.2}.mcard small{font-size:11px;color:var(--tx3)}
+.mch{display:flex;justify-content:space-between;align-items:center}
+.mlead{display:flex;align-items:center;gap:8px}.mlead .av{width:28px;height:28px}
+.mcard .mini-btn{align-self:stretch;text-align:center}
+/* abas: janela do produto */
+.tp{grid-template-columns:1fr;gap:26px;padding:30px}
+.tpx{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.tpx p{max-width:640px}
+.tpx .btn{flex-shrink:0}
+.appw{display:grid;grid-template-columns:186px 1fr;border:1px solid var(--line);border-radius:20px;overflow:hidden;min-height:440px}
+.apm{background:#fff;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ah{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ah .sgm{width:auto}
+.ah .sgm span{padding:6px 10px}
+.k6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.k6 div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg2)}
+.k6 small{display:block;font-size:11px;color:var(--tx3);font-weight:700;line-height:1.25;min-height:28px}
+.k6 b{font-size:21px;font-weight:800;line-height:1.1}
+.k6 em{display:block;font-style:normal;font-size:10.5px;color:var(--ok);font-weight:700}
+.pg3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bx2{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:7px;min-width:0;background:#fff}
+.bx2 h6{font-size:12px;font-weight:800;color:var(--tx);letter-spacing:0}
+.bx2.w2{grid-column:span 2}
+.gb{display:flex;align-items:flex-end;gap:10px;height:96px}
+.gb span{flex:1;display:flex;align-items:flex-end;gap:2px;height:100%}
+.gb i{flex:1;border-radius:3px 3px 1px 1px;height:6%;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.c0{background:#D9D2C4}.c1{background:var(--teal2)}.c2{background:var(--gold)}
+.lg{display:flex;gap:12px}.lg span{font-size:11px;font-weight:700;color:var(--tx3);display:inline-flex;align-items:center;gap:5px;background:none}
+.lg span:before{content:"";width:8px;height:8px;border-radius:2px;background:inherit}
+.lg .c0:before{background:#D9D2C4}.lg .c1:before{background:var(--teal2)}.lg .c2:before{background:var(--gold)}
+.fn{display:grid;grid-template-columns:86px 1fr 34px;align-items:center;gap:8px;font-size:11.5px;font-weight:600;color:var(--tx2)}
+.fn i{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--teal2),var(--teal))}
+.fn b{text-align:right;color:var(--tx)}
+.rr{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--tx2);font-weight:600;min-width:0}
+.rr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rr b{color:var(--tx);white-space:nowrap}
+.hm{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.hm i{aspect-ratio:1.6;border-radius:3px;background:var(--teal2)}
+.pl{display:flex;align-items:center;gap:8px}.pl .av{width:26px;height:26px}
+.pl b{font-size:12.5px;display:block;line-height:1.2}.pl small{font-size:11px;color:var(--tx3)}
+/* conversas compactas */
+.cv3{display:grid;grid-template-columns:210px 1fr 200px;border:1px solid var(--line);border-radius:14px;overflow:hidden;flex:1;min-height:380px}
+.l3{border-right:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.l3 .flt span{font-size:10.5px;padding:4px 7px}
+.c3{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:8px;border-radius:10px}
+.c3.on{background:var(--goldbg)}
+.c3 .av{width:30px;height:30px}
+.c3 b{font-size:12.5px;display:block}.c3 p{font-size:11.5px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c3 .tag{display:inline-block;margin-top:4px;font-size:10px;padding:4px 7px}
+.m3{display:flex;flex-direction:column;background:#EFE9DF;min-width:0}
+.h3x{background:#fff;display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.h3x .av{width:30px;height:30px}.h3x b{font-size:13px;display:block;line-height:1.2}.h3x small{font-size:11px;color:var(--tx3)}
+.h3x .mini-btn{margin-left:auto}
+.b3{padding:12px;display:flex;flex-direction:column;gap:6px}
+.b3 .msg{font-size:12.5px;animation:none}
+.s3{border-left:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.s3 h6{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}
+.s3 .lb{font-size:10.5px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+.s3 p{font-size:12.5px;font-weight:600}
+.sc2{color:var(--teal);font-size:16px}
+.mini-btn.o{background:#fff;color:var(--tx);border:1px solid var(--line2);text-align:center;margin-top:auto}
+/* pipeline */
+.ps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ps div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg2)}
+.ps small{display:block;font-size:11px;color:var(--tx3);font-weight:700}.ps b{font-size:19px;font-weight:800}
+.kbw{overflow-x:auto;scrollbar-width:none}.kbw::-webkit-scrollbar{display:none}
+.kb{min-width:640px}
+.kb .c{background:var(--bg2);border-radius:12px;padding:8px;min-height:250px}
+.kb h6{min-height:0;margin:2px 2px 4px}
+.kb .k{display:flex;flex-direction:column;gap:5px;padding:9px}
+.kh{display:flex;align-items:center;gap:6px;font-size:12px}.kh .av{width:20px;height:20px}
+.kb .k>b{font-size:13px}
+.kb .k .spin{margin-top:0}.kb .k .spin i{height:4px}
+.kb .k small{align-self:flex-start;font-size:10px;font-weight:700;padding:3px 7px;border-radius:99px}
+.kb .k small.ag{background:var(--tealbg);color:var(--teal)}.kb .k small.cl{background:var(--goldbg);color:#8A6420}
+/* follow-ups */
+.cd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cd:last-child{border-bottom:0}
+.cd b{font-size:13px;display:block}.cd small{font-size:11.5px;color:var(--tx3);font-weight:600}
+.hr2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hr2 div{border:1px solid var(--line2);border-radius:10px;padding:8px 10px}
+.hr2 small{display:block;font-size:10.5px;color:var(--tx3);font-weight:700}.hr2 b{font-size:15px}
+/* integrações */
+.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ig div{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+.lg2{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;color:var(--teal);background:#fff}
+.lg2 svg{width:19px;height:19px}
+.ig b{font-size:12.5px;line-height:1.25}
+.ig .tag{font-size:10px;padding:4px 8px}
+.agm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.agm .pr .av{width:38px;height:38px}
+@media (max-width:1080px){
+  .appx,.appw{grid-template-columns:1fr}
+  .nv{display:none}
+  .csr{grid-template-columns:repeat(2,1fr)}
+  .pz{grid-template-columns:1fr;gap:20px}
+  .rg{grid-template-columns:repeat(3,1fr)}
+  .k6{grid-template-columns:repeat(3,1fr)}
+  .cv3{grid-template-columns:200px 1fr}.s3{display:none}
+  .op{grid-template-columns:260px 1fr}
+}
+@media (max-width:760px){
+  .csr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:4px 20px 16px;scrollbar-width:none}
+  .csr::-webkit-scrollbar{display:none}
+  .cs{flex:0 0 78%;scroll-snap-align:start}
+  .agt{padding:12px;border-radius:22px}
+  .agg,.f2,.agm{grid-template-columns:1fr}
+  .rg{grid-template-columns:1fr 1fr}
+  .agh .ver{margin-left:0}
+  .tp{padding:16px}
+  .tpx{flex-direction:column;align-items:flex-start;gap:16px}
+  .apm{padding:12px}
+  .appw{min-height:0}
+  .k6,.ps{grid-template-columns:1fr 1fr}
+  .pg3{grid-template-columns:1fr}.bx2.w2{grid-column:auto}
+  .ig{grid-template-columns:1fr 1fr}
+  .cv3{grid-template-columns:1fr}.l3{display:none}
+  .op .mid .hh .hb{display:none}
+  .wl{font-size:16px}.wl svg{width:24px;height:24px}
+  .cs .num{font-size:38px}
+  .op{grid-template-columns:1fr}
+  .lsh{display:none}
+  .h3x b,.h3x small{white-space:nowrap}.h3x .mini-btn{font-size:11px;padding:6px 10px}
+}
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
-  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-  <symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
-  <symbol id="i-cols" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></symbol>
-  <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-  <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11V6a2 2 0 0 0-4 0v5M13 10V4a2 2 0 0 0-4 0v7M9 10.5V7a2 2 0 0 0-4 0v7a8 8 0 0 0 16 0v-3a2 2 0 0 0-4 0"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
-  <symbol id="i-med" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
-  <symbol id="i-mega" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 5V5L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-cols" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11V6a2 2 0 0 0-4 0v5M13 10V4a2 2 0 0 0-4 0v7M9 10.5V7a2 2 0 0 0-4 0v7a8 8 0 0 0 16 0v-3a2 2 0 0 0-4 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
+  <symbol id="i-med" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 5V5L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
-  <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
-  <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4l2 7 9 1-9 1z"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-calchk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-ucheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a5 5 0 0 0 10 0V3"/><path d="M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></symbol>
+  <symbol id="i-grad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-webhook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 8V4M9 4h6M9 13v2M15 13v2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.5V19l4 2v-8.5z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 7H6"/></symbol>
+  <symbol id="i-dchk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5M22 10l-7.5 7.5L13 16"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M7 10v4a2 2 0 0 0 2 2h5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+  <symbol id="i-crm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h10M7 17h6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></symbol>
 </svg>
 
 <header class="hdr" id="hdr">
@@ -601,7 +922,7 @@ section.sec:has(.orb){overflow:hidden}
 <section class="hero">
   <div class="wrap">
     <div class="in">
-      <span class="pill g rv"><i></i>SDR de IA no WhatsApp · Teste grátis de 7 dias</span>
+      <span class="pill rv">SDR de IA no WhatsApp · Teste grátis de 7 dias</span>
       <h1 class="rv">Você pagou pelo lead, <b>o Xavier responde em cerca de 1 minuto</b></h1>
       <p class="lead rv">Ele atende no WhatsApp, entende o que a pessoa precisa e marca a reunião na sua Google Agenda. De dia, de noite e no fim de semana.</p>
       <div class="cmd rv js-open" data-type='["Responda os leads do anúncio de ontem à noite","Qualifique quem pediu orçamento e marque só quem tem perfil","Retome quem parou de responder na quinta","Me avise quando um lead pedir desconto"]'>
@@ -610,7 +931,7 @@ section.sec:has(.orb){overflow:hidden}
         <a href="#" class="btn btn-d js-cta">Testar grátis <svg><use href="#i-arrow"/></svg></a>
       </div>
     </div>
-    <div class="chips rv" data-chips='["Responde em cerca de 1 minuto","Atende 24 horas","Entende áudio e foto","Dá nota a cada lead","Marca na Google Agenda","Faz o follow-up","Move o card no CRM","Chama você quando precisa","Mostra a origem de cada lead","Protege o seu número"]'><div class="tr"></div></div>
+    <div class="chips rv" data-chips='[["Responde em cerca de 1 minuto","i-zap"],["Atende 24 horas","i-clock"],["Entende áudio e foto","i-mic"],["Dá nota a cada lead","i-star"],["Marca na Google Agenda","i-calchk"],["Faz o follow-up","i-redo"],["Move o card no CRM","i-cols"],["Chama você quando precisa","i-bell"],["Mostra a origem de cada lead","i-pin"],["Protege o seu número","i-shield"]]'><div class="tr"></div></div>
 
     <div class="stage rv">
       <div class="colL">
@@ -628,7 +949,7 @@ section.sec:has(.orb){overflow:hidden}
       <div class="phone">
         <div class="notch"></div>
         <div class="scr">
-          <div class="top"><span class="av">L</span><div><b>Clínica Aurora</b><small id="hst">online</small></div></div>
+          <div class="top"><span class="av" data-av="lia"></span><div><b>Clínica Aurora</b><small id="hst">online</small></div></div>
           <div class="chat" id="hchat"></div>
           <div class="inp"><div>Mensagem</div><span><svg width="16" height="16"><use href="#i-send"/></svg></span></div>
         </div>
@@ -637,14 +958,14 @@ section.sec:has(.orb){overflow:hidden}
         <div class="fc">
           <h4>Oportunidades criadas hoje</h4>
           <div class="opps">
-            <div class="opp"><span class="av" style="background:#2C8A9E">R</span><div><b>Renata Alves</b><small>R$ 2.400</small></div><span class="tag ok">Reunião agendada</span></div>
-            <div class="opp"><span class="av" style="background:#B8862F">B</span><div><b>Bruno Teixeira</b><small>R$ 12.000</small></div><span class="tag tl">Em qualificação</span></div>
-            <div class="opp"><span class="av" style="background:#164B59">L</span><div><b>Lúcia Fontes</b><small>R$ 3.800</small></div><span class="tag gd">Proposta enviada</span></div>
+            <div class="opp"><span class="av" data-av="renata"></span><div><b>Renata Alves</b><small>R$ 2.400</small></div><span class="tag ok">Reunião agendada</span></div>
+            <div class="opp"><span class="av" data-av="bruno"></span><div><b>Bruno Teixeira</b><small>R$ 12.000</small></div><span class="tag tl">Em qualificação</span></div>
+            <div class="opp"><span class="av" data-av="lucia"></span><div><b>Lúcia Fontes</b><small>R$ 3.800</small></div><span class="tag gd">Proposta enviada</span></div>
           </div>
         </div>
       </div>
-      <div class="float f1"><i><svg><use href="#i-chk"/></svg></i>Reunião agendada · Ter, 10h</div>
-      <div class="float f2"><i><svg><use href="#i-star"/></svg></i>Lead qualificado em 52 segundos</div>
+      <div class="float f1"><i><svg><use href="#i-calchk"/></svg></i>Reunião agendada · Ter, 10h</div>
+      <div class="float f2"><i><svg><use href="#i-zap"/></svg></i>Lead qualificado em 52 segundos</div>
     </div>
     <p class="demo-note">Nomes e valores fictícios, para demonstração</p>
   </div>
@@ -656,34 +977,55 @@ section.sec:has(.orb){overflow:hidden}
   <div class="chips" id="works"><div class="tr"></div></div>
 </section>
 
+<!-- 3b. CLIENTES -->
+<section class="sec cases">
+  <div class="wrap">
+    <div class="hd rv">
+      <span class="pill">Quem já usa</span>
+      <h2 class="h2">Empresas que já atendem <b>com o Xavier</b></h2>
+      <p class="lead">Clínicas, escolas e agências que colocaram o Xavier na linha de frente do WhatsApp</p>
+    </div>
+    <div class="csr rv">
+      <article class="cs"><div class="ph"><span class="ini">VZ</span><img src="" data-foto="vanessa-zanotto" alt="Dra. Vanessa Zanotto"></div><div class="cb"><b class="num">62%</b><span class="cap">dos leads responderam ao Xavier em 30 dias, com 44 qualificados</span><div class="who"><strong>Dra. Vanessa Zanotto</strong><small>Clínica médica</small></div></div></article>
+      <article class="cs"><div class="ph"><span class="ini">NA</span><img src="" data-foto="natal" alt="Natal Pinto"></div><div class="cb"><b class="num">938</b><span class="cap">leads recebidos e abordados em 30 dias, sem ninguém do time digitando</span><div class="who"><strong>Natal Pinto</strong><small>Educação</small></div></div></article>
+      <article class="cs"><div class="ph"><span class="ini">TR</span><img src="" data-foto="trincheira" alt="Trincheira"></div><div class="cb"><b class="num">81%</b><span class="cap">dos leads entraram em conversa nos últimos 90 dias</span><div class="who"><strong>Trincheira</strong><small>Agência de tráfego</small></div></div></article>
+      <article class="cs"><div class="ph"><span class="ini">TL</span><img src="" data-foto="tiago-leal" alt="Dr. Tiago Leal"></div><div class="cb"><b class="num">185</b><span class="cap">leads atendidos pelo agente em 90 dias, com metade dos que conversaram qualificados</span><div class="who"><strong>Dr. Tiago Leal</strong><small>Clínica médica</small></div></div></article>
+    </div>
+  </div>
+</section>
+
 <!-- 4. OPERAÇÃO -->
 <section class="sec" id="como-funciona">
   <div class="wrap">
     <div class="hd rv">
-      <span class="pill"><i></i>Na prática</span>
+      <span class="pill">Na prática</span>
       <h2 class="h2">Veja o Xavier <b>cuidar de uma conversa inteira</b></h2>
       <p class="lead">Aperte o play e acompanhe um lead sair do primeiro oi e terminar com visita marcada, sem ninguém do time digitar nada.</p>
     </div>
     <div class="win rv">
       <div class="bar"><i></i><i></i><i></i><span>Xavier · Conversas</span></div>
+      <div class="appx">
+      <aside class="nv" data-nav="Conversas" data-co="Imobiliária Exemplo"></aside>
       <div class="op">
         <div class="ls">
-          <h5>Conversas</h5>
-          <div class="cv"><span class="av" style="background:#2C8A9E">R</span><div><b>Renata Alves</b><p>"Terça às 10h, combinado"</p><span class="tag ok">Agendado</span></div></div>
-          <div class="cv on"><span class="av" style="background:#B8862F">B</span><div><b>Bruno Teixeira</b><p>"Ainda está disponível?"</p><span class="tag tl" id="op-tag">Em qualificação</span></div></div>
-          <div class="cv"><span class="av" style="background:#8C7A63">C</span><div><b>Carla Menezes</b><p>"Vou ver com meu sócio"</p><span class="tag gd">Follow-up amanhã</span></div></div>
-          <div class="cv"><span class="av" style="background:#C2566E">D</span><div><b>Diego Prado</b><p>"Quero falar com alguém"</p><span class="tag" style="background:#FBE7EC;color:#A3324F">Precisa de você</span></div></div>
+          <div class="lsh"><div class="srch"><svg><use href="#i-search"/></svg>Buscar conversa</div><div class="flt"><span class="on">Todas</span><span>Não lidas <b>3</b></span><span>Etapa <svg><use href="#i-chev"/></svg></span></div></div>
+          <div class="cv"><span class="av" data-av="renata"></span><div><b>Renata Alves<em>10:42</em></b><p>Terça às 10h, combinado</p><span class="tag ok">Agendado</span></div></div>
+          <div class="cv on"><span class="av" data-av="bruno"></span><div><b>Bruno Teixeira<em>agora</em></b><p>Ainda está disponível?</p><span class="tag tl" id="op-tag">Em qualificação</span></div></div>
+          <div class="cv"><span class="av" data-av="carla"></span><div><b>Carla Menezes<em>09:15</em></b><p>Vou ver com meu sócio</p><span class="tag gd">Follow-up amanhã</span></div></div>
+          <div class="cv"><span class="av" data-av="diego"></span><div><b>Diego Prado<em>ontem</em></b><p>Quero falar com alguém</p><span class="tag" style="background:#FBE7EC;color:#A3324F">Precisa de você</span></div></div>
         </div>
         <div class="mid">
-          <div class="hh"><span class="av" style="width:34px;height:34px;border-radius:50%;background:#B8862F;color:#fff;display:grid;place-items:center;font-weight:800">B</span><div><b>Bruno Teixeira</b><small id="op-st">Xavier está conduzindo</small></div></div>
+          <div class="hh"><span class="av" data-av="bruno" style="width:36px;height:36px"></span><div><b>Bruno Teixeira</b><small id="op-st">Agente conduzindo</small></div><span class="hb" id="op-btn">Assumir conversa</span></div>
           <div class="chat" id="opchat"></div>
         </div>
         <div class="side">
           <h5>Ficha do lead</h5>
           <div class="kv"><span>Nota do lead</span><div class="score" id="op-score" style="font-size:17px;color:var(--tx3)">aguardando</div></div>
-          <div class="kv"><span>Etapa</span><b id="op-stage">Em qualificação</b></div>
-          <div class="kv"><span>Origem</span><b>Anúncio "Acácias 2 quartos"</b></div>
+          <div class="kv"><span>Etapa SPIN</span><div class="spin" id="op-spin"><i></i><i></i><i></i><i></i></div><div class="spl"><em>Situação</em><em>Problema</em><em>Implicação</em><em>Necessidade</em></div></div>
+          <div class="kv"><span>Dados coletados</span><ul class="dc" id="op-dc"><li><em>Origem</em>Anúncio Acácias 2 quartos</li></ul></div>
+          <div class="kv nx"><span>Próximo objetivo</span><b id="op-nx">Entender para que é o imóvel</b></div>
         </div>
+      </div>
       </div>
       <div class="play" id="play"><button type="button"><i><svg width="22" height="22"><use href="#i-play"/></svg></i>Ver em ação</button></div>
     </div>
@@ -703,11 +1045,11 @@ section.sec:has(.orb){overflow:hidden}
         <a href="#" class="btn btn-d js-cta">Testar grátis <svg><use href="#i-arrow"/></svg></a>
       </div>
       <div class="chipw">
-        <button class="chip js-cta"><i></i>Atender leads de anúncio</button>
-        <button class="chip js-cta"><i></i>Marcar avaliações</button>
-        <button class="chip js-cta"><i></i>Retomar orçamentos parados</button>
-        <button class="chip js-cta"><i></i>Filtrar curiosos</button>
-        <button class="chip js-cta"><i></i>Atender fora do horário</button>
+        <button class="chip js-cta"><i><svg><use href="#i-mega"/></svg></i>Atender leads de anúncio</button>
+        <button class="chip js-cta"><i><svg><use href="#i-calchk"/></svg></i>Marcar avaliações</button>
+        <button class="chip js-cta"><i><svg><use href="#i-redo"/></svg></i>Retomar orçamentos parados</button>
+        <button class="chip js-cta"><i><svg><use href="#i-filter"/></svg></i>Filtrar curiosos</button>
+        <button class="chip js-cta"><i><svg><use href="#i-clock"/></svg></i>Atender fora do horário</button>
       </div>
     </div>
   </div>
@@ -717,7 +1059,7 @@ section.sec:has(.orb){overflow:hidden}
 <section class="sec" id="recursos">
   <div class="wrap split">
     <div class="rv">
-      <span class="pill"><i></i>Escolha a função</span>
+      <span class="pill">Escolha a função</span>
       <h2 class="h2">Seu time cresce <b>sem abrir nenhuma vaga</b></h2>
       <p class="lead" style="margin-top:18px">Escolha o que o Xavier assume primeiro. Ele começa em uma função e soma outras quando você quiser.</p>
       <div class="acc" id="racc">
@@ -746,7 +1088,7 @@ section.sec:has(.orb){overflow:hidden}
 <section class="sec alt">
   <div class="wrap">
     <div class="hd rv">
-      <span class="pill g"><i></i>Em 3 passos</span>
+      <span class="pill">Em 3 passos</span>
       <h2 class="h2">Veja o Xavier atender <b>antes de decidir</b></h2>
     </div>
     <div class="steps3">
@@ -774,22 +1116,24 @@ section.sec:has(.orb){overflow:hidden}
 
 <!-- 8. PERSONALIZAÇÃO -->
 <section class="sec">
-  <div class="wrap split">
-    <div class="card cfg rv">
-      <div class="top"><span class="mk" style="width:30px;height:30px;font-size:14px;border-radius:9px">X</span>Configuração do agente<small>● salvo</small></div>
-      <div class="chat" id="cchat"></div>
+  <div class="wrap">
+    <div class="pz">
+      <div class="rv">
+        <span class="pill">Personalização</span>
+        <h2 class="h2">Seu agente, <b>com o seu jeito e o seu contexto</b></h2>
+        <p class="lead" style="margin-top:18px">A base de vendas é a mesma para todos, o método SPIN que leva a conversa da situação do cliente até a necessidade, e todo o resto é do seu negócio: o nome, o jeito de falar e o que ele precisa saber para vender. Antes de ligar, você conversa com ele na prévia e ajusta o que quiser</p>
+      </div>
+      <div class="rv">
+        <ol class="nsteps">
+          <li><em>1</em><div><b>Defina a persona</b><span>Nome, apresentação, personalidade, tratamento e o que ele nunca deve dizer</span></div></li>
+          <li><em>2</em><div><b>Preencha a ficha do negócio</b><span>Oferta, cliente ideal, perguntas de qualificação, objeções e quando chamar o time</span></div></li>
+          <li><em>3</em><div><b>Veja a prévia e ligue o agente</b><span>Converse como se fosse um cliente e ligue quando estiver do seu agrado</span></div></li>
+        </ol>
+        <a href="#" class="btn btn-d js-cta">Testar grátis por 7 dias <svg><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
-    <div class="rv">
-      <span class="pill"><i></i>Personalização</span>
-      <h2 class="h2">Seu agente, <b>com o seu tom e as suas regras</b></h2>
-      <p class="lead" style="margin-top:18px">Você define o nome, o tom, o que ele pode prometer e quando chama alguém do time. E conversa com ele antes de ligar.</p>
-      <ol class="nsteps">
-        <li><em>1</em><div><b>Escreva a ficha</b><span>Serviços, valores, regras e as perguntas que mais chegam</span></div></li>
-        <li><em>2</em><div><b>Escolha o tom</b><span>Mais formal ou mais próximo, mensagens curtas ou detalhadas</span></div></li>
-        <li><em>3</em><div><b>Teste na prévia</b><span>Converse com o agente e ligue quando estiver do seu agrado</span></div></li>
-      </ol>
-      <a href="#" class="btn btn-d js-cta">Testar grátis por 7 dias <svg><use href="#i-arrow"/></svg></a>
-    </div>
+    <div class="agt rv" id="agt"></div>
+    <p class="demo-note">Tela do Xavier com dados fictícios, para demonstração</p>
   </div>
 </section>
 
@@ -797,7 +1141,7 @@ section.sec:has(.orb){overflow:hidden}
 <section class="sec alt">
   <div class="wrap">
     <div class="hd rv">
-      <span class="pill g"><i></i>O que ele resolve</span>
+      <span class="pill">O que ele resolve</span>
       <h2 class="h2">Do clique à venda, <b>nenhuma etapa fica sem dono</b></h2>
     </div>
     <div class="res rv">
@@ -811,7 +1155,7 @@ section.sec:has(.orb){overflow:hidden}
 <section class="sec" id="para-quem">
   <div class="wrap">
     <div class="hd rv">
-      <span class="pill"><i></i>Cenários de uso</span>
+      <span class="pill">Cenários de uso</span>
       <h2 class="h2">Como o Xavier <b>trabalharia no seu negócio</b></h2>
     </div>
     <p class="warn rv">Exemplos ilustrativos, não são casos de clientes</p>
@@ -824,7 +1168,7 @@ section.sec:has(.orb){overflow:hidden}
 <section class="sec alt">
   <div class="wrap">
     <div class="hd rv">
-      <span class="pill"><i></i>Tudo sob controle</span>
+      <span class="pill">Tudo sob controle</span>
       <h2 class="h2">A operação inteira <b>em uma tela só</b></h2>
     </div>
     <div class="tabs rv" id="tabs"></div>
@@ -837,16 +1181,16 @@ section.sec:has(.orb){overflow:hidden}
 <section class="sec">
   <div class="wrap">
     <div class="hd rv">
-      <span class="pill g"><i></i>Trabalho em dupla</span>
-      <h2 class="h2">O Xavier abre o caminho, <b>o seu time fecha</b></h2>
+      <span class="pill">Trabalho em dupla</span>
+      <h2 class="h2">O Xavier abre o caminho, <b>o seu time fecha a venda</b></h2>
     </div>
     <div class="g3">
-      <div class="card ft rv"><span class="ico"><svg><use href="#i-doc"/></svg></span><h3>Relatório da operação</h3><p>Um resumo do dia com o que entrou, o que avançou e quem precisa de retorno.</p>
-        <div class="mk2"><div class="r">Hoje<span class="tag tl">resumo</span></div><div class="r">23 leads<span>9 reuniões</span></div><div class="r">2 precisam de você<span class="tag gd">ver</span></div></div></div>
-      <div class="card ft rv"><span class="ico"><svg><use href="#i-user"/></svg></span><h3>Ficha de cada lead</h3><p>Nota, etapa, o que a pessoa disse e o que falta saber, prontos antes da reunião.</p>
-        <div class="mk2"><div class="r">Bruno Teixeira<span class="tag ok">Nota 8,5</span></div><div class="r">Quer 2 quartos</div><div class="r">Tem carta de crédito</div></div></div>
-      <div class="card ft rv"><span class="ico"><svg><use href="#i-hand"/></svg></span><h3>Passagem para humano</h3><p>Desconto, reclamação ou pergunta fora da ficha, o Xavier avisa você com o contexto pronto.</p>
-        <div class="mk2"><div class="r" style="flex-direction:column;align-items:flex-start">Diego Prado pediu para falar com alguém<span class="mini-btn" style="margin-top:8px">Assumir conversa</span></div></div></div>
+      <div class="card ft rv"><span class="ico"><svg><use href="#i-file"/></svg></span><h3>Relatório da operação</h3><p>Um resumo do dia com o que entrou, o que avançou e quem precisa de retorno</p>
+        <div class="mk2"><div class="mh"><b>Resumo de hoje</b><small>18h00</small></div><div class="st3"><div><b>23</b><small>Leads</small></div><div><b>9</b><small>Reuniões</small></div><div><b class="w">2</b><small>Com você</small></div></div><div class="ln"><small>Anúncio que mais trouxe</small><b>Vídeo avaliação gratuita</b></div></div></div>
+      <div class="card ft rv"><span class="ico"><svg><use href="#i-ucheck"/></svg></span><h3>Ficha de cada lead</h3><p>Nota, etapa, o que a pessoa disse e o que falta saber, prontos antes da reunião</p>
+        <div class="mk2"><div class="mh"><span class="av" data-av="bruno"></span><div><b>Bruno Teixeira</b><small>Imóvel 2 quartos</small></div><span class="tag ok">Nota 8,5</span></div><div class="ln"><small>Objetivo</small><b>Morar com a família</b></div><div class="ln"><small>Pagamento</small><b>Carta de crédito</b></div><div class="spin s3"><i></i><i></i><i></i><i></i></div></div></div>
+      <div class="card ft rv"><span class="ico"><svg><use href="#i-hand"/></svg></span><h3>Passagem para humano</h3><p>Desconto, reclamação ou pergunta fora da ficha, o Xavier avisa você com o contexto pronto</p>
+        <div class="mk2"><div class="mh"><span class="av" data-av="diego"></span><div><b>Diego Prado</b><small>há 2 min</small></div><span class="tag" style="background:#FBE7EC;color:#A3324F">Desconto</span></div><div class="qt">Consigo um valor melhor se eu fechar hoje?</div><div class="ln"><small>Contexto</small><b>Nota 7,8, proposta enviada ontem</b></div><span class="mini-btn">Assumir conversa</span></div></div>
     </div>
     <p class="demo-note">Nomes e dados fictícios, para demonstração</p>
   </div>
@@ -856,13 +1200,14 @@ section.sec:has(.orb){overflow:hidden}
 <section class="sec alt">
   <div class="wrap split">
     <div class="card ana rv">
-      <div class="hh"><span class="mk" style="width:30px;height:30px;font-size:14px;border-radius:9px">X</span>Pergunte ao Xavier</div>
+      <div class="hh"><span class="aic"><svg><use href="#i-spark"/></svg></span><div><b>Assistente de IA</b><small><i></i>Conectado ao Xavier por MCP</small></div></div>
       <div class="bd" id="anabd"></div>
+      <div class="cin"><span>Pergunte qualquer coisa sobre os seus leads</span><i><svg><use href="#i-arrow"/></svg></i></div>
     </div>
     <div class="rv">
-      <span class="pill"><i></i>Pergunte ao Xavier</span>
-      <h2 class="h2">Pergunte sobre os seus leads, <b>a resposta vem na hora</b></h2>
-      <p class="lead" style="margin-top:18px">Sem planilha e sem filtro. Pergunte como perguntaria a um gerente.</p>
+      <span class="pill">Pergunte ao Xavier</span>
+      <h2 class="h2">Pergunte sobre os seus leads <b>na IA que você já usa</b></h2>
+      <p class="lead" style="margin-top:18px">O Xavier se conecta ao Claude e ao ChatGPT por MCP, então você pergunta sobre os seus leads dentro do assistente que já usa no dia a dia e a resposta vem com os dados do Xavier, sem exportar planilha</p>
       <div class="qs" id="qs"></div>
       <p class="demo-note" style="text-align:left">Nomes e dados fictícios, para demonstração</p>
     </div>
@@ -873,7 +1218,7 @@ section.sec:has(.orb){overflow:hidden}
 <section class="sec" id="protecao">
   <div class="wrap">
     <div class="hd rv">
-      <span class="pill" style="background:var(--okbg);color:#11724F"><i style="background:var(--ok)"></i>Segurança do WhatsApp</span>
+      <span class="pill">Segurança do WhatsApp</span>
       <h2 class="h2">Mais conversas, <b class="t">sem colocar o seu número em risco</b></h2>
     </div>
     <div class="prot">
@@ -889,9 +1234,10 @@ section.sec:has(.orb){overflow:hidden}
 <section class="sec alt">
   <div class="wrap split">
     <div class="rv">
-      <span class="pill g"><i></i>Inteligência artificial</span>
+      <span class="pill">Inteligência artificial</span>
       <h2 class="h2">Uma IA que <b>conhece o seu negócio</b></h2>
-      <p class="lead" style="margin-top:18px">O Xavier lê texto, ouve áudio, entende foto e junta mensagens seguidas antes de responder. Cada resposta parte da ficha da sua empresa e do que a pessoa já disse, e quando falta informação, ele pergunta ao seu time em vez de chutar.</p>
+      <p class="lead" style="margin-top:18px">O Xavier lê texto, ouve áudio, entende foto e junta mensagens seguidas antes de responder. Cada resposta parte da ficha da sua empresa e do que a pessoa já disse, e quando falta informação, ele pergunta ao seu time em vez de chutar</p>
+      <p class="lead" style="margin-top:16px">Por trás está uma IA treinada com a metodologia de vendas validada em operações reais de vendas, e ela aprende com as informações do seu negócio e com cada conversa, ficando melhor com o tempo a cada ficha atualizada, script ajustado e objeção respondida</p>
     </div>
     <div class="orb rv" id="orb">
       <div class="ring"></div><div class="ring2"></div>
@@ -907,18 +1253,21 @@ section.sec:has(.orb){overflow:hidden}
       <div class="phone" style="height:560px">
         <div class="notch"></div>
         <div class="scr">
-          <div class="dash">
-            <h6>Painel do Xavier</h6>
-            <div class="t2 hot">Precisa de você<b>2</b></div>
-            <div class="t2">Reuniões hoje<b>5</b></div>
-            <div class="t2">Saúde do WhatsApp<span class="tag ok">Estável</span></div>
-            <div class="bars" style="margin-top:auto"><i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:70%"></i><i style="height:92%"></i><i style="height:60%"></i></div>
+          <div class="mob">
+            <div class="mt"><span class="mk">X</span><div><b>Clínica Exemplo</b><small>Xavier</small></div><svg><use href="#i-bell"/></svg></div>
+            <div class="mtabs" id="mtabs"><span class="on">Painel</span><span>Conversas</span><span>Pipeline</span><span>Leads</span><span>Follow-ups</span></div>
+            <div class="mk4"><div><small>Reuniões agendadas</small><b>9</b></div><div><small>Leads novos</small><b>23</b></div><div><small>1ª mensagem</small><b>48 s</b></div><div><small>Taxa de resposta</small><b>78%</b></div></div>
+            <div class="mcard"><div class="mch"><b>Precisa de você</b><span class="tag" style="background:#FBE7EC;color:#A3324F">2</span></div>
+              <div class="mlead"><span class="av" data-av="diego"></span><div><b>Diego Prado</b><small>Pediu desconto</small></div></div>
+              <div class="mlead"><span class="av" data-av="carla"></span><div><b>Carla Menezes</b><small>Dúvida fora da ficha</small></div></div>
+              <span class="mini-btn">Assumir conversa</span></div>
+            <div class="mcard row"><div><b>Saúde do WhatsApp</b><small>Envios dentro do ritmo</small></div><span class="tag ok">Estável</span></div>
           </div>
         </div>
       </div>
     </div>
     <div class="rv">
-      <span class="pill"><i></i>No celular</span>
+      <span class="pill">No celular</span>
       <h2 class="h2">Acompanhe tudo <b>pelo celular</b></h2>
       <p class="lead" style="margin-top:18px">O painel abre no navegador do celular e pode ficar na tela inicial, como um aplicativo. Veja reuniões, assuma conversas e responda o que precisa de você, de onde estiver.</p>
       <p class="demo-note" style="text-align:left">Dados fictícios, para demonstração</p>
@@ -930,13 +1279,13 @@ section.sec:has(.orb){overflow:hidden}
 <section class="sec alt">
   <div class="wrap">
     <div class="hd rv">
-      <span class="pill g"><i></i>Para quem é</span>
+      <span class="pill">Para quem é</span>
       <h2 class="h2">Feito para quem <b>vende pelo WhatsApp</b></h2>
     </div>
     <div class="segs">
-      <div class="card sg rv"><i><svg><use href="#i-med"/></svg></i><h3>Clínicas e consultórios</h3><p>Avaliações marcadas mesmo depois que a recepção fecha.</p></div>
+      <div class="card sg rv"><i><svg><use href="#i-steth"/></svg></i><h3>Clínicas e consultórios</h3><p>Avaliações marcadas mesmo depois que a recepção fecha.</p></div>
       <div class="card sg rv"><i><svg><use href="#i-mega"/></svg></i><h3>Agências</h3><p>Prova do que acontece com cada lead depois do clique.</p></div>
-      <div class="card sg rv"><i><svg><use href="#i-play"/></svg></i><h3>Infoprodutores e mentores</h3><p>Calls só com quem tem perfil para comprar.</p></div>
+      <div class="card sg rv"><i><svg><use href="#i-grad"/></svg></i><h3>Infoprodutores e mentores</h3><p>Calls só com quem tem perfil para comprar.</p></div>
       <div class="card sg rv"><i><svg><use href="#i-home"/></svg></i><h3>Imobiliárias</h3><p>Visitas marcadas com quem já sabe o que quer.</p></div>
       <div class="card sg rv"><i><svg><use href="#i-scale"/></svg></i><h3>Escritórios</h3><p>O primeiro contato atendido antes do concorrente.</p></div>
       <div class="card sg rv"><i><svg><use href="#i-tool"/></svg></i><h3>Empresas de serviço</h3><p>Orçamentos acompanhados até a resposta.</p></div>
@@ -956,7 +1305,7 @@ section.sec:has(.orb){overflow:hidden}
 <!-- 19. CTA FINAL -->
 <section class="fin">
   <div class="wrap">
-    <span class="pill g rv"><i></i>Comece hoje</span>
+    <span class="pill rv">Comece hoje</span>
     <h2 class="h2 rv">Seu próximo lead pode ser <b>atendido em cerca de 1 minuto</b></h2>
     <p class="lead rv">Teste o Xavier por 7 dias e veja cada lead respondido, qualificado e agendado, com tudo à vista no painel.</p>
     <div class="cmd rv js-open" data-type='["Atenda meus leads e me mostre quem está pronto para fechar"]'>
@@ -965,7 +1314,7 @@ section.sec:has(.orb){overflow:hidden}
       <a href="#" class="btn btn-d js-cta">Testar grátis <svg><use href="#i-arrow"/></svg></a>
     </div>
     <div class="chipw rv">
-      <button class="chip js-cta"><i></i>Atendente</button><button class="chip js-cta"><i></i>SDR</button><button class="chip js-cta"><i></i>Agendamento</button><button class="chip js-cta"><i></i>Follow-up</button><button class="chip js-cta"><i></i>Pós-venda</button><button class="chip js-cta"><i></i>Gestão</button>
+      <button class="chip js-cta"><i><svg><use href="#i-chat"/></svg></i>Atendente</button><button class="chip js-cta"><i><svg><use href="#i-star"/></svg></i>SDR</button><button class="chip js-cta"><i><svg><use href="#i-calchk"/></svg></i>Agendamento</button><button class="chip js-cta"><i><svg><use href="#i-redo"/></svg></i>Follow-up</button><button class="chip js-cta"><i><svg><use href="#i-heart"/></svg></i>Pós-venda</button><button class="chip js-cta"><i><svg><use href="#i-chart"/></svg></i>Gestão</button>
     </div>
     <p class="fin-note rv">7 dias grátis para testar com os seus leads</p>
   </div>
@@ -1069,10 +1418,32 @@ document.querySelectorAll('.hero .rv').forEach(e=>e.classList.add('vis'));
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 /* chips rolando */
-document.querySelectorAll('[data-chips]').forEach(c=>{const l=JSON.parse(c.dataset.chips);c.querySelector('.tr').innerHTML=[...l,...l].map(t=>`<button type="button" class="chip js-cta2"><i></i>${t}</button>`).join('')});
+const LOGO={"whatsapp": "<svg viewBox=\"0 0 24 24\" fill=\"#25D366\" aria-hidden=\"true\"><path d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/></svg>", "gcal": "<svg viewBox=\"0 0 24 24\" fill=\"#4285F4\" aria-hidden=\"true\"><path d=\"M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z\"/></svg>", "meta": "<svg viewBox=\"0 0 24 24\" fill=\"#0467DF\" aria-hidden=\"true\"><path d=\"M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z\"/></svg>", "n8n": "<svg viewBox=\"0 0 24 24\" fill=\"#FF91AC\" aria-hidden=\"true\"><path d=\"M4.8 16.8c.45 0 .6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4H9c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c.45 0 .6-.15.6-.6s-.15-.6-.6-.6h-1.2c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H15c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H7.8c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H.6c-.45 0-.6.15-.6.6s.15.6.6.6h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6\"/></svg>", "claude": "<svg viewBox=\"0 0 24 24\" fill=\"#D97757\" aria-hidden=\"true\"><path d=\"m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z\"/></svg>", "openai": "<svg viewBox=\"0 0 24 24\" fill=\"#000000\" aria-hidden=\"true\"><path d=\"M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z\"/></svg>", "sheets": "<svg viewBox=\"0 0 24 24\" fill=\"#34A853\" aria-hidden=\"true\"><path d=\"M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z\"/></svg>"};
+LOGO.webhook='<svg viewBox="0 0 24 24" fill="none" stroke="#5E5A66" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-webhook"/></svg>';
+const ic=(id)=>`<svg><use href="#${id}"/></svg>`;
+document.querySelectorAll('[data-chips]').forEach(c=>{const l=JSON.parse(c.dataset.chips);c.querySelector('.tr').innerHTML=[...l,...l].map(t=>`<button type="button" class="chip js-cta2"><i>${ic(t[1])}</i>${t[0]}</button>`).join('')});
 document.querySelectorAll('.js-cta2').forEach(b=>b.addEventListener('click',openForm));
-const wk=['WhatsApp','Google Agenda','Meta Lead Ads','n8n','Claude','ChatGPT','Webhook'];
-$('#works .tr').innerHTML=[...wk,...wk,...wk,...wk].map(t=>`<span class="wl"><i></i>${t}</span>`).join('');
+const wk=[['whatsapp','WhatsApp'],['gcal','Google Agenda'],['meta','Meta Lead Ads'],['n8n','n8n'],['claude','Claude'],['openai','ChatGPT'],['webhook','Webhook']];
+$('#works .tr').innerHTML=[...wk,...wk,...wk,...wk].map(t=>`<span class="wl">${LOGO[t[0]]}${t[1]}</span>`).join('');
+
+/* avatares ilustrados (SVG, pessoas fictícias) */
+const AV={renata:{f:1,sk:'#E8B796',h:'#3B2A20',bg:'#DCEFF2',sh:'#2C8A9E',st:'long'},bruno:{sk:'#C98E66',h:'#2A1E18',bg:'#FBEBD0',sh:'#164B59',bd:1},lucia:{f:1,sk:'#F1CDB0',h:'#9A6A3A',bg:'#ECE6F7',sh:'#7B5EA7',st:'bun'},carla:{f:1,sk:'#8D5A3B',h:'#1E1512',bg:'#F8E3E8',sh:'#B8862F',st:'curly'},diego:{sk:'#E0AC85',h:'#4A3426',bg:'#E3F1E7',sh:'#3E6B57'},pedro:{sk:'#6E4630',h:'#151010',bg:'#E6ECF7',sh:'#33507A',bd:1},lia:{f:1,sk:'#D9A27E',h:'#5B3A26',bg:'#FBF3E3',sh:'#164B59',st:'long'},marcos:{sk:'#B97F57',h:'#3A2A22',bg:'#F3EBDD',sh:'#8A6420'}};
+function face(k){const p=AV[k]||AV.bruno,f=p.f,h=p.h;let s=`<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="${p.bg}"/>`;
+  if(f&&p.st==='long')s+=`<path d="M17 31c0-12 7-20 15-20s15 8 15 20v19H17z" fill="${h}"/>`;
+  if(f&&p.st==='curly')s+=`<circle cx="21" cy="27" r="9" fill="${h}"/><circle cx="43" cy="27" r="9" fill="${h}"/><circle cx="22" cy="38" r="8" fill="${h}"/><circle cx="42" cy="38" r="8" fill="${h}"/><circle cx="32" cy="18" r="12" fill="${h}"/>`;
+  if(f&&p.st==='bun')s+=`<circle cx="32" cy="12" r="6.5" fill="${h}"/>`;
+  s+=`<path d="M8 64c2-11 12-17 24-17s22 6 24 17z" fill="${p.sh}"/><path d="M27 39h10v9c0 3-10 3-10 0z" fill="${p.sk}"/><path d="M27 41h10v3c-3 2-7 2-10 0z" fill="#000" opacity=".08"/>`;
+  s+=`<circle cx="20.8" cy="31" r="2.6" fill="${p.sk}"/><circle cx="43.2" cy="31" r="2.6" fill="${p.sk}"/><ellipse cx="32" cy="30" rx="11" ry="12.5" fill="${p.sk}"/>`;
+  s+=f?`<path d="M20.5 29.5c-.5-10.5 5-17 11.5-17s12 6.5 11.5 17c-3-5.5-8-8.5-14-8.5-3 2-6 5-9 8.5z" fill="${h}"/>`:`<path d="M20.6 28.5c-1-9.5 4.5-15.5 11.4-15.5s12.4 6 11.4 15.5c-1.4-4.2-3-6.3-5-6.8-4 1.6-9 1.6-12.8 0-2 .5-3.6 2.6-5 6.8z" fill="${h}"/>`;
+  if(p.bd)s+=`<path d="M21 31c0 8 5 12.5 11 12.5S43 39 43 31c-1 4-3 5.5-5 6-2.5-1.6-9.5-1.6-12 0-2-.5-4-2-5-6z" fill="${h}" opacity=".92"/>`;
+  s+=`<path d="M25.6 27.4q2-1 4 0M34.4 27.4q2-1 4 0" stroke="${h}" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="27.6" cy="30.8" r="1.25" fill="#2A2230"/><circle cx="36.4" cy="30.8" r="1.25" fill="#2A2230"/>`;
+  if(f)s+=`<circle cx="25" cy="35" r="2.2" fill="#E07A7A" opacity=".16"/><circle cx="39" cy="35" r="2.2" fill="#E07A7A" opacity=".16"/>`;
+  s+=p.bd?`<path d="M29.4 37.2q2.6 1.6 5.2 0" stroke="#5A3528" stroke-width="1.3" fill="none" stroke-linecap="round"/>`:`<path d="M29 36.4q3 2.2 6 0" stroke="#8A4B3C" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+  return s+'</svg>'}
+function avs(root){(root||document).querySelectorAll('[data-av]').forEach(e=>{if(!e.firstChild)e.innerHTML=face(e.dataset.av)})}
+const NAV=[['Painel','i-grid'],['Conversas','i-msg'],['Pipeline','i-cols'],['Leads','i-users'],['Fila','i-list'],['Funis','i-filter'],['Produtos','i-box'],['Agente','i-bot'],['Scripts','i-doc'],['Follow-ups','i-redo'],['WhatsApp','i-chat'],['Integrações','i-plug'],['Configurações','i-gear']];
+function nav(on,co){return `<div class="nvh"><span class="mk">X</span><div><b>Xavier</b><small>${co||'Clínica Exemplo'}</small></div></div>`+NAV.map(n=>`<span class="${n[0]===on?'on':''}">${ic(n[1])}${n[0]}</span>`).join('')}
+document.querySelectorAll('aside.nv[data-nav]').forEach(a=>a.innerHTML=nav(a.dataset.nav,a.dataset.co));
 
 /* caixa de comando digitando */
 document.querySelectorAll('[data-type]').forEach(box=>{
@@ -1086,27 +1457,33 @@ document.querySelectorAll('[data-type]').forEach(box=>{
 });
 
 /* motor de conversa */
-function bubble(box,m){const d=document.createElement('div');d.className='msg '+m.w;
-  d.innerHTML=m.w==='sys'?m.t:`${m.t}<span class="t">${now()}${m.w==='out'?' ✓✓':''}</span>`;
+const WV=[5,9,14,8,12,16,10,6,13,9,15,7,11,5,9,12,7];
+function bubble(box,m){const d=document.createElement('div');d.className='msg '+m.w+(m.a?' aud':'');
+  const tm=`<span class="t">${now()}${m.w==='out'?'<svg class="ck"><use href="#i-dchk"/></svg>':''}</span>`;
+  d.innerHTML=m.w==='sys'?m.t:m.a?`<div class="au"><i><svg><use href="#i-play"/></svg></i><span class="wv">${WV.map(h=>`<b style="height:${h}px"></b>`).join('')}</span><small>${m.a}</small></div><div class="trs"><em>Transcrição</em>${m.t}</div>${tm}`:`${m.t}${tm}`;
   box.appendChild(d);box.scrollTop=box.scrollHeight;return d}
 async function typing(box,right,ms){const t=document.createElement('div');t.className='typ'+(right?' r':'');t.innerHTML='<span></span><span></span><span></span>';box.appendChild(t);box.scrollTop=box.scrollHeight;await sleep(ms);t.remove()}
-async function play(box,script,tk,on){for(const m of script){if(tk.dead)return;
-  if(m.w==='sys'){await sleep(500);if(tk.dead)return;bubble(box,m);on&&on(m);continue}
-  await sleep(m.w==='in'||m.w==='me'?800:450);if(tk.dead)return;
-  await typing(box,m.w==='out'||m.w==='me',Math.min(1900,450+m.t.length*16));if(tk.dead)return;
+async function play(box,script,tk,on){let pv='';for(const m of script){if(tk.dead)return;
+  if(m.w==='sys'){await sleep(500);if(tk.dead)return;bubble(box,m);on&&on(m);pv='sys';continue}
+  const cont=pv===m.w;pv=m.w;
+  await sleep(m.w==='in'||m.w==='me'?(cont?350:800):(cont?280:450));if(tk.dead)return;
+  await typing(box,m.w==='out'||m.w==='me',Math.min(cont?1300:1800,(cont?350:450)+m.t.length*15));if(tk.dead)return;
   bubble(box,m);on&&on(m)}}
 function whenSeen(el,fn,th=.3){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();fn()}},{threshold:th}).observe(el)}
 
 /* hero */
 const heroS=[
- {w:'in',t:'Oi, vi o anúncio do clareamento. Quanto custa?'},
- {w:'out',t:'Oi, Renata, aqui é a Lia, da Clínica Aurora. O valor sai na avaliação, que é gratuita. Você já fez clareamento antes?'},
- {w:'in',t:'Nunca. Tenho um casamento em março'},
- {w:'out',t:'Dá tempo com folga. Tenho terça às 10h ou quinta às 16h. Qual fica melhor?'},
+ {w:'in',t:'Oi, vi o anúncio do clareamento, quanto custa?'},
+ {w:'out',t:'Oi, Renata, tudo bem? Aqui é a Lia, da Clínica Aurora'},
+ {w:'out',t:'O valor a gente passa na avaliação, que é gratuita, você já fez clareamento alguma vez?'},
+ {w:'in',t:'Nunca, tenho um casamento em março'},
+ {w:'out',t:'Que bom, dá tempo com folga'},
+ {w:'out',t:'Tenho terça às 10h ou quinta às 16h, qual fica melhor pra você?'},
  {w:'in',t:'Terça'},
- {w:'out',t:'Pronto, terça às 10h está reservada. Mando o endereço e um lembrete na véspera'},
- {w:'sys',t:'Reunião agendada · Ter, 10h'}];
-const roleIdx=[0,1,0,2,2,2,3];
+ {w:'out',t:'Pronto, terça às 10h é sua'},
+ {w:'out',t:'Te mando o endereço e um lembrete na véspera'},
+ {w:'sys',t:'Reunião agendada para terça, 10h'}];
+const roleIdx=[0,0,1,1,1,2,2,2,2,3];
 (async function(){const box=$('#hchat'),st=$('#hst'),rs=[...document.querySelectorAll('#hroles div')];const tk={dead:false};
   while(true){box.innerHTML='';let n=0;
     await play(box,heroS,tk,m=>{st.textContent='online';rs.forEach((r,i)=>r.classList.toggle('on',i===roleIdx[n]));n++});
@@ -1116,31 +1493,39 @@ const roleIdx=[0,1,0,2,2,2,3];
 /* operação */
 const opS=[
  {w:'in',t:'Boa tarde, o apartamento da Rua das Acácias ainda está disponível?'},
- {w:'out',t:'Boa tarde, Bruno. Está, sim. Você procura para morar ou para investir?',s:3},
- {w:'in',t:'Morar. Somos eu, minha esposa e uma filha pequena'},
- {w:'out',t:'Então os dois quartos com varanda fazem sentido. Você pretende financiar?',s:5.5},
- {w:'in',t:'Sim, já tenho carta de crédito'},
- {w:'out',t:'Ótimo, isso adianta tudo. Posso marcar a visita no sábado às 9h ou às 11h',s:8},
+ {w:'out',t:'Boa tarde, Bruno, está sim',s:3},
+ {w:'out',t:'Você procura para morar ou para investir?'},
+ {w:'in',a:'0:12',t:'É pra morar, somos eu, minha esposa e uma filha pequena',d:['Objetivo','Morar com a família'],p:1,o:'Entender a forma de pagamento'},
+ {w:'out',t:'Então os dois quartos com varanda fazem bastante sentido',s:5.5,p:2},
+ {w:'out',t:'Vocês pretendem financiar ou já têm alguma condição pronta?'},
+ {w:'in',t:'Já tenho carta de crédito',d:['Pagamento','Carta de crédito'],p:3,o:'Marcar a visita'},
+ {w:'out',t:'Ótimo, isso adianta tudo',s:8},
+ {w:'out',t:'Consigo a visita no sábado às 9h ou às 11h, qual fica melhor?',p:4},
  {w:'in',t:'11h'},
- {w:'out',t:'Confirmado, sábado às 11h. Mando a localização na sexta',s:8.5},
+ {w:'out',t:'Fechado, sábado às 11h',s:8.5},
+ {w:'out',t:'Na sexta te mando a localização certinha'},
  {w:'sys',t:'Visita agendada'}];
 let opTk={dead:true};
+function spinSet(el,n){el.querySelectorAll('i').forEach((x,i)=>x.classList.toggle('on',i<n))}
 async function runOp(){opTk.dead=true;const tk={dead:false};opTk=tk;const box=$('#opchat');box.innerHTML='';box.classList.remove('pre');
-  $('#op-score').textContent='0';$('#op-score').removeAttribute('style');$('#op-stage').textContent='Em qualificação';$('#op-tag').textContent='Em qualificação';$('#op-tag').className='tag tl';$('#op-st').textContent='Xavier está conduzindo';
-  await play(box,opS,tk,m=>{if(m.s)$('#op-score').textContent=String(m.s).replace('.',',');
-    if(m.w==='sys'){$('#op-stage').textContent='Reunião agendada';$('#op-tag').textContent='Agendado';$('#op-tag').className='tag ok';$('#op-st').textContent='Visita agendada'}});
+  $('#op-score').textContent='0';$('#op-score').removeAttribute('style');$('#op-tag').textContent='Em qualificação';$('#op-tag').className='tag tl';$('#op-st').textContent='Agente conduzindo';$('#op-btn').textContent='Assumir conversa';
+  spinSet($('#op-spin'),0);$('#op-dc').innerHTML='<li><em>Origem</em>Anúncio Acácias 2 quartos</li>';$('#op-nx').textContent='Entender para que é o imóvel';
+  await play(box,opS,tk,m=>{if(m.s)$('#op-score').textContent=String(m.s).replace('.',',');if(m.p)spinSet($('#op-spin'),m.p);if(m.o)$('#op-nx').textContent=m.o;
+    if(m.d){const li=document.createElement('li');li.innerHTML=`<em>${m.d[0]}</em>${m.d[1]}`;$('#op-dc').appendChild(li);li.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:400})}
+    if(m.w==='sys'){$('#op-tag').textContent='Agendado';$('#op-tag').className='tag ok';$('#op-st').textContent='Visita agendada';$('#op-nx').textContent='Confirmar presença na sexta'}});
+  if(!tk.dead){await sleep(1200);$('#op-st').textContent='Você assumiu a conversa';$('#op-btn').textContent='Devolver ao agente'}
   if(!tk.dead){await sleep(2500);$('#play').classList.remove('off')}}
 (()=>{const b=$('#opchat');b.classList.add('pre');opS.slice(0,3).forEach(m=>bubble(b,m))})();
 $('#play').onclick=()=>{$('#play').classList.add('off');runOp()};
 
 /* funções */
 const roleS=[
- ['Atendente',[{w:'in',t:'Vocês atendem sábado?'},{w:'out',t:'Atendemos das 8h às 12h. Quer que eu veja um horário para você?'}]],
- ['SDR e pré-vendas',[{w:'out',t:'Hoje vocês respondem os leads em quanto tempo?'},{w:'in',t:'Às vezes só no outro dia'},{w:'out',t:'E quantos acabam fechando com outra empresa nesse intervalo?'}]],
- ['Agendamento',[{w:'out',t:'Tenho quinta às 9h ou às 15h. Qual prefere?'},{w:'in',t:'15h'},{w:'out',t:'Confirmado para quinta às 15h, na agenda da Dra. Paula'}]],
- ['Follow-up',[{w:'out',t:'Oi, Carla. Você ia falar com o seu sócio sobre o plano trimestral. Chegaram a uma decisão?'}]],
- ['Pós-venda',[{w:'out',t:'Oi, Marcos. Como foi a primeira sessão? Quer já deixar a próxima reservada?'}]],
- ['Gestão',[{w:'in',t:'Quantas reuniões saíram do anúncio de vídeo esta semana?'},{w:'out',t:'9 reuniões, a R$ 47 cada'}]]];
+ ['Atendente',[{w:'in',t:'Vocês atendem sábado?'},{w:'out',t:'Atendemos sim, das 8h às 12h'},{w:'out',t:'Quer que eu veja um horário pra você?'}]],
+ ['SDR e pré-vendas',[{w:'out',t:'Hoje vocês respondem os leads em quanto tempo?'},{w:'in',t:'Às vezes só no outro dia'},{w:'out',t:'Entendi'},{w:'out',t:'E quantos acabam fechando com outra empresa nesse meio tempo?'}]],
+ ['Agendamento',[{w:'out',t:'Tenho quinta às 9h ou às 15h'},{w:'out',t:'Qual fica melhor pra você?'},{w:'in',t:'15h'},{w:'out',t:'Combinado, quinta às 15h'},{w:'out',t:'Já está na agenda da Dra. Paula'}]],
+ ['Follow-up',[{w:'out',t:'Oi, Carla, tudo certo?'},{w:'out',t:'Você ia conversar com o seu sócio sobre o plano trimestral, chegaram a uma decisão?'}]],
+ ['Pós-venda',[{w:'out',t:'Oi, Marcos, como foi a primeira sessão?'},{w:'out',t:'Se quiser, já deixo a próxima reservada pra você'}]],
+ ['Gestão',[{w:'in',t:'Quantas reuniões saíram do anúncio de vídeo esta semana?'},{w:'out',t:'9 reuniões até agora'},{w:'out',t:'Cada uma saiu por R$ 47'}]]];
 let rTk={dead:true};
 function runRole(i){rTk.dead=true;const tk={dead:false};rTk=tk;$('#rchat').innerHTML='';$('#rname').textContent=roleS[i][0];play($('#rchat'),roleS[i][1],tk)}
 const ais=[...document.querySelectorAll('#racc .ai')];
@@ -1151,12 +1536,26 @@ whenSeen($('#rchat'),()=>runRole(0));
 addEventListener('resize',()=>{const o=document.querySelector('#racc .ai.on .bd');if(o)o.style.maxHeight=o.scrollHeight+'px'});
 
 /* teste */
-const tS=[{w:'out',t:'Seu agente está pronto. Mande uma mensagem como se fosse um cliente'},{w:'in',t:'Quanto custa o serviço?'},{w:'out',t:'Depende do que você precisa. Me conta rapidinho qual é o seu caso?'}];
+const tS=[{w:'out',t:'Seu agente está pronto'},{w:'out',t:'Mande uma mensagem como se fosse um cliente'},{w:'in',t:'Quanto custa o serviço?'},{w:'out',t:'Depende do que você precisa'},{w:'out',t:'Me conta rapidinho qual é o seu caso?'}];
 whenSeen($('#tchat'),()=>(async()=>{const tk={dead:false};while(true){$('#tchat').innerHTML='';await play($('#tchat'),tS,tk);await sleep(5000)}})());
 
-/* configuração */
-const cS=[{w:'me',t:'Quero que ele se chame Lia e fale de um jeito leve'},{w:'in',t:'Feito. A Lia vai usar frases curtas e tratar o cliente pelo nome'},{w:'me',t:'E nunca passar preço antes da avaliação'},{w:'in',t:'Entendido. Quando perguntarem valor, ela explica a avaliação e oferece horários'}];
-whenSeen($('#cchat'),()=>(async()=>{const tk={dead:false},box=$('#cchat');while(true){box.innerHTML='';await play(box,cS,tk);await sleep(400);const a=document.createElement('div');a.className='act';a.innerHTML='<svg><use href="#i-chk"/></svg>Regra salva na ficha';box.appendChild(a);await sleep(6000)}})());
+/* tela Agente */
+const sg=(l,on)=>`<div class="sgm">${l.map(x=>`<span class="${x===on?'on':''}">${x}</span>`).join('')}</div>`;
+const fl=(l,v)=>`<div class="fl"><label>${l}</label>${v}</div>`;
+const sw=(on)=>`<i class="sw${on?' on':''}"></i>`;
+const PERSONA=`<div class="agc"><div class="pr"><span class="av" data-av="lia"></span><div><b>Lia</b><small>Lia, do time da Clínica Exemplo</small></div><span class="atv">Ativo${sw(1)}</span></div>
+  ${fl('Nome do agente','<div class="in">Lia</div>')}${fl('Como se apresenta','<div class="in">Lia, do time da Clínica Exemplo</div>')}
+  ${fl('Personalidade',`<div class="chs">${['Acolhedora','Direta','Consultiva','Animada','Técnica'].map((x,i)=>`<span class="${i<3?'on':''}">${i<3?ic('i-chk'):''}${x}</span>`).join('')}</div>`)}
+  <div class="f2">${fl('Tratamento',sg(['Você','Senhor(a)'],'Você'))}${fl('Emojis',sg(['Sim','Poucos','Não'],'Poucos'))}</div>
+  <div class="f2">${fl('Tamanho das mensagens',sg(['Curtas','Médias','Longas'],'Curtas'))}${fl('Formalidade',sg(['Descontraída','Profissional','Formal'],'Profissional'))}</div>
+  ${fl('Nunca dizer','<div class="in tx">Preço antes da avaliação, promessa de resultado e diagnóstico pelo WhatsApp</div>')}</div>`;
+const FICHA=[['Oferta','Avaliação gratuita, clareamento e harmonização'],['Cliente ideal','Mulheres de 28 a 50 anos que querem cuidar do sorriso'],['Fora do perfil','Quem procura só preço ou atendimento por convênio'],['Perguntas de qualificação','3 perguntas cadastradas'],['Objeções e respostas','4 cadastradas',1],['Passar para humano quando','Pedido de desconto, reclamação ou dúvida clínica'],['Closer das reuniões','Dra. Paula Ramos'],['Link da agenda','Google Agenda conectada']];
+const FICHAH=`<div class="agc"><div class="fh"><b>Ficha do negócio</b><span>85% completa</span></div><div class="pg"><i></i></div>${FICHA.map(f=>`<div class="fr"><small>${f[0]}</small><b>${f[1]}</b>${f[2]?'<em>Adicionar mais</em>':''}</div>`).join('')}</div>`;
+const RITMO=`<div class="agc rit"><div class="fh"><b>Ritmo humano</b><span class="ok">Ligado</span></div><div class="rg">
+  <div class="ri"><small>Esperar antes de responder</small><b>entre 20 e 60 segundos</b><div class="rng"><i style="left:15%;right:45%"></i></div></div>
+  <div class="ri"><small>Velocidade de digitação</small><b>Natural</b><div class="rng"><i style="left:0;right:50%"></i></div></div>
+  <div class="ri t"><small>Mostrar "digitando..."</small>${sw(1)}</div><div class="ri t"><small>Marcar como lida</small>${sw(1)}</div><div class="ri t"><small>Dividir em mensagens curtas</small>${sw(1)}</div></div></div>`;
+$('#agt').innerHTML=`<div class="agh"><div><small>Persona</small><b>Agente da Clínica Exemplo</b></div><span class="ver">Versão 3</span><span class="mini-btn">Salvar agente</span></div><div class="agg">${PERSONA}${FICHAH}</div>${RITMO}`;
 
 /* resolve */
 const RES=[
@@ -1184,40 +1583,65 @@ $('#prev').onclick=()=>car.scrollBy({left:-stepC(),behavior:'smooth'});
 $('#next').onclick=()=>car.scrollBy({left:stepC(),behavior:'smooth'});
 
 /* abas */
+const bxx=(t,b,c)=>`<div class="bx2 ${c||''}"><h6>${t}</h6>${b}</div>`;
+const PAINEL=`<div class="ah"><div><small>Central de Leads</small><b>Como o agente está performando</b></div>${sg(['Hoje','7 dias','30 dias','90 dias'],'7 dias')}</div>
+ <div class="k6">${[['Reuniões agendadas','9','+3'],['Leads novos','23','+18%'],['1ª mensagem','48 s','tempo médio'],['Taxa de resposta','78%','+6 p.p.'],['Sem resposta','5',''],['Em follow-up','7','']].map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b>${k[2]?`<em>${k[2]}</em>`:''}</div>`).join('')}</div>
+ <div class="pg3">
+  ${bxx('Leads, respostas e reuniões por dia',`<div class="gb" id="bm">${[[60,48,20],[72,55,25],[50,40,18],[84,66,34],[70,58,28],[92,74,40],[66,50,26]].map(d=>`<span>${d.map((h,j)=>`<i class="c${j}" data-h="${h}"></i>`).join('')}</span>`).join('')}</div><div class="lg"><span class="c0">Leads</span><span class="c1">Respostas</span><span class="c2">Reuniões</span></div>`,'w2')}
+  ${bxx('Funil do agente',[['Leads',23,100],['Responderam',18,78],['Qualificados',12,52],['Reuniões',9,39]].map(f=>`<div class="fn"><span>${f[0]}</span><i style="width:${f[2]}%"></i><b>${f[1]}</b></div>`).join(''))}
+  ${bxx('Origem dos leads',[['Meta Lead Ads',61],['WhatsApp direto',22],['Site',17]].map(f=>`<div class="fn"><span>${f[0]}</span><i style="width:${f[1]}%"></i><b>${f[1]}%</b></div>`).join(''))}
+  ${bxx('Por campanha e anúncio',[['Vídeo avaliação gratuita','9 reuniões'],['Carrossel antes e depois','4 reuniões'],['Formulário clareamento','3 reuniões']].map(r=>`<div class="rr"><span>${r[0]}</span><b>${r[1]}</b></div>`).join(''))}
+  ${bxx('Melhor horário de resposta',`<div class="hm">${Array.from({length:42},(_,i)=>`<i style="opacity:${[.15,.3,.55,.85,1,.4][(i*7+Math.floor(i/6))%6]}"></i>`).join('')}</div><div class="rr"><span>Pico</span><b>19h às 21h</b></div>`)}
+  ${bxx('Saúde do WhatsApp','<div class="rr"><span>Status</span><span class="tag ok">Estável</span></div><div class="rr"><span>Envios hoje</span><b>dentro do ritmo</b></div>')}
+  ${bxx('Precisa de você',[['diego','Diego Prado','Pediu desconto'],['carla','Carla Menezes','Dúvida fora da ficha']].map(p=>`<div class="pl"><span class="av" data-av="${p[0]}"></span><div><b>${p[1]}</b><small>${p[2]}</small></div></div>`).join(''))}
+ </div>`;
+const CONV=`<div class="cv3"><div class="l3"><div class="srch">${ic('i-search')}Buscar</div><div class="flt"><span class="on">Todas</span><span>Não lidas <b>3</b></span><span>Etapa</span></div>
+  ${[['renata','Renata Alves','Terça às 10h, combinado','ok','Agendado'],['bruno','Bruno Teixeira','Mandou um áudio','tl','Problema'],['carla','Carla Menezes','Vou ver com meu sócio','gd','Follow-up']].map((c,i)=>`<div class="c3${i===1?' on':''}"><span class="av" data-av="${c[0]}"></span><div><b>${c[1]}</b><p>${c[2]}</p><span class="tag ${c[3]}">${c[4]}</span></div></div>`).join('')}</div>
+  <div class="m3"><div class="h3x"><span class="av" data-av="bruno"></span><div><b>Bruno Teixeira</b><small>Agente conduzindo</small></div><span class="mini-btn">Assumir conversa</span></div>
+   <div class="b3"><div class="msg in">O apartamento ainda está disponível?</div><div class="msg out">Está sim, Bruno</div><div class="msg out">Você procura para morar ou para investir?</div>
+   <div class="msg in aud"><div class="au"><i>${ic('i-play')}</i><span class="wv">${WV.map(h=>`<b style="height:${h}px"></b>`).join('')}</span><small>0:12</small></div><div class="trs"><em>Transcrição</em>É pra morar, somos eu, minha esposa e uma filha</div></div>
+   <div class="typ r"><span></span><span></span><span></span></div></div></div>
+  <div class="s3"><h6>Ficha do lead</h6><div class="rr"><span>Nota</span><b class="sc2">5,5</b></div><small class="lb">Etapa SPIN</small><div class="spin s2"><i></i><i></i><i></i><i></i></div>
+   <small class="lb">Dados coletados</small><div class="rr"><span>Objetivo</span><b>Morar</b></div><div class="rr"><span>Família</span><b>3 pessoas</b></div>
+   <small class="lb">Próximo objetivo</small><p>Entender a forma de pagamento</p><span class="mini-btn o">Devolver ao agente</span></div></div>`;
+const PIPE=`<div class="ps">${[['Valor em aberto','R$ 86.400'],['Previsão ponderada','R$ 31.900'],['Ciclo médio','6 dias'],['Conversão','18%']].map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')}</div><div class="kbw"><div class="kb" id="kbm"></div></div>`;
+const FUP=`${bxx('Cadências',[['Sem resposta','4 toques em 7 dias',1],['Faltou na reunião','3 toques em 5 dias',1],['Compareceu e não comprou','5 toques em 15 dias',1],['Reativação de perdidos','2 toques em 60 dias',0],['Pós-compra','3 toques em 30 dias',1]].map(c=>`<div class="cd"><div><b>${c[0]}</b><small>${c[1]}</small></div>${sw(c[2])}</div>`).join(''))}
+ <div class="f2">${bxx('Lembretes de reunião','<div class="cd"><div><b>1 dia antes</b><small>com confirmação</small></div>'+sw(1)+'</div><div class="cd"><div><b>2 horas antes</b><small>com o link da reunião</small></div>'+sw(1)+'</div>')}
+ ${bxx('Regras gerais','<div class="hr2"><div><small>Início permitido</small><b>08:00</b></div><div><small>Fim permitido</small><b>20:00</b></div></div><div class="cd"><div><b>Parar quando o lead responder</b></div>'+sw(1)+'</div>')}</div>`;
+const INT=[['meta','Meta Lead Ads',1],['whatsapp','WhatsApp (Evolution)',1],['whatsapp','WhatsApp API oficial',0],['gcal','Google Agenda',1],['sheets','Google Sheets',1],['webhook','Webhook de entrada',1],['i-code','API e MCP',1],['i-cart','Hotmart',0],['i-crm','RD Station CRM',0],['i-crm','Kommo',0],['i-crm','Pipedrive',0]];
+const INTH=`<div class="ig">${INT.map(t=>`<div><span class="lg2">${LOGO[t[0]]||ic(t[0])}</span><b>${t[1]}</b><span class="tag ${t[2]?'ok':'tl'}">${t[2]?'Conectado':'Conectar'}</span></div>`).join('')}</div>`;
+const AGM=`<div class="ah"><div><small>Persona</small><b>Agente da Clínica Exemplo</b></div><span class="mini-btn">Salvar agente</span></div><div class="agm">
+ <div class="bx2"><div class="pr"><span class="av" data-av="lia"></span><div><b>Lia</b><small>Lia, do time da Clínica Exemplo</small></div><span class="atv">Ativo${sw(1)}</span></div>
+ <div class="chs">${['Acolhedora','Direta','Consultiva'].map(x=>`<span class="on">${ic('i-chk')}${x}</span>`).join('')}</div><div class="rr"><span>Tratamento</span><b>Você</b></div><div class="rr"><span>Mensagens</span><b>Curtas</b></div><div class="rr"><span>Formalidade</span><b>Profissional</b></div></div>
+ <div class="bx2"><div class="fh"><b>Ficha do negócio</b><span>85% completa</span></div><div class="pg"><i></i></div>${FICHA.slice(0,4).map(f=>`<div class="rr"><span>${f[0]}</span><b>${f[1]}</b></div>`).join('')}<div class="rr"><span>Ritmo humano</span><b>20 a 60 s</b></div></div></div>`;
 const TB=[
- ['Agente','i-gear','Regras claras, definidas por você','Nome, tom, ficha do negócio e limites. Ele só fala de preço e prazo que estiverem escritos na ficha.',
-  `<div class="row">Nome do agente<small>Lia</small></div><div class="row">Tom<small>Leve, frases curtas</small></div><div class="row">Preço antes da avaliação<span class="tag gd">Não</span></div><div class="row">Chama o time quando<small>pedem desconto</small></div>`],
- ['Conversas','i-chat','Leia qualquer conversa ao vivo','Acompanhe o Xavier em tempo real e toque em Assumir conversa quando quiser entrar.',
-  `<div class="row">Renata Alves<span class="tag ok">Agendado</span></div><div class="row">Bruno Teixeira<span class="tag tl">Conversando agora</span></div><div class="row">Diego Prado<span class="mini-btn">Assumir conversa</span></div>`],
- ['Pipeline','i-cols','O card anda sozinho','Novo lead, Em qualificação, Reunião agendada, Proposta enviada e Ganho, atualizados a cada resposta.',
-  `<div class="kb" id="kbm"></div>`],
- ['Painel','i-chart','Saiba o que cada real do anúncio trouxe','Leads, reuniões, tempo de primeira resposta, origem por campanha e anúncio, e custo por reunião.',
-  `<div class="kpis"><div><span>Leads</span><b>23</b></div><div><span>Reuniões</span><b>9</b></div><div><span>Primeira resposta</span><b>~1 min</b></div><div><span>Custo por reunião</span><b>R$ 47</b></div></div><div class="bars" id="bm">${[30,55,42,70,62,88,50,76,94,66].map(h=>`<i data-h="${h}"></i>`).join('')}</div>`],
- ['Follow-up','i-redo','Insistência com educação','Respeita o horário, para quando a pessoa responde e nunca repete a mesma frase.',
-  `<div class="row">2 horas depois<small>Retoma o ponto da conversa</small></div><div class="row">Dia seguinte<small>Traz um novo motivo</small></div><div class="row">3 dias depois<small>Responde a dúvida</small></div><div class="row">Pessoa respondeu<span class="tag ok">Sequência parada</span></div>`],
- ['Integrações','i-plug','Conectado ao que você já usa','Meta Lead Ads, WhatsApp, Google Agenda, webhook, n8n, e Claude e ChatGPT por MCP.',
-  `<div class="intg">${['Meta Lead Ads','WhatsApp','Google Agenda','Webhook','n8n','Claude e ChatGPT'].map(t=>`<div><i></i>${t}</div>`).join('')}</div>`]];
+ ['Agente','Agente','Regras claras, definidas por você','Persona, ficha do negócio e ritmo humano. Ele só fala de preço e prazo que estiverem escritos na ficha',AGM],
+ ['Conversas','Conversas','Leia qualquer conversa ao vivo','Lista, conversa e ficha do lead lado a lado, com áudio transcrito. Toque em Assumir conversa quando quiser entrar e devolva ao agente quando terminar',CONV],
+ ['Pipeline','Pipeline','O card anda sozinho','Novo lead, Em qualificação, Reunião agendada, Proposta enviada e Ganho, atualizados a cada resposta, com valor e progresso SPIN em cada card',PIPE],
+ ['Painel','Painel','Saiba o que cada real do anúncio trouxe','Reuniões, leads novos, tempo da 1ª mensagem, taxa de resposta, origem por campanha e anúncio e o que precisa de você',PAINEL],
+ ['Follow-ups','Follow-ups','Insistência com educação','Cadências prontas para cada situação, lembretes de reunião e horário permitido para enviar. Para quando a pessoa responde',FUP],
+ ['Integrações','Integrações','Conectado ao que você já usa','Meta Lead Ads, WhatsApp, Google Agenda e Sheets, webhook, API e MCP para o Claude e o ChatGPT, e os CRMs mais usados',INTH]];
 $('#tabs').innerHTML=TB.map((t,i)=>`<button type="button" data-i="${i}">${t[0]}</button>`).join('');
-$('#tps').innerHTML=TB.map((t,i)=>`<div class="tp" data-i="${i}"><div><span class="ic"><svg><use href="#${t[1]}"/></svg></span><h3>${t[2]}</h3><p>${t[3]}</p><a href="#" class="btn btn-d js-cta" style="margin-top:26px">Testar grátis por 7 dias <svg><use href="#i-arrow"/></svg></a></div><div class="mock">${t[4]}</div></div>`).join('');
+$('#tps').innerHTML=TB.map((t,i)=>`<div class="tp" data-i="${i}"><div class="tpx"><div><h3>${t[2]}</h3><p>${t[3]}</p></div><a href="#" class="btn btn-d js-cta">Testar grátis por 7 dias <svg><use href="#i-arrow"/></svg></a></div><div class="appw"><aside class="nv">${nav(t[1])}</aside><div class="apm">${t[4]}</div></div></div>`).join('');
 $('#tps').querySelectorAll('.js-cta').forEach(a=>{a.href='#aplicar';a.addEventListener('click',openForm)});
-const KB=[['Novo lead',['Carla M.']],['Em qualificação',['Bruno T.','Pedro A.']],['Reunião agendada',['Renata A.']],['Proposta enviada',['Lúcia F.']],['Ganho',['Grupo Sol']]];
+const KB=[['Novo lead',[['carla','Carla M.','R$ 3.200',0,'Agente']]],['Em qualificação',[['bruno','Bruno T.','R$ 12.000',2,'Agente'],['pedro','Pedro A.','R$ 8.500',1,'Agente']]],['Reunião agendada',[['renata','Renata A.','R$ 2.400',4,'Closer']]],['Proposta enviada',[['lucia','Lúcia F.','R$ 3.800',4,'Closer']]],['Ganho',[['marcos','Marcos L.','R$ 6.900',4,'Closer']]]];
 let kbT;
-function renderKb(){const el=$('#kbm');if(!el)return;el.innerHTML=KB.map(c=>`<div class="c"><h6>${c[0]}</h6>${c[1].map(n=>`<div class="k">${n}<small>Xavier</small></div>`).join('')}</div>`).join('')}
+function renderKb(){const el=$('#kbm');if(!el)return;el.innerHTML=KB.map(c=>`<div class="c"><h6>${c[0]}</h6>${c[1].map(n=>`<div class="k"><div class="kh"><span class="av" data-av="${n[0]}"></span>${n[1]}</div><b>${n[2]}</b><div class="spin s${n[3]}"><i></i><i></i><i></i><i></i></div><small class="${n[4]==='Agente'?'ag':'cl'}">${n[4]}</small></div>`).join('')}</div>`).join('');avs(el)}
 function selTab(i){document.querySelectorAll('#tabs button').forEach((b,j)=>b.classList.toggle('on',i===j));document.querySelectorAll('.tp').forEach((p,j)=>p.classList.toggle('on',i===j));
   clearInterval(kbT);
   if(i===2){renderKb();let s=0;kbT=setInterval(()=>{const cols=document.querySelectorAll('#kbm .c');const from=s%3+1,to=from+1;const k=cols[from]&&cols[from].querySelector('.k');if(!k){renderKb();s=0;return}cols[to].insertBefore(k,cols[to].children[1]||null);k.classList.add('mv');k.animate([{opacity:.2,transform:'translateX(-20px)'},{opacity:1,transform:'none'}],{duration:500});setTimeout(()=>k.classList.remove('mv'),1200);s++},1800)}
-  if(i===3)requestAnimationFrame(()=>document.querySelectorAll('#bm i').forEach((b,j)=>{b.style.height='10%';setTimeout(()=>b.style.height=b.dataset.h+'%',60+j*60)}))}
+  if(i===3)requestAnimationFrame(()=>document.querySelectorAll('#bm i').forEach((b,j)=>{b.style.height='6%';setTimeout(()=>b.style.height=b.dataset.h+'%',60+j*25)}))}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{selTab(+b.dataset.i);const p=b.parentElement;if(p.scrollWidth>p.clientWidth)p.scrollTo({left:b.offsetLeft-(p.clientWidth-b.offsetWidth)/2,behavior:'smooth'})});
 selTab(0);
 
 /* pergunte */
-const QA=[['Quem está pronto para fechar?','3 leads com nota acima de 8:',['Bruno Teixeira, proposta enviada','Lúcia Fontes, reunião amanhã','Renata Alves, avaliação na terça']],
- ['Qual anúncio trouxe mais reuniões?','"Vídeo avaliação gratuita": 9 reuniões em 7 dias, a R$ 47 cada',[]],
- ['Quem parou de responder?','5 leads sem resposta há mais de 2 dias. O follow-up já está programado para 3 deles',[]],
- ['O que mais perguntaram hoje?','Preço, parcelamento e horário de sábado, nessa ordem',[]]];
+const QA=[['Quem está pronto para fechar?','Consultei o Xavier e encontrei 3 leads com nota acima de 8',[['bruno','Bruno Teixeira','Nota 8,5, proposta enviada'],['lucia','Lúcia Fontes','Nota 8,2, reunião amanhã'],['renata','Renata Alves','Nota 8,0, avaliação na terça']]],
+ ['Qual anúncio trouxe mais reuniões?','O anúncio Vídeo avaliação gratuita trouxe 9 reuniões nos últimos 7 dias, a R$ 47 cada, e o segundo foi o Carrossel antes e depois, com 4',[]],
+ ['Quem parou de responder?','São 5 leads sem resposta há mais de 2 dias e o follow-up já está programado para 3 deles',[['carla','Carla Menezes','Sem resposta há 3 dias'],['pedro','Pedro Antunes','Sem resposta há 2 dias']]],
+ ['O que mais perguntaram hoje?','Preço, parcelamento e horário de sábado, nessa ordem, e vale incluir o parcelamento na ficha do negócio',[]]];
 $('#qs').innerHTML=QA.map((q,i)=>`<button type="button" data-i="${i}"><svg><use href="#i-chat"/></svg>${q[0]}</button>`).join('');
 function ask(i){document.querySelectorAll('#qs button').forEach((b,j)=>b.classList.toggle('on',i===j));const q=QA[i];
-  $('#anabd').innerHTML=`<div class="q">${q[0]}</div><div class="a"><span class="mk">X</span><div>${q[1]}${q[2].length?`<ul>${q[2].map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div></div>`}
+  $('#anabd').innerHTML=`<div class="q">${q[0]}</div><div class="a"><span class="aic">${ic('i-spark')}</span><div><small class="tl2">${ic('i-plug')}Usou a ferramenta do Xavier</small>${q[1]}${q[2].length?`<ul>${q[2].map(x=>`<li><span class="av" data-av="${x[0]}"></span><div><b>${x[1]}</b><small>${x[2]}</small></div></li>`).join('')}</ul>`:''}</div></div>`;avs($('#anabd'))}
 document.querySelectorAll('#qs button').forEach(b=>b.onclick=()=>ask(+b.dataset.i));
 ask(0);
 
@@ -1226,6 +1650,10 @@ const ORB=['WhatsApp','Áudio','Agenda','CRM','Follow-up','Painel'];
 function drawOrb(){const o=$('#orb'),r=o.offsetWidth*0.44;o.querySelectorAll('.it').forEach(x=>x.remove());
   ORB.forEach((t,i)=>{const a=i/ORB.length*Math.PI*2;const d=document.createElement('div');d.className='it';d.innerHTML=`<span style="left:${Math.cos(a)*r}px;top:${Math.sin(a)*r}px">${t}</span>`;o.appendChild(d)})}
 drawOrb();addEventListener('resize',drawOrb);
+
+/* celular: abas deslizando */
+(()=>{const t=$('#mtabs');if(!t)return;const s=[...t.children];let i=0;setInterval(()=>{s[i].classList.remove('on');i=(i+1)%3;s[i].classList.add('on');t.scrollTo({left:s[i].offsetLeft-12,behavior:'smooth'})},2600)})();
+avs();
 
 /* faq */
 const FAQ=[['O cliente vai perceber que é uma IA?','Pode perceber, e isso não atrapalha. O Xavier conversa de forma natural, no tom que você definir, e não se passa por uma pessoa se alguém perguntar. Se o lead pedir para falar com alguém do time, ele passa a conversa na hora.'],
