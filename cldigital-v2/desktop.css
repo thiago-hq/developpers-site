@@ -192,3 +192,11 @@ html{scroll-padding-top:24px}.hero-brand{display:inline-flex;margin-bottom:32px;
  .deliverable li{text-align:left}
  .journey-step p,.chip p,.value p{font-size:14px;text-wrap:pretty}
 }
+/* v2: headline maior (OGC) cabe inteira no celular */
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) and (orientation:portrait){
+ .hero h1{font-size:min(6.6vw,2rem);letter-spacing:-.035em;line-height:1.16}
+ .hero h1 .headline-line{white-space:normal;text-wrap:balance}
+ .hero h1 .headline-line:first-child{font-size:1em}
+}
+.deliverable li strong{display:block;font-weight:600}
+.deliverable li .li-desc{display:block;font-size:.86em;opacity:.75;line-height:1.45;margin-top:2px;margin-bottom:6px}
