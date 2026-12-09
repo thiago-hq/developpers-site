@@ -11,5 +11,6 @@ COPY floreser-wpp /usr/share/nginx/html/floreser-wpp
 COPY floreser-privacidade /usr/share/nginx/html/floreser-privacidade
 COPY radar /usr/share/nginx/html/radar
 COPY cldigital /usr/share/nginx/html/cldigital
+COPY cldigital-v2 /usr/share/nginx/html/cldigital-v2
 COPY xavier /usr/share/nginx/html/xavier
 EXPOSE 80
