@@ -249,3 +249,5 @@ html{scroll-padding-top:24px}.hero-brand{display:inline-flex;margin-bottom:32px;
 .offer-foot span{margin-bottom:8px}
 .offer-foot strong{font-size:1rem}
 @media(min-width:1024px){.offer-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.final-cta h2.cta-2l span{display:block}
+@media(min-width:768px){.final-cta h2.cta-2l{font-size:clamp(1.8rem,3.4vw,2.9rem);max-width:none}.final-cta h2.cta-2l span{white-space:nowrap}}
