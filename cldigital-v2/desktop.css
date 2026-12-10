@@ -284,3 +284,6 @@ html{scroll-padding-top:24px}.hero-brand{display:inline-flex;margin-bottom:32px;
  .final-cta h2.cta-2l span+span{color:var(--accent)}
  .deliverable{border:1px solid var(--border)!important;border-radius:22px!important;padding:26px 20px!important}
 }
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) and (orientation:portrait){
+ .hero h1,.final-cta h2.cta-2l{font-size:min(7.6vw,2.1rem)!important}
+}
