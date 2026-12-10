@@ -273,3 +273,14 @@ html{scroll-padding-top:24px}.hero-brand{display:inline-flex;margin-bottom:32px;
 .offer-foot>div{border-radius:14px!important;padding:18px 32px!important}
 @media(min-width:1024px){#pacote .container{max-width:1320px}.offer-box{max-width:none!important;padding:44px 32px 36px!important}.offer-list{gap:14px!important}}
 @media(min-width:1024px){#pacote .container{width:min(100% - 64px,1320px)}}
+/* celular: rodada 6 */
+@media(max-width:767px),(max-width:1023px) and (pointer:coarse) and (orientation:portrait){
+ .hero h1{font-size:min(8.6vw,2.4rem)!important;line-height:1.14;letter-spacing:-.035em}
+ .hero h1 .headline-line{display:inline!important;white-space:normal!important;text-wrap:wrap}
+ .hero-copy{max-width:100%}
+ .final-cta .container{width:calc(100% - 32px)!important;max-width:none}
+ .final-cta h2.cta-2l{font-size:min(8.6vw,2.4rem)!important;line-height:1.14;letter-spacing:-.035em;max-width:none}
+ .final-cta h2.cta-2l span{display:inline!important;white-space:normal!important}
+ .final-cta h2.cta-2l span+span{color:var(--accent)}
+ .deliverable{border:1px solid var(--border)!important;border-radius:22px!important;padding:26px 20px!important}
+}
