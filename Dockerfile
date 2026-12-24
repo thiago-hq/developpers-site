@@ -13,4 +13,5 @@ COPY radar /usr/share/nginx/html/radar
 COPY cldigital /usr/share/nginx/html/cldigital
 COPY cldigital-v2 /usr/share/nginx/html/cldigital-v2
 COPY xavier /usr/share/nginx/html/xavier
+COPY abc /usr/share/nginx/html/abc
 EXPOSE 80
